@@ -1,0 +1,98 @@
+id: iem
+name: Iowa Environmental Mesonet
+description: Archived and live ASOS observations, daily station summaries, official NWS daily climate reports (CLI, the settlement source for most temperature markets) and MOS model guidance.
+base_url: https://mesonet.agron.iastate.edu
+homepage: https://mesonet.agron.iastate.edu
+tags: [weather, observations, climate, history, mos, backtest, settlement, kalshi]
+licence: Free to use; IEM asks for attribution
+trust: community
+freshness: observations within minutes; CLI reports after each NWS climate release
+cache_ttl: 300
+endpoints:
+  - id: cli
+    path: /json/cli.py
+    summary: Official NWS daily climate report (CLI) highs and lows for a station and year, the settlement truth
+    description: >
+      One row per day for the year. high and low are whole degrees Fahrenheit as published by the NWS.
+      station uses the 4-letter id, e.g. KNYC.
+    examples:
+      - What was the official high temperature in Central Park on 2026-11-28?
+      - Settlement high for New York yesterday
+      - NWS climate report record highs and normals
+    params:
+      - {name: station, in: query, required: true, description: "CLI station id, e.g. KNYC, KMDW, KMIA"}
+      - {name: year, in: query, required: true, type: integer}
+    response_fields: [results.valid, results.high, results.high_time, results.low, results.low_time, results.high_normal, results.low_normal, results.precip, results.snow, results.product]
+    max_items: 400
+  - id: obhistory
+    path: /api/1/obhistory.json
+    summary: Observations for one station-day (temperature, dew point, wind, raw METAR), UTC and local times
+    examples:
+      - Hourly temperatures at Central Park on 2026-11-28
+      - What was the temperature trace at Chicago Midway yesterday?
+    params:
+      - {name: station, in: query, required: true, description: "IEM station id without the K, e.g. NYC, MDW, MIA"}
+      - {name: network, in: query, required: true, description: "IEM network, e.g. NY_ASOS, IL_ASOS, FL_ASOS"}
+      - {name: date, in: query, required: true, description: Local date YYYY-MM-DD}
+    response_fields: [data.utc_valid, data.local_valid, data.tmpf, data.dwpf, data.sknt, data.max_tmpf_6hr, data.min_tmpf_6hr, data.raw]
+    as_of_field: data.utc_valid
+    max_items: 400
+  - id: daily_summary
+    path: /api/1/daily.json
+    summary: ASOS-derived daily max and min temperature for a station-day (close to, but not exactly, the official CLI)
+    examples:
+      - ASOS daily max temperature at KNYC for a date
+    params:
+      - {name: station, in: query, required: true, description: "IEM station id, e.g. NYC"}
+      - {name: network, in: query, required: true, description: "IEM network, e.g. NY_ASOS"}
+      - {name: date, in: query, required: true, description: YYYY-MM-DD}
+    response_fields: [data.station, data.date, data.max_tmpf, data.min_tmpf, data.precip, data.max_gust]
+  - id: mos
+    path: /api/1/mos.json
+    summary: Station-level MOS guidance (GFS MOS, NBM MOS) for temperature, dew point and precipitation by forecast time
+    description: >
+      model is one of GFS (MAV), NBE (NBM extended), NBS (NBM short), NBH (NBM hourly), ECM, LAV, MEX.
+      runtime is the model cycle in UTC, e.g. 2026-11-29T00:00Z. n_x is the forecast daily max/min; txn is the temperature
+      percentile-style spread for NBM products.
+    examples:
+      - What does GFS MOS say the high will be in New York?
+      - NBM MOS guidance for Central Park
+      - Statistical model guidance for tomorrow's temperature
+    params:
+      - {name: station, in: query, required: true, description: "4-letter MOS station id, e.g. KNYC"}
+      - {name: runtime, in: query, required: true, description: "Model cycle in UTC, e.g. 2026-11-29T00:00Z"}
+      - {name: model, in: query, type: string, default: GFS, enum: [GFS, NBE, NBS, NBH, ECM, LAV, MEX]}
+    response_fields: [data.model, data.runtime, data.ftime, data.tmp, data.dpt, data.n_x, data.txn, data.xnd, data.p06, data.p12, data.wsp, data.cld]
+    as_of_field: data.runtime
+    max_items: 200
+  - id: asos_csv
+    path: /cgi-bin/request/asos.py
+    summary: Bulk archived ASOS/METAR observations as CSV text for a station and time window (backtesting)
+    description: >
+      Returns CSV text. station is the IEM id (NYC, not KNYC). data is a variable such as tmpf. Keep windows short;
+      responses over about 200 KB are cut. For big pulls use the nectre-gate weather helper instead.
+    examples:
+      - Archived METAR temperatures at KNYC for November
+      - Download ASOS hourly temperature history
+    params:
+      - {name: station, in: query, required: true, description: "IEM station id, e.g. NYC"}
+      - {name: data, in: query, type: string, default: tmpf, description: "Variable, e.g. tmpf, dwpf, sknt, p01i; 'all' for everything"}
+      - {name: sts, in: query, required: true, description: "Start, e.g. 2026-11-28T00:00Z"}
+      - {name: ets, in: query, required: true, description: "End, e.g. 2026-11-29T00:00Z"}
+      - {name: tz, in: query, type: string, default: UTC}
+      - {name: format, in: query, type: string, default: onlycomma, enum: [onlycomma, comma, tdf]}
+    max_chars: 200000
+  - id: asos_1min_csv
+    path: /cgi-bin/request/asos1min.py
+    summary: Archived 1-minute ASOS data as CSV text, to see the intraday high building minute by minute
+    examples:
+      - One-minute temperatures at KNYC during the afternoon
+    params:
+      - {name: station, in: query, required: true, description: "IEM station id, e.g. NYC"}
+      - {name: vars, in: query, type: string, default: tmpf, description: "e.g. tmpf, dwpf, sknt, pres1"}
+      - {name: sts, in: query, required: true, description: "Start, e.g. 2026-11-28T12:00Z"}
+      - {name: ets, in: query, required: true, description: End}
+      - {name: sample, in: query, type: string, default: 1min, enum: [1min, 5min, 10min, 20min, 1hour]}
+      - {name: what, in: query, type: string, default: view, enum: [view, download]}
+      - {name: delim, in: query, type: string, default: comma}
+    max_chars: 200000

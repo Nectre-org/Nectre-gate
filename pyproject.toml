@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 embeddings = ["fastembed>=0.4"]
+weather = ["herbie-data>=2024.8", "ecmwf-opendata>=0.3", "cfgrib>=0.9.10", "eccodes>=2.35", "xarray>=2024.1", "numpy"]
 dev = ["pytest>=8", "respx>=0.21"]
 
 [project.scripts]

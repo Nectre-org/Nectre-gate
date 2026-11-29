@@ -1,0 +1,81 @@
+id: nws
+name: NWS API (api.weather.gov)
+description: US National Weather Service point forecasts, gridded forecasts and station observations. The forecast most retail traders anchor on.
+base_url: https://api.weather.gov
+homepage: https://www.weather.gov/documentation/services-web-api
+tags: [weather, forecast, observations, us, temperature, kalshi]
+licence: US government public domain
+trust: verified
+freshness: forecasts update hourly; observations every 5 to 60 minutes
+cache_ttl: 300
+endpoints:
+  - id: points
+    path: /points/{latitude},{longitude}
+    summary: Resolve a US latitude and longitude to its NWS forecast office and grid cell (needed before gridpoint calls)
+    examples:
+      - Which NWS grid covers Central Park?
+      - Find the forecast office and grid for a US location
+    params:
+      - {name: latitude, in: path, required: true, type: number}
+      - {name: longitude, in: path, required: true, type: number}
+    response_fields: [properties.gridId, properties.gridX, properties.gridY, properties.timeZone, properties.forecast, properties.forecastHourly, properties.observationStations, properties.relativeLocation.properties.city, properties.relativeLocation.properties.state]
+  - id: forecast
+    path: /gridpoints/{wfo}/{x},{y}/forecast
+    summary: NWS 12-hour period forecast with high and low temperatures (what the public sees)
+    examples:
+      - What is the NWS forecast high for New York tomorrow?
+      - Official National Weather Service forecast for a grid point
+    params:
+      - {name: wfo, in: path, required: true, description: Forecast office id from points, e.g. OKX}
+      - {name: x, in: path, required: true, type: integer, description: gridX from points}
+      - {name: y, in: path, required: true, type: integer, description: gridY from points}
+      - {name: units, in: query, type: string, default: us, enum: [us, si]}
+    response_fields: [properties.updateTime, properties.periods.name, properties.periods.startTime, properties.periods.isDaytime, properties.periods.temperature, properties.periods.temperatureUnit, properties.periods.probabilityOfPrecipitation, properties.periods.shortForecast]
+    as_of_field: properties.updateTime
+  - id: forecast_hourly
+    path: /gridpoints/{wfo}/{x},{y}/forecast/hourly
+    summary: NWS hourly forecast temperatures for a grid point
+    examples:
+      - Hourly NWS temperature forecast for tomorrow afternoon
+    params:
+      - {name: wfo, in: path, required: true}
+      - {name: x, in: path, required: true, type: integer}
+      - {name: y, in: path, required: true, type: integer}
+      - {name: units, in: query, type: string, default: us, enum: [us, si]}
+    response_fields: [properties.updateTime, properties.periods.startTime, properties.periods.temperature, properties.periods.temperatureUnit, properties.periods.probabilityOfPrecipitation, properties.periods.shortForecast]
+    as_of_field: properties.updateTime
+    max_items: 200
+  - id: gridpoint_data
+    path: /gridpoints/{wfo}/{x},{y}
+    summary: Raw NWS gridded forecast series including maxTemperature and minTemperature (degrees Celsius)
+    examples:
+      - NWS gridded max temperature forecast values
+    params:
+      - {name: wfo, in: path, required: true}
+      - {name: x, in: path, required: true, type: integer}
+      - {name: y, in: path, required: true, type: integer}
+    response_fields: [properties.updateTime, properties.maxTemperature, properties.minTemperature, properties.temperature]
+    as_of_field: properties.updateTime
+    max_items: 200
+  - id: latest_observation
+    path: /stations/{station}/observations/latest
+    summary: Latest observation at a US station (temperature in Celsius, wind, sky)
+    examples:
+      - What is the current temperature at KNYC?
+      - Latest observation at Chicago Midway
+    params:
+      - {name: station, in: path, required: true, description: ICAO station id, e.g. KNYC}
+    response_fields: [properties.timestamp, properties.textDescription, properties.temperature, properties.maxTemperatureLast24Hours, properties.minTemperatureLast24Hours, properties.windSpeed, properties.rawMessage]
+    as_of_field: properties.timestamp
+  - id: observations
+    path: /stations/{station}/observations
+    summary: Recent observations at a station, for tracking the intraday high so far
+    examples:
+      - What has the temperature been at KNYC over the last day?
+    params:
+      - {name: station, in: path, required: true, description: ICAO station id}
+      - {name: start, in: query, description: ISO 8601 start time}
+      - {name: end, in: query, description: ISO 8601 end time}
+      - {name: limit, in: query, type: integer, default: 24}
+    response_fields: [features.properties.timestamp, features.properties.temperature.value, features.properties.rawMessage]
+    max_items: 200

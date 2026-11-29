@@ -114,6 +114,40 @@ endpoints:
 
 Example questions and good summaries are the biggest lever on routing quality.
 
+## Weather and forecast sources
+
+A second bundled set targets daily-temperature markets (all free; no keys):
+
+```bash
+nectre-gate load-weather                       # six REST sources, 17 endpoints
+nectre-gate weather ping --station nyc         # smoke-test every source for a station
+nectre-gate weather ensemble --station nyc --thresholds 56,58,60   # bracket odds from ensemble members
+nectre-gate weather grib --model hrrr --fxx 6  # HRRR / gfs / gefs / nbm point value (needs the weather extra)
+nectre-gate weather ecmwf --model aifs-single  # ECMWF IFS / AIFS open data point value
+pip install -e ".[weather]"                    # herbie, ecmwf-opendata, cfgrib, xarray for the two grib commands
+```
+
+| Role | Source | How it is exposed |
+| --- | --- | --- |
+| Ensemble forecasts | Open-Meteo Ensemble (`open-meteo-ensemble`) | gateway endpoint + `weather ensemble` |
+| Backtesting forecasts | Open-Meteo Historical Forecast (`open-meteo-historical-forecast`) | gateway endpoint |
+| Public forecast | NWS API (`nws`) | gateway endpoints (points, forecast, hourly, grid, observations) |
+| Station guidance | IEM MOS: GFS and NBM MOS (`iem.mos`) | gateway endpoint |
+| Settlement truth, backtests | Iowa Environmental Mesonet (`iem`): CLI reports, ASOS 1-min/5-min, METAR archive | gateway endpoints |
+| Live observations | aviationweather.gov METAR/TAF (`aviationweather`) | gateway endpoint |
+| Station climatology | NOAA NCEI GHCN-Daily (`ncei-ghcnd`) | gateway endpoint |
+| ECMWF IFS / AIFS, HRRR, GFS, GEFS, NBM | ECMWF Open Data, NOAA NOMADS / AWS | GRIB files, so Python only: `weather grib` / `weather ecmwf` (via Herbie and ecmwf-opendata) |
+
+Notes:
+
+- Open-Meteo is free for non-commercial use only; commercial use needs a paid API key.
+- Station ids differ per source (`KNYC`, `NYC` + `NY_ASOS`, `USW00094728`). `nectre-gate weather stations` lists them; confirm
+  the settlement station in each market's own rules.
+- Endpoints can raise the default response caps with `max_items` / `max_chars` (hard limits 2000 / 200000). Hourly ensemble
+  data is still large; prefer `daily`.
+- `weather ensemble` odds are raw and uncalibrated. Backtest against `iem.cli` before trading on them.
+- `evals/weather_routing.yaml` scores routing for these endpoints.
+
 ## Safety
 
 - Secrets live in environment variables and are added at call time. They never appear in envelopes or tool output.

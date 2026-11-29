@@ -1,0 +1,36 @@
+id: aviationweather
+name: Aviation Weather Center
+description: Real-time METAR observations (hourly plus specials) and TAF forecasts for airport stations.
+base_url: https://aviationweather.gov/api/data
+homepage: https://aviationweather.gov/data/api/
+tags: [weather, observations, metar, taf, intraday, kalshi]
+licence: US government public domain
+trust: verified
+freshness: live (METARs about hourly, specials as issued)
+cache_ttl: 60
+endpoints:
+  - id: metar
+    path: /metar
+    summary: Latest METAR observations for one or more airport stations, including temperature in Celsius and raw report
+    description: ids is a comma-separated list of ICAO ids. temp is whole or tenths of a degree Celsius; the raw report's T-group has tenths.
+    examples:
+      - What is the current METAR for KNYC?
+      - Latest airport temperature at Chicago Midway
+      - Did a special METAR report a new high temperature today?
+    params:
+      - {name: ids, in: query, required: true, description: "Comma-separated ICAO ids, e.g. KNYC,KMDW"}
+      - {name: format, in: query, type: string, default: json, enum: [json, raw, geojson]}
+      - {name: hours, in: query, type: integer, default: 6, description: Hours of history to include}
+    response_fields: [icaoId, reportTime, obsTime, temp, dewp, wdir, wspd, rawOb, metarType]
+    as_of_field: reportTime
+    max_items: 100
+  - id: taf
+    path: /taf
+    summary: Terminal aerodrome forecast (TAF) for an airport
+    examples:
+      - What does the TAF say for KJFK?
+    params:
+      - {name: ids, in: query, required: true, description: "Comma-separated ICAO ids"}
+      - {name: format, in: query, type: string, default: json, enum: [json, raw]}
+    response_fields: [icaoId, issueTime, validTimeFrom, validTimeTo, rawTAF]
+    as_of_field: issueTime

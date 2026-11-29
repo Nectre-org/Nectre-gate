@@ -82,27 +82,29 @@ def _pick(data: Any, paths: list[str]) -> Any:
     return out
 
 
-def _shrink(data: Any, notes: list[str]) -> tuple[Any, bool]:
+def _shrink(
+    data: Any, notes: list[str], max_items: int = MAX_LIST_ITEMS, max_chars: int = MAX_STRING
+) -> tuple[Any, bool]:
     """Cap list lengths and string sizes so one call can't flood the agent's context."""
     truncated = False
 
     def walk(x: Any) -> Any:
         nonlocal truncated
         if isinstance(x, list):
-            if len(x) > MAX_LIST_ITEMS:
+            if len(x) > max_items:
                 truncated = True
-                x = x[:MAX_LIST_ITEMS]
+                x = x[:max_items]
             return [walk(i) for i in x]
         if isinstance(x, dict):
             return {k: walk(v) for k, v in x.items()}
-        if isinstance(x, str) and len(x) > MAX_STRING:
+        if isinstance(x, str) and len(x) > max_chars:
             truncated = True
-            return x[:MAX_STRING] + "…"
+            return x[:max_chars] + "…"
         return x
 
     out = walk(data)
     if truncated:
-        notes.append(f"Response shortened: lists capped at {MAX_LIST_ITEMS} items, strings at {MAX_STRING} chars.")
+        notes.append(f"Response shortened: lists capped at {max_items} items, strings at {max_chars} chars.")
     return out, truncated
 
 
@@ -229,7 +231,7 @@ class Executor:
         as_of_value = _dig(data, ep.as_of_field) if (ep.as_of_field and resp.is_success) else None
         if ep.response_fields and resp.is_success:
             data = _pick(data, ep.response_fields)
-        data, truncated = _shrink(data, notes)
+        data, truncated = _shrink(data, notes, ep.max_items or MAX_LIST_ITEMS, ep.max_chars or MAX_STRING)
         if not resp.is_success:
             notes.append(f"Upstream returned HTTP {resp.status_code}.")
 

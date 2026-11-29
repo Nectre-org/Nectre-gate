@@ -52,6 +52,12 @@ class Endpoint(BaseModel):
         None, description="Dotted paths to keep from the response; everything else is dropped"
     )
     as_of_field: str | None = Field(None, description="Dotted path in the response holding the data's as-of date")
+    max_items: int | None = Field(
+        None, ge=1, le=2000, description="Raise the per-list item cap for this endpoint (default 25, hard limit 2000)"
+    )
+    max_chars: int | None = Field(
+        None, ge=1, le=200_000, description="Raise the per-string cap for this endpoint (default 2000, hard limit 200000)"
+    )
 
     @field_validator("id")
     @classmethod

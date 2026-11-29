@@ -1,0 +1,15 @@
+# Run after `nectre-gate load-weather`: nectre-gate eval evals/weather_routing.yaml
+- {question: "what was the official high in Central Park yesterday", expect: iem.cli}
+- {question: "settlement temperature from the NWS climate report", expect: iem.cli}
+- {question: "probability the high exceeds 60F tomorrow using ensemble members", expect: open-meteo-ensemble.forecast}
+- {question: "how spread out are the GEFS members for Chicago", expect: open-meteo-ensemble.forecast}
+- {question: "what did the model forecast last month, for backtesting", expect: open-meteo-historical-forecast.forecast}
+- {question: "latest METAR at KMDW", expect: aviationweather.metar}
+- {question: "has a special observation reported a new high this afternoon", expect: aviationweather.metar}
+- {question: "NWS forecast high for tomorrow", expect: nws.forecast}
+- {question: "which NWS grid cell and office covers this latitude and longitude", expect: nws.points}
+- {question: "GFS MOS guidance for tomorrow's max temperature", expect: iem.mos}
+- {question: "NBM MOS station guidance", expect: iem.mos}
+- {question: "ten years of daily highs for the station to build climatology", expect: ncei-ghcnd.daily}
+- {question: "one minute temperature readings during the afternoon", expect: iem.asos_1min_csv}
+- {question: "archived hourly METAR temperatures for November", expect: iem.asos_csv}

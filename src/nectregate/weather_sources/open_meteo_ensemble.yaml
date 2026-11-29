@@ -1,0 +1,36 @@
+id: open-meteo-ensemble
+name: Open-Meteo Ensemble Forecast
+description: Per-member ensemble forecasts (GFS, ECMWF IFS, ICON and more) used to turn member spread into bracket probabilities for daily high and low temperature markets.
+base_url: https://ensemble-api.open-meteo.com/v1
+homepage: https://open-meteo.com/en/docs/ensemble-api
+tags: [weather, forecast, ensemble, temperature, probability, kalshi]
+licence: CC BY 4.0 (free for non-commercial use; commercial use needs an API key)
+trust: community
+freshness: updated every model run (6 to 12 hours)
+cache_ttl: 900
+endpoints:
+  - id: forecast
+    path: /ensemble
+    summary: Ensemble member forecasts of daily high or low temperature for a latitude and longitude, to compute bracket probabilities
+    description: >
+      Returns one value per ensemble member per day (keys like temperature_2m_max_member01_gfs025_ensemble).
+      Count members inside a bracket to get its probability. Prefer daily variables; hourly series are long.
+      Set timezone to the station's local zone (for example America/New_York) so days line up with how markets settle.
+      Temperatures default to Fahrenheit.
+    examples:
+      - What is the probability the high in New York tomorrow is above 50F?
+      - Ensemble spread for the high temperature in Chicago this week
+      - How many GFS members forecast a high between 45 and 47 in Miami?
+      - Model uncertainty for the daily low temperature in Denver
+    params:
+      - {name: latitude, in: query, required: true, type: number, description: Latitude in decimal degrees}
+      - {name: longitude, in: query, required: true, type: number, description: Longitude in decimal degrees}
+      - {name: models, in: query, type: string, default: "gfs025,ecmwf_ifs025,icon_seamless", description: "Comma-separated ensembles: gfs025, ecmwf_ifs025, icon_seamless, gem_global, ukmo_global_ensemble_20km"}
+      - {name: daily, in: query, type: string, default: "temperature_2m_max,temperature_2m_min", description: Comma-separated daily variables}
+      - {name: hourly, in: query, type: string, description: "Comma-separated hourly variables, e.g. temperature_2m"}
+      - {name: forecast_days, in: query, type: integer, default: 3, description: Days of forecast, 1 to 35}
+      - {name: temperature_unit, in: query, type: string, default: fahrenheit, enum: [celsius, fahrenheit]}
+      - {name: timezone, in: query, type: string, default: auto, description: IANA time zone, e.g. America/New_York}
+    as_of_field: daily.time
+    max_items: 200
+    max_chars: 20000

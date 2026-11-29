@@ -1,0 +1,30 @@
+id: ncei-ghcnd
+name: NOAA NCEI GHCN-Daily
+description: Long historical daily records (TMAX, TMIN, PRCP) for weather stations, for working out each station's climatology and model bias.
+base_url: https://www.ncei.noaa.gov/access/services/data
+homepage: https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily
+tags: [weather, climate, history, observations, bias, kalshi]
+licence: US government public domain
+trust: verified
+freshness: daily, lagging real time by a day or more
+cache_ttl: 3600
+endpoints:
+  - id: daily
+    path: /v1
+    summary: Daily max and min temperature history for a GHCN station over a date range
+    description: >
+      stations uses GHCN ids such as USW00094728 (Central Park). Values are in the requested units, as strings.
+      Recent days may be missing or provisional; use iem.cli for the latest official highs.
+    examples:
+      - Long-term daily highs at Central Park for November
+      - Historical TMAX for Chicago Midway over the last ten years
+      - Climatology of daily temperatures at Miami airport
+    params:
+      - {name: dataset, in: query, type: string, default: daily-summaries, enum: [daily-summaries]}
+      - {name: stations, in: query, required: true, description: "GHCN ids, comma-separated, e.g. USW00094728"}
+      - {name: startDate, in: query, required: true, description: YYYY-MM-DD}
+      - {name: endDate, in: query, required: true, description: YYYY-MM-DD}
+      - {name: dataTypes, in: query, type: string, default: "TMAX,TMIN", description: "e.g. TMAX,TMIN,PRCP,SNOW"}
+      - {name: units, in: query, type: string, default: standard, enum: [standard, metric]}
+      - {name: format, in: query, type: string, default: json, enum: [json]}
+    max_items: 2000
