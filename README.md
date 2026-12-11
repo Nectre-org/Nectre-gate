@@ -68,6 +68,9 @@ source and as-of metadata took an LLM agent from 51% to 100% accuracy on procure
 ## Quick start
 
 ```bash
+git clone https://github.com/Nectre-org/Nectre-gate.git && cd Nectre-gate
+uv venv                                  # creates .venv (Python 3.11+)
+source .venv/bin/activate                # Windows: .venv\Scripts\activate
 uv pip install -e ".[dev]"               # add ",embeddings" for hybrid search
 nectre-gate load-demo                    # six keyless public APIs
 nectre-gate select                       # pick from 97 bundled sources in a terminal client; terms shown first
@@ -78,11 +81,19 @@ nectre-gate serve                        # MCP over stdio
 nectre-gate serve --http --port 8765     # MCP over streamable HTTP
 ```
 
-Connect from Claude Desktop or Claude Code:
+> **`nectre-gate: command not found`?** The command is installed inside `.venv`, so it only exists while that
+> environment is active. Run `source .venv/bin/activate` in each new terminal, or skip activation and prefix commands
+> with `uv run` (`uv run nectre-gate load-demo`), or call `.venv/bin/nectre-gate` directly. Commands are hyphenated:
+> `load-demo`, not `load demo`. Without uv: `python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"`.
+
+Connect from Claude Desktop or Claude Code. MCP clients don't see your activated shell, so give the full path to the
+command inside `.venv`:
 
 ```json
-{"mcpServers": {"nectre-gate": {"command": "nectre-gate", "args": ["serve"]}}}
+{"mcpServers": {"nectre-gate": {"command": "/path/to/Nectre-gate/.venv/bin/nectre-gate", "args": ["serve"]}}}
 ```
+
+or, with Claude Code: `claude mcp add nectre-gate -- /path/to/Nectre-gate/.venv/bin/nectre-gate serve`.
 
 ## Choosing data sources
 
