@@ -1,0 +1,28 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "star count and last push date of the github repo torvalds/linux", expect: github-rest.repo}
+- {question: "search github repositories for kubernetes operators sorted by stars", expect: github-rest.search_repos}
+- {question: "github profile of the user gvanrossum, followers and location", expect: github-rest.user}
+- {question: "newest github release tag for golang/go", expect: github-rest.latest_release}
+- {question: "current version and dependencies of the npm package next", expect: npm-registry.package_latest}
+- {question: "search npm for a markdown parser package", expect: npm-registry.search}
+- {question: "npm downloads last month for typescript", expect: npm-downloads.point}
+- {question: "daily npm download trend for webpack over the past year", expect: npm-downloads.range}
+- {question: "latest pypi release and python requirement of flask", expect: pypi-json.project}
+- {question: "dependencies of pypi package django version 3.2", expect: pypi-json.project_version}
+- {question: "pip download totals for boto3 last week", expect: pypistats.recent}
+- {question: "pypi downloads of scipy by python minor version", expect: pypistats.python_minor}
+- {question: "latest stable version and downloads of the rust crate tokio", expect: crates-io.crate}
+- {question: "search crates.io for a rust command line argument parser", expect: crates-io.search}
+- {question: "affected versions for osv advisory RUSTSEC-2021-0001", expect: osv-dev.vuln}
+- {question: "cvss base score and description of CVE-2023-4863", expect: nvd-cve.cve}
+- {question: "find high severity cve vulnerabilities in nginx", expect: nvd-cve.search}
+- {question: "end of support date for node.js 20", expect: endoflife-date.product}
+- {question: "list every product with end of life lifecycle data", expect: endoflife-date.products}
+- {question: "popular hugging face models for image classification", expect: huggingface-hub.search_models}
+- {question: "download count and licence of the hugging face model openai/whisper-large-v3", expect: huggingface-hub.model_info}
+- {question: "hugging face datasets for sentiment analysis", expect: huggingface-hub.search_datasets}
+- {question: "search packagist for a php http client library", expect: packagist.search}
+- {question: "composer install counts for symfony/http-foundation on packagist", expect: packagist.package_stats}
+- {question: "all published versions of the pypi package requests on deps.dev", expect: deps-dev.package}
+- {question: "licences and security advisories for lodash 4.17.20 npm version", expect: deps-dev.version}
+- {question: "openssf scorecard security score for github.com/kubernetes/kubernetes", expect: deps-dev.project}

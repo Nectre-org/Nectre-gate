@@ -1,0 +1,47 @@
+id: nager-date
+name: Nager.Date Public Holidays
+description: Public holidays for 100+ countries, by year, plus long weekends and the next upcoming holidays. Open-source project (MIT).
+base_url: https://date.nager.at/api/v3
+homepage: https://date.nager.at
+tags: [open-data, calendar, holidays]
+licence: MIT (project code); holiday data free to use
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: updated as governments announce holidays
+cache_ttl: 86400
+endpoints:
+  - id: public_holidays
+    path: /PublicHolidays/{year}/{country}
+    summary: All public holidays (national, bank, statutory days off) in a country for a given year
+    examples:
+      - What are the public holidays in New Zealand in 2026?
+      - Is Easter Monday a holiday in Germany?
+      - List bank holidays in the UK this year
+    params:
+      - {name: year, in: path, required: true, type: integer, description: Four-digit year}
+      - {name: country, in: path, required: true, description: ISO 3166-1 alpha-2 country code, e.g. NZ, US, DE}
+    response_fields: [date, localName, name, countryCode, global, counties, types]
+    max_items: 60
+    sample_params: {year: 2026, country: NZ}
+  - id: next_holidays
+    path: /NextPublicHolidays/{country}
+    summary: Upcoming public holidays in a country over the next 365 days
+    examples:
+      - When is the next public holiday in Australia?
+      - Upcoming holidays in Canada
+    params:
+      - {name: country, in: path, required: true, description: ISO 3166-1 alpha-2 country code}
+    response_fields: [date, localName, name, countryCode, types]
+    sample_params: {country: AU}
+  - id: long_weekends
+    path: /LongWeekend/{year}/{country}
+    summary: Long weekends in a year for a country, including bridge days
+    examples:
+      - How many long weekends does Ireland have in 2026?
+      - Long weekends in the US next year
+    params:
+      - {name: year, in: path, required: true, type: integer, description: Four-digit year}
+      - {name: country, in: path, required: true, description: ISO 3166-1 alpha-2 country code}
+    sample_params: {year: 2026, country: IE}

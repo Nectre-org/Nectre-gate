@@ -1,0 +1,40 @@
+id: npm-downloads
+name: npm Download Counts
+description: Download statistics for npm packages from the official npm downloads API - totals for a period and daily download ranges.
+base_url: https://api.npmjs.org/downloads
+homepage: https://github.com/npm/registry/blob/main/docs/download-counts.md
+tags: [developer, javascript, packages, npm, statistics]
+licence: "free public API; terms: https://docs.npmjs.com/policies/terms"
+terms:
+  level: conditions
+  commercial_use: true
+  url: https://docs.npmjs.com/policies/terms
+trust: community
+freshness: daily
+cache_ttl: 21600
+endpoints:
+  - id: point
+    path: /point/{period}/{package}
+    summary: Total npm downloads of a JavaScript package over a period (last-day, last-week, last-month, last-year or a date range)
+    examples:
+      - How many weekly downloads does react have on npm?
+      - npm download count for vue last month
+      - How popular is the left-pad package by downloads?
+    params:
+      - {name: period, in: path, required: true, default: last-week, description: "last-day, last-week, last-month, last-year, or YYYY-MM-DD:YYYY-MM-DD"}
+      - {name: package, in: path, required: true, description: "npm package name, e.g. react (comma-separate up to 128 unscoped packages)"}
+    as_of_field: end
+    sample_params: {period: last-week, package: react}
+  - id: range
+    path: /range/{period}/{package}
+    summary: Daily npm download counts for a package across a period, for download trends over time
+    examples:
+      - Daily npm downloads of express over the last month
+      - Show the download trend for svelte this year
+      - Has npm usage of moment been falling day by day?
+    params:
+      - {name: period, in: path, required: true, default: last-month, description: "last-week, last-month, last-year, or YYYY-MM-DD:YYYY-MM-DD"}
+      - {name: package, in: path, required: true, description: npm package name}
+    as_of_field: end
+    max_items: 400
+    sample_params: {period: last-month, package: express}

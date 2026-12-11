@@ -1,0 +1,52 @@
+id: noaa-tides
+name: NOAA Tides and Currents (CO-OPS)
+description: NOAA CO-OPS data API for US coastal stations — high/low tide predictions, observed water levels, water temperature and currents.
+base_url: https://api.tidesandcurrents.noaa.gov/api/prod
+homepage: https://api.tidesandcurrents.noaa.gov/api/prod/
+tags: [science, ocean, tides, coastal, water-level]
+licence: Public domain (US government work, NOAA)
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: observations every 6 minutes; predictions computed
+cache_ttl: 600
+endpoints:
+  - id: tide_predictions
+    path: /datagetter
+    summary: High and low tide times and heights for a NOAA tide station (e.g. 9414290 San Francisco) on given dates
+    examples:
+      - When is high tide in San Francisco today?
+      - Low tide times at The Battery New York tomorrow
+      - Tide table for NOAA station 8443970 Boston this week
+    params:
+      - {name: station, in: query, required: true, description: "NOAA CO-OPS station id, e.g. 9414290"}
+      - {name: product, in: query, default: predictions, enum: [predictions]}
+      - {name: date, in: query, default: today, description: "today, tomorrow or recent; or set begin_date/end_date for a range"}
+      - {name: begin_date, in: query, description: yyyyMMdd}
+      - {name: end_date, in: query, description: yyyyMMdd}
+      - {name: interval, in: query, default: hilo, description: "hilo for highs/lows, h for hourly"}
+      - {name: datum, in: query, default: MLLW}
+      - {name: units, in: query, default: metric, enum: [metric, english]}
+      - {name: time_zone, in: query, default: lst_ldt, enum: [lst_ldt, gmt, lst]}
+      - {name: format, in: query, default: json, enum: [json]}
+    response_fields: [predictions, error]
+    max_items: 60
+    sample_params: {station: "9414290"}
+  - id: observed_water_level
+    path: /datagetter
+    summary: Latest observed coastal water level (sea level) at a NOAA station, verified or preliminary
+    examples:
+      - What is the current water level at the San Francisco tide gauge?
+      - Observed sea level right now at NOAA station 8518750
+      - Is the water higher than predicted at Charleston harbor?
+    params:
+      - {name: station, in: query, required: true, description: NOAA CO-OPS station id}
+      - {name: product, in: query, default: water_level, enum: [water_level, water_temperature, air_temperature, wind]}
+      - {name: date, in: query, default: latest, description: "latest, today or recent"}
+      - {name: datum, in: query, default: MLLW}
+      - {name: units, in: query, default: metric, enum: [metric, english]}
+      - {name: time_zone, in: query, default: gmt, enum: [gmt, lst_ldt, lst]}
+      - {name: format, in: query, default: json, enum: [json]}
+    response_fields: [metadata, data, error]
+    sample_params: {station: "9414290"}

@@ -1,0 +1,27 @@
+id: common-crawl
+name: Common Crawl Index
+description: Common Crawl is an open repository of web crawl data (petabytes of pages since 2008). This lists every crawl with its date range and the CDX index API endpoint for looking up captured URLs.
+base_url: https://index.commoncrawl.org
+homepage: https://commoncrawl.org
+tags: [web crawl, web archive, open data, crawl index, datasets]
+licence: "Common Crawl terms of use: https://commoncrawl.org/terms-of-use; crawled content subject to third-party rights"
+terms:
+  level: conditions
+  attribution: Crawled pages keep their owners' rights
+  url: https://commoncrawl.org/terms-of-use
+  commercial_use: null
+trust: community
+freshness: new crawl roughly monthly
+cache_ttl: 86400
+endpoints:
+  - id: crawls
+    path: /collinfo.json
+    summary: List of Common Crawl web crawls (newest first) with crawl id, date range and CDX index URL
+    examples:
+      - What is the latest Common Crawl crawl id?
+      - When did the most recent Common Crawl dataset start and finish?
+      - List Common Crawl monthly crawl indexes
+    params: []
+    response_fields: [id, name, from, to, cdx-api]
+    max_items: 30
+    sample_params: {}

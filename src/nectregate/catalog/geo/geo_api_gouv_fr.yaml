@@ -1,0 +1,44 @@
+id: geo-api-gouv-fr
+name: API Découpage Administratif (geo.api.gouv.fr)
+description: French administrative divisions from the government's geo.api.gouv.fr - communes (with INSEE codes, postcodes, population), départements and régions, searchable by name, postcode or coordinates.
+base_url: https://geo.api.gouv.fr
+homepage: https://geo.api.gouv.fr/decoupage-administratif
+tags: [geo, france, administrative, municipalities, open-data]
+licence: "free public API (DINUM, MIT code: https://github.com/datagouv/api-geo); INSEE/IGN data under Licence Ouverte / Etalab 2.0; terms: https://geo.api.gouv.fr/cgu"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: INSEE / IGN (Licence Ouverte 2.0)
+  url: https://geo.api.gouv.fr/cgu
+trust: community
+freshness: updated with the annual official geographic code (COG)
+cache_ttl: 86400
+endpoints:
+  - id: communes
+    path: /communes
+    summary: Find French communes (municipalities) by name, postcode or lat/lon - INSEE code, postcodes, population, département and région
+    examples:
+      - Which commune is at latitude 45.76, longitude 4.83 in France?
+      - Population of the commune of Lyon
+      - Which French towns have postcode 13001?
+      - INSEE code for a French municipality
+    params:
+      - {name: nom, in: query, description: "Commune name, e.g. Lyon"}
+      - {name: codePostal, in: query, description: "Postcode, e.g. 13001"}
+      - {name: lat, in: query, type: number, description: Latitude (with lon)}
+      - {name: lon, in: query, type: number, description: Longitude (with lat)}
+      - {name: fields, in: query, default: "nom,code,codesPostaux,population,departement,region,surface,centre", description: Fields to return}
+      - {name: limit, in: query, type: integer, default: 10, description: Max results}
+    sample_params: {nom: Lyon, limit: 3}
+  - id: departements
+    path: /departements
+    summary: List or search French départements - code, name and région code
+    examples:
+      - What is the code of the Gironde département?
+      - List all departments of France
+      - Which région does département 29 belong to?
+    params:
+      - {name: nom, in: query, description: "Optional name filter, e.g. Gironde"}
+      - {name: code, in: query, description: "Optional département code, e.g. 33"}
+    max_items: 110
+    sample_params: {}

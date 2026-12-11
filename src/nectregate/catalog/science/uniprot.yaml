@@ -1,0 +1,29 @@
+id: uniprot
+name: UniProt Knowledgebase
+description: UniProtKB protein sequence and function database — protein names, genes, organisms, lengths and reviewed (Swiss-Prot) status.
+base_url: https://rest.uniprot.org
+homepage: https://www.uniprot.org/help/api
+tags: [science, proteins, biology, genes, bioinformatics]
+licence: CC BY 4.0
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: UniProt Consortium (CC BY 4.0)
+trust: community
+freshness: released every 8 weeks
+cache_ttl: 86400
+endpoints:
+  - id: search_proteins
+    path: /uniprotkb/search
+    summary: Search UniProt proteins by name, gene or organism — accession, protein name, gene names, organism, sequence length
+    examples:
+      - What is the UniProt accession for human insulin?
+      - Find proteins encoded by the BRCA1 gene
+      - Reviewed hemoglobin proteins in mouse
+    params:
+      - {name: query, in: query, required: true, description: "UniProt query, e.g. insulin AND organism_id:9606 AND reviewed:true"}
+      - {name: format, in: query, default: json, enum: [json]}
+      - {name: size, in: query, type: integer, default: 10}
+      - {name: fields, in: query, default: "accession,protein_name,gene_names,organism_name,length,reviewed,cc_function"}
+    response_fields: [results.primaryAccession, results.entryType, results.proteinDescription.recommendedName.fullName.value, results.genes.geneName.value, results.organism.scientificName, results.sequence.length, results.comments.texts.value]
+    sample_params: {query: "insulin AND organism_id:9606"}

@@ -1,0 +1,39 @@
+id: npm-registry
+name: npm Registry
+description: The public npm registry for JavaScript/Node.js packages - latest package metadata, full-text package search, plus download counts from the npm downloads API.
+base_url: https://registry.npmjs.org
+homepage: https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md
+tags: [developer, javascript, nodejs, packages, npm]
+licence: "free public registry API; terms: https://docs.npmjs.com/policies/terms"
+terms:
+  level: conditions
+  commercial_use: true
+  url: https://docs.npmjs.com/policies/terms
+trust: community
+freshness: live
+cache_ttl: 3600
+endpoints:
+  - id: package_latest
+    path: /{package}/latest
+    summary: Latest version of an npm (Node.js / JavaScript) package - version number, description, licence, dependencies, repository, Node engine
+    examples:
+      - What is the latest version of express on npm?
+      - What dependencies does the npm package axios have?
+      - Which licence is the lodash npm package under?
+    params:
+      - {name: package, in: path, required: true, description: "npm package name, e.g. express (scoped: @types/node)"}
+    response_fields: [name, version, description, license, homepage, repository.url, engines, dependencies, peerDependencies, keywords, maintainers.name, deprecated]
+    max_items: 100
+    sample_params: {package: express}
+  - id: search
+    path: /-/v1/search
+    summary: Search npm packages by keyword - name, description, version, weekly/monthly downloads, last publish date
+    examples:
+      - Find an npm package for date pickers in React
+      - Search npm for a CSV parsing library
+      - Which JavaScript packages exist for rate limiting?
+    params:
+      - {name: text, in: query, required: true, description: "Search text, e.g. 'csv parser' (supports keywords:, author: qualifiers)"}
+      - {name: size, in: query, type: integer, default: 10, description: Number of results (max 250)}
+    response_fields: [total, objects.package.name, objects.package.version, objects.package.description, objects.package.date, objects.package.license, objects.package.links.repository, objects.downloads, objects.updated]
+    sample_params: {text: csv parser, size: 5}

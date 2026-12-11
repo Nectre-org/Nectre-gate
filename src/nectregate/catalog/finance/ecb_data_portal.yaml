@@ -1,0 +1,77 @@
+id: ecb-data-portal
+name: ECB Data Portal (European Central Bank statistics)
+description: Official European Central Bank statistics via the SDMX web service - ECB policy interest rates, euro area HICP inflation, euro area government bond yield curve, and any other ECB series by key. Observations come back as SDMX-JSON (time periods listed under structure.dimensions.observation).
+base_url: https://data-api.ecb.europa.eu/service
+homepage: https://data.ecb.europa.eu/help/api/overview
+tags: [finance, central-bank, interest-rates, inflation, euro-area, ecb]
+licence: "free reuse with the ECB cited as the source; terms: https://www.ecb.europa.eu/home/disclaimer/html/index.en.html"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: 'Source: European Central Bank'
+  url: https://www.ecb.europa.eu/home/disclaimer/html/index.en.html
+trust: community
+freshness: daily (rates, yields), monthly (inflation)
+cache_ttl: 3600
+endpoints:
+  - id: key_interest_rates
+    path: /data/FM/D.U2.EUR.4F.KR.{rate}.LEV
+    summary: ECB monetary policy key interest rates - deposit facility rate, main refinancing operations rate, marginal lending facility rate
+    examples:
+      - What is the ECB deposit facility rate now?
+      - Current European Central Bank main refinancing rate
+      - When did the ECB last change its policy interest rate?
+    params:
+      - {name: rate, in: path, required: true, default: DFR, enum: [DFR, MRR_FR, MLFR], description: "DFR deposit facility, MRR_FR main refinancing fixed rate, MLFR marginal lending facility"}
+      - {name: format, in: query, default: jsondata, enum: [jsondata], description: Response format}
+      - {name: lastNObservations, in: query, type: integer, default: 5, description: Number of most recent daily observations}
+    response_fields: [header.prepared, dataSets.series, structure.name, structure.dimensions.observation.values.id]
+    as_of_field: header.prepared
+    max_items: 100
+    sample_params: {rate: DFR, lastNObservations: 3}
+  - id: hicp_inflation
+    path: /data/ICP/M.{area}.N.000000.4.ANR
+    summary: Harmonised Index of Consumer Prices (HICP) annual inflation rate, monthly, for the euro area or an EU member state
+    examples:
+      - Euro area inflation rate latest month
+      - What is HICP inflation in Germany?
+      - Eurozone consumer price inflation year over year
+    params:
+      - {name: area, in: path, required: true, default: U2, description: "U2 for euro area, or a country code such as DE, FR, IT, ES"}
+      - {name: format, in: query, default: jsondata, enum: [jsondata], description: Response format}
+      - {name: lastNObservations, in: query, type: integer, default: 12, description: Number of most recent monthly observations}
+    response_fields: [header.prepared, dataSets.series, structure.name, structure.dimensions.observation.values.id]
+    as_of_field: header.prepared
+    max_items: 100
+    sample_params: {area: U2, lastNObservations: 6}
+  - id: euro_yield_curve
+    path: /data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.{maturity}
+    summary: Euro area government bond yield curve spot rate (AAA and all issuers Svensson curve) for a maturity, daily
+    examples:
+      - Euro area 10-year government bond yield today
+      - ECB yield curve 2 year spot rate
+      - Eurozone sovereign 30y spot yield
+    params:
+      - {name: maturity, in: path, required: true, default: SR_10Y, description: "Spot rate maturity code, e.g. SR_3M, SR_1Y, SR_2Y, SR_5Y, SR_10Y, SR_30Y"}
+      - {name: format, in: query, default: jsondata, enum: [jsondata], description: Response format}
+      - {name: lastNObservations, in: query, type: integer, default: 10, description: Number of most recent daily observations}
+    response_fields: [header.prepared, dataSets.series, structure.name, structure.dimensions.observation.values.id]
+    as_of_field: header.prepared
+    max_items: 100
+    sample_params: {maturity: SR_10Y, lastNObservations: 5}
+  - id: series
+    path: /data/{flow}/{key}
+    summary: Any ECB Data Portal statistical series by dataflow and SDMX series key (money supply, bank lending, balance of payments, etc.)
+    examples:
+      - Fetch ECB series BSI M.U2.Y.V.M30.X.1.U2.2300.Z01.E (M3 money supply)
+      - Get an ECB SDMX series by dataflow and key
+      - Euro area M3 monetary aggregate growth from the ECB
+    params:
+      - {name: flow, in: path, required: true, description: "Dataflow id, e.g. BSI, EXR, ICP, FM, YC, MIR"}
+      - {name: key, in: path, required: true, description: "Series key with dimensions joined by dots, e.g. M.U2.Y.V.M30.X.I.U2.2300.Z01.A"}
+      - {name: format, in: query, default: jsondata, enum: [jsondata], description: Response format}
+      - {name: lastNObservations, in: query, type: integer, default: 12, description: Number of most recent observations}
+    response_fields: [header.prepared, dataSets.series, structure.name, structure.dimensions.series, structure.dimensions.observation.values.id]
+    as_of_field: header.prepared
+    max_items: 100
+    sample_params: {flow: BSI, key: M.U2.Y.V.M30.X.I.U2.2300.Z01.A, lastNObservations: 3}

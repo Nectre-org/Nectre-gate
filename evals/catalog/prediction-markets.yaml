@@ -1,0 +1,16 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "highest volume Polymarket yes/no markets today", expect: polymarket-gamma.markets}
+- {question: "polymarket odds on a recession this year", expect: polymarket-gamma.search}
+- {question: "every market and price in a polymarket event slug", expect: polymarket-gamma.event_by_slug}
+- {question: "polymarket CLOB order book bids and asks for a token", expect: polymarket-clob.order_book}
+- {question: "polymarket mid price implied probability for a token id", expect: polymarket-clob.midpoint}
+- {question: "cost to sell a polymarket share at the best price", expect: polymarket-clob.best_price}
+- {question: "polymarket probability history over time for an outcome token", expect: polymarket-data.prices_history}
+- {question: "kalshi contracts for CPI series with yes bid and ask", expect: kalshi.markets}
+- {question: "list open kalshi events in a series", expect: kalshi.events}
+- {question: "all contracts and prices in a kalshi event ticker", expect: kalshi.event}
+- {question: "kalshi series settlement source and contract terms", expect: kalshi.series}
+- {question: "kalshi yes and no bids order book for a market ticker", expect: kalshi.orderbook}
+- {question: "recent executed trades on kalshi markets", expect: kalshi.trades}
+- {question: "manifold markets community forecast on a topic", expect: manifold-markets.search_markets}
+- {question: "probability of a manifold market from its slug", expect: manifold-markets.market_by_slug}

@@ -1,0 +1,35 @@
+id: open-meteo-climate
+name: Open-Meteo Climate Change Projections
+description: Open-Meteo climate API — downscaled CMIP6 climate model projections of daily temperature and precipitation from 1950 to 2050 for any location.
+base_url: https://climate-api.open-meteo.com/v1
+homepage: https://open-meteo.com/en/docs/climate-api
+tags: [weather, climate-change, cmip6, projections]
+licence: CC BY 4.0 (data; attribution to Open-Meteo and CMIP6 modelling groups)
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Free API is for non-commercial use only; commercial use needs a paid Open-Meteo plan
+  attribution: Weather data by Open-Meteo.com (CC BY 4.0)
+  url: https://open-meteo.com/en/terms
+trust: community
+freshness: static model projections
+cache_ttl: 604800
+endpoints:
+  - id: cmip6_climate_projection
+    path: /climate
+    summary: Future climate change projections to 2050 (CMIP6 models) — projected daily temperatures and rainfall for a place in coming decades
+    examples:
+      - How hot will summers in Madrid be in 2050 under climate change?
+      - Projected rainfall in Nairobi in the 2040s from CMIP6 models
+      - Climate model projections of future temperatures for Melbourne
+    params:
+      - {name: latitude, in: query, required: true, type: number}
+      - {name: longitude, in: query, required: true, type: number}
+      - {name: start_date, in: query, required: true, description: "YYYY-MM-DD, 1950 to 2050"}
+      - {name: end_date, in: query, required: true, description: YYYY-MM-DD}
+      - {name: models, in: query, default: MRI_AGCM3_2_S, description: "e.g. EC_Earth3P_HR, MPI_ESM1_2_XR, MRI_AGCM3_2_S, CMCC_CM2_VHR4"}
+      - {name: daily, in: query, default: "temperature_2m_max,temperature_2m_min,precipitation_sum"}
+    response_fields: [latitude, longitude, daily, daily_units]
+    max_items: 400
+    sample_params: {latitude: 40.42, longitude: -3.70, start_date: "2050-07-01", end_date: "2050-07-31"}

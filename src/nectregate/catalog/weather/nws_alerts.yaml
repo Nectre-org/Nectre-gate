@@ -1,0 +1,30 @@
+id: nws-alerts
+name: NWS Active Weather Alerts
+description: US National Weather Service active watches, warnings and advisories (tornado, hurricane, flood, winter storm, heat) by state, zone or point.
+base_url: https://api.weather.gov
+homepage: https://www.weather.gov/documentation/services-web-api
+tags: [weather, alerts, warnings, severe-weather, us]
+licence: Public domain (US government work, NOAA/NWS)
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: live
+cache_ttl: 120
+endpoints:
+  - id: active_warnings
+    path: /alerts/active
+    summary: Active US severe weather warnings, watches and advisories (tornado warning, flood watch, winter storm, heat advisory) for a state or point
+    examples:
+      - Are there any tornado warnings in Oklahoma right now?
+      - Active severe weather alerts for Florida
+      - Is there a winter storm warning in effect for Denver?
+    params:
+      - {name: area, in: query, description: "US state or marine area code, e.g. CA, TX"}
+      - {name: point, in: query, description: "lat,lon e.g. 39.74,-104.99"}
+      - {name: severity, in: query, description: "Extreme, Severe, Moderate, Minor"}
+      - {name: event, in: query, description: "Event name, e.g. Tornado Warning"}
+    response_fields: [updated, title, features.properties.event, features.properties.severity, features.properties.urgency, features.properties.headline, features.properties.areaDesc, features.properties.onset, features.properties.expires, features.properties.senderName, features.properties.instruction]
+    as_of_field: updated
+    max_chars: 600
+    sample_params: {area: CA}

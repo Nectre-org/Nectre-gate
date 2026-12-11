@@ -1,0 +1,14 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "which days are national holidays in Japan in 2027", expect: nager-date.public_holidays}
+- {question: "next statutory holiday coming up in France", expect: nager-date.next_holidays}
+- {question: "best bridge days for a four day weekend in Spain", expect: nager-date.long_weekends}
+- {question: "look up a book by keyword to see its first publication year and author", expect: open-library.search_books}
+- {question: "full description and subject list for an Open Library work id", expect: open-library.book_work}
+- {question: "birth date and most famous work of novelist Agatha Christie", expect: open-library.search_authors}
+- {question: "free downloadable classic novels by Mark Twain", expect: gutendex.search_free_ebooks}
+- {question: "download links and formats for Gutenberg ebook number 11", expect: gutendex.gutenberg_book}
+- {question: "Metropolitan Museum objects matching the word tapestry", expect: met-museum.search_met_artworks}
+- {question: "artist, medium and image for Metropolitan Museum object id 45734", expect: met-museum.met_object}
+- {question: "works by Georgia O'Keeffe held at the Art Institute of Chicago", expect: art-institute-chicago.search_aic_artworks}
+- {question: "description and gallery location of AIC artwork id 111628", expect: art-institute-chicago.aic_artwork}
+- {question: "nutrition facts and allergens for a food barcode I scanned", expect: open-food-facts.food_product_by_barcode}

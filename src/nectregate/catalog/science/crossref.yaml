@@ -1,0 +1,42 @@
+id: crossref
+name: Crossref REST API
+description: Metadata for 160+ million scholarly works registered with Crossref DOIs — articles, books, conference papers — plus journals and publishers.
+base_url: https://api.crossref.org
+homepage: https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+tags: [science, research, doi, citations, journals]
+licence: "Crossref metadata: free to use for any purpose (facts not subject to copyright); some abstracts may be copyrighted"
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: updated continuously as publishers deposit DOIs
+cache_ttl: 3600
+endpoints:
+  - id: search_works_by_doi_metadata
+    path: /works
+    summary: Search Crossref DOI metadata for scholarly works — title, authors, journal, publisher, publication date, citation count, DOI
+    examples:
+      - What is the DOI for the paper "Attention is all you need"?
+      - Find journal articles on microplastics published by Elsevier
+      - Look up bibliographic metadata to cite a paper on CRISPR gene editing
+    params:
+      - {name: query, in: query, description: Free-text bibliographic query (title, author, etc.)}
+      - {name: query.author, in: query, description: Author name}
+      - {name: filter, in: query, description: "Crossref filters, e.g. from-pub-date:2024-01-01,type:journal-article"}
+      - {name: sort, in: query, description: "e.g. relevance, published, is-referenced-by-count"}
+      - {name: rows, in: query, type: integer, default: 5, description: Number of results (max 1000)}
+      - {name: select, in: query, default: "DOI,title,author,container-title,publisher,published,type,is-referenced-by-count,URL"}
+    response_fields: [message.total-results, message.items.DOI, message.items.title, message.items.author.given, message.items.author.family, message.items.container-title, message.items.publisher, message.items.published, message.items.type, message.items.is-referenced-by-count, message.items.URL]
+    sample_params: {query: crispr}
+  - id: search_journals
+    path: /journals
+    summary: Find academic journals registered with Crossref — title, publisher, ISSN, subjects, DOI counts
+    examples:
+      - What is the ISSN of the journal Nature Communications?
+      - Which publisher publishes the Journal of Hydrology?
+      - How many DOIs has a given scientific journal registered?
+    params:
+      - {name: query, in: query, required: true, description: Journal title words}
+      - {name: rows, in: query, type: integer, default: 5}
+    response_fields: [message.total-results, message.items.title, message.items.publisher, message.items.ISSN, message.items.subjects, message.items.counts.total-dois]
+    sample_params: {query: hydrology}

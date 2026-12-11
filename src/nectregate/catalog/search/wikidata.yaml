@@ -1,0 +1,59 @@
+id: wikidata
+name: Wikidata
+description: The free, structured knowledge base behind Wikipedia — entities (Q-ids) for people, places, organisations, works and concepts with labels, descriptions, aliases and statements (properties like P569 date of birth), plus SPARQL queries.
+base_url: https://www.wikidata.org
+homepage: https://www.wikidata.org/wiki/Wikidata:Data_access
+tags: [search, knowledge graph, wikidata, entities, linked data, structured data, sparql, qid]
+licence: "CC0 1.0 (structured data); Wikimedia Terms of Use and User-Agent policy apply"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: 10 requests/minute for clients without a contact User-Agent
+  url: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+trust: community
+freshness: continuously edited
+cache_ttl: 3600
+endpoints:
+  - id: search_entities
+    path: /w/api.php
+    summary: Find Wikidata entity ids (Q-ids or P-ids) by name or alias, with short descriptions
+    examples:
+      - What is the Wikidata Q-id for Douglas Adams?
+      - Look up the Wikidata entity for Auckland
+      - Find the Wikidata property id for "date of birth"
+    params:
+      - {name: search, in: query, required: true, description: Label or alias to search for}
+      - {name: action, in: query, default: wbsearchentities, description: Fixed}
+      - {name: language, in: query, default: en, description: Language code for matching and labels}
+      - {name: type, in: query, default: item, enum: [item, property, lexeme]}
+      - {name: limit, in: query, type: integer, default: 10, description: Max 50}
+      - {name: format, in: query, default: json}
+    response_fields: [search.id, search.label, search.description, search.concepturi, search.match]
+    sample_params: {search: Douglas Adams}
+  - id: entity
+    path: /w/api.php
+    summary: Labels, description, aliases and Wikipedia link for one or more Wikidata entities by Q-id
+    examples:
+      - What does Wikidata say Q42 is?
+      - English label, aliases and Wikipedia page for Wikidata item Q64
+      - Describe Wikidata entities Q1 and Q2
+    params:
+      - {name: ids, in: query, required: true, description: "Entity ids separated by |, e.g. Q42|Q64"}
+      - {name: action, in: query, default: wbgetentities, description: Fixed}
+      - {name: props, in: query, default: "labels|descriptions|aliases|sitelinks/urls", description: Which parts to return}
+      - {name: languages, in: query, default: en, description: Language codes separated by |}
+      - {name: sitefilter, in: query, default: enwiki, description: Which Wikipedia sitelinks to include}
+      - {name: format, in: query, default: json}
+    sample_params: {ids: Q42}
+  - id: statements
+    path: /w/rest.php/wikibase/v1/entities/items/{item_id}/statements
+    summary: Statements (facts/claims) of a Wikidata item, optionally just one property, e.g. P569 date of birth, P36 capital, P1082 population
+    examples:
+      - What is the date of birth (P569) recorded on Wikidata item Q42?
+      - Population statements for Wikidata Q60 (P1082)
+      - All Wikidata claims for a given Q-id
+    params:
+      - {name: item_id, in: path, required: true, description: Item id, e.g. Q42}
+      - {name: property, in: query, description: Only this property id, e.g. P569}
+    max_chars: 4000
+    sample_params: {item_id: Q42, property: P569}

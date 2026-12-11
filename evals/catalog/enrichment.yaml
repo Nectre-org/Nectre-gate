@@ -1,0 +1,9 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "registration and expiration date of the domain github.com", expect: rdap-lookup.domain}
+- {question: "which organisation is the network 185.199.108.153 allocated to", expect: rdap-lookup.ip}
+- {question: "holder of autonomous system AS32934", expect: rdap-lookup.autnum}
+- {question: "dns mx record lookup for outlook.com", expect: google-public-dns.resolve}
+- {question: "legal entity identifier and registered address for Volkswagen AG", expect: gleif-lei.search_entities}
+- {question: "details for LEI code 529900J2KCFIPEYJIE34", expect: gleif-lei.lei_record}
+- {question: "ultimate parent company of the legal entity with this LEI", expect: gleif-lei.ultimate_parent}
+- {question: "geolocate IP 1.1.1.1 to country, city and ISP", expect: ipwhois-geo.ip_geolocation}

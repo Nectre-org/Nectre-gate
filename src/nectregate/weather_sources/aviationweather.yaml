@@ -5,6 +5,9 @@ base_url: https://aviationweather.gov/api/data
 homepage: https://aviationweather.gov/data/api/
 tags: [weather, observations, metar, taf, intraday, kalshi]
 licence: US government public domain
+terms:
+  level: open
+  commercial_use: true
 trust: verified
 freshness: live (METARs about hourly, specials as issued)
 cache_ttl: 60

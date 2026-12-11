@@ -1,0 +1,101 @@
+id: bluesky-public
+name: Bluesky (public AppView)
+description: Public, unauthenticated read access to the Bluesky social network (AT Protocol) — user profiles, posts by an account, followers, post threads with replies, account search, trending topics and the "What's Hot" feed.
+base_url: https://public.api.bsky.app/xrpc
+homepage: https://bsky.network/docs/
+tags: [social, bluesky, atproto, social media, posts, microblogging, twitter alternative]
+licence: "Bluesky Terms of Service + Developer Guidelines: https://bsky.network/docs/developer-guidelines; content owned by authors"
+terms:
+  level: conditions
+  attribution: Posts are owned by their authors
+  url: https://bsky.network/docs/developer-guidelines
+  commercial_use: null
+trust: community
+freshness: live
+cache_ttl: 300
+endpoints:
+  - id: profile
+    path: /app.bsky.actor.getProfile
+    summary: Bluesky user profile by handle or DID — display name, bio, follower/following/post counts
+    examples:
+      - How many followers does bsky.app have on Bluesky?
+      - Show the Bluesky profile and bio for a handle
+      - When did this account join Bluesky and how many posts has it made?
+    params:
+      - {name: actor, in: query, required: true, description: "Handle (e.g. bsky.app, nytimes.com) or DID"}
+    response_fields: [did, handle, displayName, description, followersCount, followsCount, postsCount, createdAt, indexedAt]
+    sample_params: {actor: bsky.app}
+  - id: author_feed
+    path: /app.bsky.feed.getAuthorFeed
+    summary: Recent posts (skeets) and reposts by a Bluesky account, newest first, with like/repost/reply counts
+    examples:
+      - What has bsky.app posted recently on Bluesky?
+      - Latest Bluesky posts from a given handle
+      - Show me this person's recent skeets
+    params:
+      - {name: actor, in: query, required: true, description: Handle or DID}
+      - {name: limit, in: query, type: integer, default: 20, description: Max 100}
+      - {name: filter, in: query, enum: [posts_with_replies, posts_no_replies, posts_with_media, posts_and_author_threads]}
+    response_fields: [feed.post.uri, feed.post.author.handle, feed.post.record.text, feed.post.record.createdAt, feed.post.likeCount, feed.post.repostCount, feed.post.replyCount, feed.reason]
+    sample_params: {actor: bsky.app, limit: 10}
+  - id: search_accounts
+    path: /app.bsky.actor.searchActors
+    summary: Search Bluesky accounts/users by name, handle or bio keywords
+    examples:
+      - Find NASA accounts on Bluesky
+      - Search Bluesky users who mention climate science in their bio
+      - What is the Bluesky handle of The Guardian?
+    params:
+      - {name: q, in: query, required: true, description: Search words}
+      - {name: limit, in: query, type: integer, default: 10, description: Max 100}
+    response_fields: [actors.did, actors.handle, actors.displayName, actors.description, actors.createdAt]
+    max_chars: 500
+    sample_params: {q: nasa, limit: 5}
+  - id: followers
+    path: /app.bsky.graph.getFollowers
+    summary: Accounts that follow a Bluesky user (follower list)
+    examples:
+      - Who follows bsky.app on Bluesky?
+      - List some followers of a Bluesky account
+      - Show the follower list for a handle
+    params:
+      - {name: actor, in: query, required: true, description: Handle or DID}
+      - {name: limit, in: query, type: integer, default: 25, description: Max 100}
+    response_fields: [subject.handle, subject.followersCount, followers.handle, followers.displayName, followers.description]
+    max_chars: 300
+    sample_params: {actor: bsky.app, limit: 10}
+  - id: post_thread
+    path: /app.bsky.feed.getPostThread
+    summary: A Bluesky post with its replies (conversation thread) by at:// URI
+    examples:
+      - Show the replies to this Bluesky post
+      - Read the full Bluesky conversation thread for an at:// post URI
+      - What are people replying to this skeet?
+    params:
+      - {name: uri, in: query, required: true, description: "Post AT-URI, e.g. at://bsky.app/app.bsky.feed.post/3l6oveex3ii2l"}
+      - {name: depth, in: query, type: integer, default: 3, description: Reply depth}
+    response_fields: [thread.post.uri, thread.post.author.handle, thread.post.record.text, thread.post.record.createdAt, thread.post.likeCount, thread.post.replyCount, thread.replies.post.author.handle, thread.replies.post.record.text, thread.replies.post.likeCount]
+    sample_params: {uri: "at://bsky.app/app.bsky.feed.post/3l6oveex3ii2l"}
+  - id: trending_topics
+    path: /app.bsky.unspecced.getTrendingTopics
+    summary: Topics trending on Bluesky right now
+    examples:
+      - What's trending on Bluesky right now?
+      - Current trending topics on Bluesky social
+      - What are people talking about on Bluesky today?
+    params:
+      - {name: limit, in: query, type: integer, default: 10}
+    response_fields: [topics.topic, topics.displayName, topics.description, topics.link, suggested.topic]
+    sample_params: {limit: 10}
+  - id: whats_hot
+    path: /app.bsky.feed.getFeed
+    summary: Popular posts from a Bluesky custom feed — defaults to the official "Discover / What's Hot" feed of top posts
+    examples:
+      - Show the most popular posts on Bluesky right now
+      - Top viral skeets in the Bluesky Discover feed
+      - Read posts from a Bluesky custom feed generator
+    params:
+      - {name: feed, in: query, default: "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot", description: Feed generator AT-URI}
+      - {name: limit, in: query, type: integer, default: 20, description: Max 100}
+    response_fields: [feed.post.uri, feed.post.author.handle, feed.post.record.text, feed.post.record.createdAt, feed.post.likeCount, feed.post.repostCount]
+    sample_params: {limit: 10}

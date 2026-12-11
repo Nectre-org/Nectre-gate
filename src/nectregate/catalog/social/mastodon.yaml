@@ -1,0 +1,98 @@
+id: mastodon-social
+name: Mastodon (mastodon.social)
+description: Public Mastodon REST API on mastodon.social, the flagship server of the federated, open-source Mastodon network (fediverse) — trending posts, hashtags and news links, hashtag timelines, account lookup and server info.
+base_url: https://mastodon.social/api
+homepage: https://docs.joinmastodon.org/api/
+tags: [social, mastodon, fediverse, activitypub, toots, hashtags, microblogging, twitter alternative]
+licence: "content owned by authors (attribute); mastodon.social terms: https://mastodon.social/terms; software AGPL-3.0"
+terms:
+  level: conditions
+  attribution: Posts are owned by their authors; attribute them
+  url: https://mastodon.social/terms
+  commercial_use: null
+trust: community
+freshness: live
+cache_ttl: 300
+endpoints:
+  - id: trending_posts
+    path: /v1/trends/statuses
+    summary: Trending posts (toots) on Mastodon right now, with boosts and favourites
+    examples:
+      - What are the most popular toots on Mastodon today?
+      - Trending posts in the fediverse
+      - Show viral Mastodon statuses right now
+    params:
+      - {name: limit, in: query, type: integer, default: 20, description: Max 40}
+    response_fields: [created_at, url, account.acct, content, language, reblogs_count, favourites_count, replies_count]
+    max_chars: 1000
+    sample_params: {limit: 10}
+  - id: trending_tags
+    path: /v1/trends/tags
+    summary: Trending hashtags on Mastodon with daily usage counts
+    examples:
+      - Which hashtags are trending on Mastodon?
+      - Popular fediverse hashtags this week
+      - What topics are Mastodon users tagging today?
+    params:
+      - {name: limit, in: query, type: integer, default: 10, description: Max 20}
+    response_fields: [name, url, history]
+    sample_params: {limit: 10}
+  - id: trending_links
+    path: /v1/trends/links
+    summary: News articles and links being shared most on Mastodon right now
+    examples:
+      - What news stories are Mastodon users sharing?
+      - Most shared links and articles on the fediverse today
+      - Trending news on Mastodon
+    params:
+      - {name: limit, in: query, type: integer, default: 10, description: Max 20}
+    response_fields: [url, title, description, provider_name, published_at, history]
+    max_chars: 500
+    sample_params: {limit: 10}
+  - id: hashtag_timeline
+    path: /v1/timelines/tag/{hashtag}
+    summary: Latest public Mastodon posts using a hashtag
+    examples:
+      - Latest Mastodon posts tagged #python
+      - What are people tooting about #climate?
+      - Recent fediverse posts with the hashtag photography
+    params:
+      - {name: hashtag, in: path, required: true, description: "Hashtag, without the leading hash sign"}
+      - {name: limit, in: query, type: integer, default: 20, description: Max 40}
+    response_fields: [created_at, url, account.acct, content, language, reblogs_count, favourites_count]
+    max_chars: 1000
+    sample_params: {hashtag: python, limit: 10}
+  - id: account_lookup
+    path: /v1/accounts/lookup
+    summary: Look up a Mastodon account by username or user@server — bio, followers, following, post counts
+    examples:
+      - How many followers does Gargron have on Mastodon?
+      - Look up the Mastodon account user@mastodon.social
+      - Profile and bio of a fediverse user
+    params:
+      - {name: acct, in: query, required: true, description: "username (on mastodon.social) or username@server"}
+    response_fields: [id, acct, display_name, note, url, created_at, followers_count, following_count, statuses_count, last_status_at, bot]
+    sample_params: {acct: Gargron}
+  - id: search_hashtags
+    path: /v2/search
+    summary: Search Mastodon hashtags (and known accounts) by keyword, with usage history
+    examples:
+      - Find Mastodon hashtags related to gardening
+      - Is there a fediverse hashtag for linux and how much is it used?
+      - Search Mastodon for tags about cycling
+    params:
+      - {name: q, in: query, required: true, description: Search words}
+      - {name: type, in: query, default: hashtags, enum: [hashtags, accounts]}
+      - {name: limit, in: query, type: integer, default: 10}
+    response_fields: [hashtags.name, hashtags.url, hashtags.history, accounts.acct, accounts.display_name, accounts.followers_count]
+    sample_params: {q: gardening}
+  - id: instance_info
+    path: /v2/instance
+    summary: Information about the mastodon.social server — version, monthly active users, rules, registration status
+    examples:
+      - How many active users does mastodon.social have?
+      - What Mastodon version is mastodon.social running?
+      - Server rules for mastodon.social
+    params: []
+    response_fields: [domain, title, version, description, usage, registrations.enabled, rules.text, contact.email]
+    sample_params: {}

@@ -5,6 +5,9 @@ base_url: https://api.openalex.org
 homepage: https://openalex.org
 tags: [research, academic, science]
 licence: CC0
+terms:
+  level: open
+  commercial_use: true
 trust: community
 freshness: updated weekly
 cache_ttl: 3600

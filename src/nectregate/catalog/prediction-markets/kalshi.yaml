@@ -1,0 +1,99 @@
+id: kalshi
+name: Kalshi Prediction Market Data
+description: Kalshi, the CFTC-regulated US event contract exchange - public market data on series, events and markets (yes/no prices in dollars, volume, open interest, rules), order books and trades, covering economics (Fed rates, CPI), politics, weather, sports and more.
+base_url: https://api.elections.kalshi.com/trade-api/v2
+homepage: https://docs.kalshi.com/getting_started/quick_start_market_data
+tags: [prediction-markets, kalshi, event-contracts, cftc, probabilities]
+licence: "free public market-data endpoints, no key; terms: https://kalshi.com/developer-agreement"
+terms:
+  level: restricted
+  restrictions:
+  - Use is governed by the Kalshi Developer Agreement, which could not be reviewed for this catalog; read it before use
+  url: https://kalshi.com/developer-agreement
+  commercial_use: null
+trust: community
+freshness: live
+cache_ttl: 30
+endpoints:
+  - id: markets
+    path: /markets
+    summary: Kalshi markets (contracts) with yes bid/ask and last price in dollars, volume, open interest and close time, filterable by series or event ticker
+    examples:
+      - Kalshi odds on the Fed rate decision (series KXFED)
+      - Open Kalshi contracts in an event with yes bid and ask
+      - Which Kalshi markets close next?
+    params:
+      - {name: series_ticker, in: query, description: "Series ticker, e.g. KXFED, KXCPIYOY, KXHIGHNY"}
+      - {name: event_ticker, in: query, description: "Event ticker, e.g. KXFED-27APR"}
+      - {name: status, in: query, default: open, enum: [unopened, open, closed, settled], description: Market status}
+      - {name: limit, in: query, type: integer, default: 20, description: Number of markets (max 1000)}
+      - {name: cursor, in: query, description: Pagination cursor from a previous response}
+    response_fields: [cursor, markets.ticker, markets.event_ticker, markets.title, markets.yes_sub_title, markets.status, markets.close_time, markets.yes_bid_dollars, markets.yes_ask_dollars, markets.last_price_dollars, markets.volume_fp, markets.volume_24h_fp, markets.open_interest_fp]
+    max_items: 100
+    sample_params: {series_ticker: KXFED, limit: 10}
+  - id: events
+    path: /events
+    summary: Kalshi events (a question with one or more contracts) - title, category, series, optionally with nested markets
+    examples:
+      - What Kalshi events are open in Economics?
+      - List Kalshi event tickers for a series
+      - Browse open Kalshi prediction events
+    params:
+      - {name: series_ticker, in: query, description: Series ticker to filter by}
+      - {name: status, in: query, default: open, enum: [unopened, open, closed, settled], description: Event status}
+      - {name: with_nested_markets, in: query, type: boolean, default: false, description: Include each event's markets}
+      - {name: limit, in: query, type: integer, default: 20, description: Number of events (max 200)}
+      - {name: cursor, in: query, description: Pagination cursor}
+    response_fields: [cursor, events.event_ticker, events.series_ticker, events.title, events.sub_title, events.category, events.mutually_exclusive, events.markets.ticker, events.markets.yes_sub_title, events.markets.last_price_dollars]
+    max_items: 100
+    sample_params: {limit: 10}
+  - id: event
+    path: /events/{event_ticker}
+    summary: One Kalshi event by ticker with all its markets - strikes or outcomes, yes prices, volume and rules
+    examples:
+      - Kalshi probabilities for each fed funds range at the April 2027 meeting (KXFED-27APR)
+      - Show every contract in a Kalshi event
+      - Kalshi event KXELONMARS-99 prices
+    params:
+      - {name: event_ticker, in: path, required: true, description: "Event ticker, e.g. KXFED-27APR"}
+      - {name: with_nested_markets, in: query, type: boolean, default: true, description: Nest markets in the event}
+    response_fields: [event.event_ticker, event.title, event.sub_title, event.category, event.markets.ticker, event.markets.yes_sub_title, event.markets.yes_bid_dollars, event.markets.yes_ask_dollars, event.markets.last_price_dollars, event.markets.volume_fp, event.markets.close_time, event.markets.rules_primary]
+    max_items: 100
+    sample_params: {event_ticker: KXELONMARS-99}
+  - id: series
+    path: /series/{series_ticker}
+    summary: Kalshi series metadata - title, category, frequency, settlement sources and contract terms URL
+    examples:
+      - What does the Kalshi KXFED series settle on?
+      - Settlement source for a Kalshi recurring market series
+      - How often does a Kalshi series list new events?
+    params:
+      - {name: series_ticker, in: path, required: true, description: "Series ticker, e.g. KXFED"}
+    response_fields: [series.ticker, series.title, series.category, series.frequency, series.settlement_sources, series.contract_terms_url, series.tags]
+    sample_params: {series_ticker: KXFED}
+  - id: orderbook
+    path: /markets/{ticker}/orderbook
+    summary: Kalshi order book for one market - resting yes and no bids as [price in dollars, contracts]
+    examples:
+      - Kalshi order book depth for a contract
+      - Yes and no bids on a Kalshi market ticker
+      - How liquid is this Kalshi contract?
+    params:
+      - {name: ticker, in: path, required: true, description: "Market ticker, e.g. KXELONMARS-99"}
+      - {name: depth, in: query, type: integer, default: 10, description: Price levels per side (0 = all)}
+    sample_params: {ticker: KXELONMARS-99, depth: 10}
+  - id: trades
+    path: /markets/trades
+    summary: Recent executed trades on Kalshi, across all markets or for one ticker - yes/no price, size, taker side, time
+    examples:
+      - Latest trades on Kalshi
+      - Recent fills on a Kalshi market ticker
+      - What prices did a Kalshi contract trade at today?
+    params:
+      - {name: ticker, in: query, description: Market ticker to filter by}
+      - {name: limit, in: query, type: integer, default: 20, description: Number of trades (max 1000)}
+      - {name: min_ts, in: query, type: integer, description: Only trades after this unix timestamp}
+      - {name: cursor, in: query, description: Pagination cursor}
+    response_fields: [cursor, trades.ticker, trades.created_time, trades.yes_price_dollars, trades.no_price_dollars, trades.count_fp, trades.taker_side]
+    max_items: 100
+    sample_params: {limit: 10}

@@ -1,0 +1,28 @@
+id: wiby
+name: Wiby
+description: Wiby is a small independent search engine for the "old web" — lightweight, hobbyist, personal and classic-style web pages instead of commercial sites.
+base_url: https://wiby.me
+homepage: https://wiby.me/about/
+tags: [search, web search, indie web, small web, personal websites, retro]
+licence: "free API, use at own risk, link results back to wiby.me (https://wiby.me/json/); engine GPL-2.0"
+terms:
+  level: conditions
+  attribution: Link results back to wiby.me
+  url: https://wiby.me/json/
+  commercial_use: null
+trust: community
+freshness: index updated by submissions
+cache_ttl: 3600
+endpoints:
+  - id: search
+    path: /json/
+    summary: Web search of the indie / small / old-school web — personal homepages and hobbyist sites, with title and snippet
+    examples:
+      - Find personal homepages about retro computing
+      - Small-web search for hobbyist sites on amateur radio
+      - Search the indie web for old-school pages about origami
+    params:
+      - {name: q, in: query, required: true, description: Search words}
+      - {name: p, in: query, type: integer, description: Results page number, from 1}
+    response_fields: [URL, Title, Snippet]
+    sample_params: {q: retro computing}

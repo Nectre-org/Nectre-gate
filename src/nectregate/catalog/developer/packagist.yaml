@@ -1,0 +1,42 @@
+id: packagist
+name: Packagist (PHP Composer packages)
+description: The main Composer repository for PHP packages - package search and full package metadata including versions, downloads and GitHub stars.
+base_url: https://packagist.org
+homepage: https://packagist.org/apidoc
+tags: [developer, php, composer, packages]
+licence: "free public API, anonymous read access; guidelines: https://packagist.org/apidoc"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: identify yourself in the User-Agent
+  url: https://packagist.org/apidoc
+trust: community
+freshness: live (package pages cached up to 12h)
+cache_ttl: 3600
+endpoints:
+  - id: search
+    path: /search.json
+    summary: Search PHP Composer packages on Packagist by keyword or tag, with downloads and favers
+    examples:
+      - Find a PHP logging library on Packagist
+      - Search Composer packages for PDF generation
+      - Which PHP packages handle JWT tokens?
+    params:
+      - {name: q, in: query, required: true, description: "Search text, e.g. pdf"}
+      - {name: type, in: query, description: "Optional package type, e.g. library, symfony-bundle, wordpress-plugin"}
+      - {name: per_page, in: query, type: integer, default: 10, description: Results per page (max 100)}
+    response_fields: [total, results.name, results.description, results.repository, results.downloads, results.favers]
+    sample_params: {q: monolog, per_page: 5}
+  - id: package_stats
+    path: /packages/{vendor}/{name}/stats.json
+    summary: Download statistics for a PHP Composer package on Packagist - total, monthly and daily installs, plus its version list (newest first)
+    examples:
+      - How many downloads does laravel/framework have?
+      - Monthly installs of the symfony/console Composer package
+      - What versions of guzzlehttp/guzzle are published on Packagist?
+    params:
+      - {name: vendor, in: path, required: true, description: "Vendor, e.g. laravel"}
+      - {name: name, in: path, required: true, description: "Package name, e.g. framework"}
+    response_fields: [downloads, versions]
+    max_items: 30
+    sample_params: {vendor: laravel, name: framework}

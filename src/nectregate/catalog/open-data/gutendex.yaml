@@ -1,0 +1,42 @@
+id: gutendex
+name: Gutendex (Project Gutenberg)
+description: JSON catalogue of the 75,000+ free public-domain ebooks on Project Gutenberg, with authors, languages, subjects, download counts and links to read or download the full text.
+base_url: https://gutendex.com
+homepage: https://gutendex.com
+tags: [open-data, books, public-domain, ebooks, literature]
+licence: "MIT (Gutendex code); Project Gutenberg catalogue metadata is public domain"
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: synced daily with the Project Gutenberg catalogue
+cache_ttl: 86400
+endpoints:
+  - id: search_free_ebooks
+    path: /books/
+    summary: Search free downloadable classic books and novels (public-domain Project Gutenberg ebooks) by title or author, sorted by popularity, with full-text download links
+    examples:
+      - Where can I download Pride and Prejudice for free?
+      - Most downloaded Project Gutenberg books by Charles Dickens
+      - Free public domain ebooks in French
+      - Classic novels I can read online for free
+    params:
+      - {name: search, in: query, description: Words from the title or author name}
+      - {name: languages, in: query, description: "Comma-separated two-letter language codes, e.g. en,fr"}
+      - {name: topic, in: query, description: Phrase in subjects or bookshelves, e.g. children}
+      - {name: author_year_start, in: query, type: integer, description: Authors alive on or after this year}
+      - {name: author_year_end, in: query, type: integer, description: Authors alive on or before this year}
+    response_fields: [count, results.id, results.title, results.authors, results.languages, results.subjects, results.download_count, results.formats]
+    max_items: 10
+    sample_params: {search: austen}
+  - id: gutenberg_book
+    path: /books/{id}/
+    summary: One Project Gutenberg ebook by its Gutenberg id — authors, summary, subjects and download formats
+    examples:
+      - Get Project Gutenberg ebook 1342
+      - What formats is Gutenberg book 84 (Frankenstein) available in?
+      - Show the summary for Gutenberg ebook 2701
+    params:
+      - {name: id, in: path, required: true, type: integer, description: Project Gutenberg ebook number}
+    response_fields: [id, title, authors, summaries, subjects, bookshelves, languages, copyright, download_count, formats]
+    sample_params: {id: 1342}

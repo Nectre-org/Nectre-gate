@@ -1,0 +1,27 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "how many dollars are locked in the EigenLayer protocol", expect: defillama.protocol_tvl}
+- {question: "rank blockchains by total value locked in DeFi", expect: defillama.chains_tvl}
+- {question: "decentralized exchange volume on Base today", expect: defillama.chain_dex_volume}
+- {question: "Raydium DEX trading volume over the past week", expect: defillama.protocol_dex_volume}
+- {question: "daily revenue earned by Hyperliquid protocol", expect: defillama.protocol_fees}
+- {question: "market cap of the biggest dollar stablecoins", expect: defillama-stablecoins.stablecoins}
+- {question: "how much USDT and USDC sits on each chain", expect: defillama-stablecoins.stablecoins_by_chain}
+- {question: "USD value of an ERC-20 token given chain and contract address", expect: defillama-coins.current_prices}
+- {question: "token price history by contract address for the last two weeks", expect: defillama-coins.price_chart}
+- {question: "percent change of an ERC-20 token price in the last 30 days", expect: defillama-coins.price_change}
+- {question: "kraken XBTUSD ticker last trade and VWAP", expect: kraken-spot.ticker}
+- {question: "kraken order book depth asks and bids for ETHUSD", expect: kraken-spot.order_book}
+- {question: "last executed trades on the kraken exchange for XBTUSD", expect: kraken-spot.recent_trades}
+- {question: "coinbase BTC-USD ticker last trade price", expect: coinbase-exchange.product_ticker}
+- {question: "hourly OHLCV candles for ETH-USD on coinbase", expect: coinbase-exchange.candles}
+- {question: "coinbase 24h open high low and 30 day volume for BTC-USD", expect: coinbase-exchange.product_stats}
+- {question: "binance 24 hour statistics for ETHUSDT", expect: binance-market-data.ticker_24hr}
+- {question: "candlestick klines for SOLUSDT on binance at 1h interval", expect: binance-market-data.klines}
+- {question: "binance depth bids and asks for BTCUSDT", expect: binance-market-data.order_book}
+- {question: "how many sats per vbyte to get into the next bitcoin block", expect: mempool-space.recommended_fees}
+- {question: "latest mined bitcoin blocks and their mining pools", expect: mempool-space.recent_blocks}
+- {question: "next bitcoin retarget estimated difficulty change", expect: mempool-space.difficulty_adjustment}
+- {question: "number of unconfirmed transactions in the bitcoin mempool", expect: mempool-space.mempool_backlog}
+- {question: "bitcoin network hash rate over the past three months", expect: mempool-space.hashrate}
+- {question: "balance of bitcoin address bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh", expect: mempool-space.address}
+- {question: "confirmation status and fee of a bitcoin txid", expect: mempool-space.transaction}

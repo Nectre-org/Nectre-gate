@@ -1,0 +1,72 @@
+id: openfda
+name: openFDA
+description: US Food and Drug Administration open data — drug adverse event reports (FAERS), drug labels (package inserts), and drug and food recall enforcement reports. Keyless quota of 1,000 requests a day per IP.
+base_url: https://api.fda.gov
+homepage: https://open.fda.gov/apis/
+tags: [health, drugs, fda, pharmacovigilance, recalls, food-safety]
+licence: CC0 1.0 (openFDA data is public domain unless marked)
+terms:
+  level: open
+  commercial_use: true
+  rate_limit: 240 requests/minute, 1,000/day per IP without a key
+trust: community
+freshness: updated weekly to quarterly depending on dataset
+cache_ttl: 21600
+endpoints:
+  - id: drug_adverse_event_counts
+    path: /drug/event.json
+    summary: Count the most reported side effects (adverse reactions) for a drug in FDA FAERS reports
+    examples:
+      - What are the most commonly reported side effects of Ozempic?
+      - Top adverse reactions reported to the FDA for metformin
+      - How many FAERS reports mention nausea with semaglutide?
+    params:
+      - {name: search, in: query, required: true, description: "openFDA query, e.g. patient.drug.medicinalproduct:aspirin"}
+      - {name: count, in: query, default: patient.reaction.reactionmeddrapt.exact, description: Field to tally}
+      - {name: limit, in: query, type: integer, default: 20}
+    response_fields: [meta.last_updated, results.term, results.count]
+    as_of_field: meta.last_updated
+    sample_params: {search: "patient.drug.medicinalproduct:aspirin"}
+  - id: drug_label
+    path: /drug/label.json
+    summary: FDA drug label (package insert) — indications, dosage, warnings, contraindications, boxed warning
+    examples:
+      - What is the recommended dosage of ibuprofen on the FDA label?
+      - Does the label for warfarin carry a boxed warning?
+      - Contraindications listed for amoxicillin
+    params:
+      - {name: search, in: query, required: true, description: "e.g. openfda.generic_name:ibuprofen or openfda.brand_name:Advil"}
+      - {name: limit, in: query, type: integer, default: 1}
+    response_fields: [meta.last_updated, results.openfda.brand_name, results.openfda.generic_name, results.openfda.manufacturer_name, results.indications_and_usage, results.dosage_and_administration, results.boxed_warning, results.warnings, results.contraindications, results.effective_time]
+    as_of_field: meta.last_updated
+    sample_params: {search: "openfda.generic_name:ibuprofen"}
+  - id: drug_recalls
+    path: /drug/enforcement.json
+    summary: FDA drug recall enforcement reports — recalling firm, product, reason for recall, classification, date
+    examples:
+      - Latest FDA drug recalls this month
+      - Has any blood pressure medication been recalled recently?
+      - Why was this pharmaceutical product recalled by the FDA?
+    params:
+      - {name: search, in: query, description: "e.g. reason_for_recall:contamination or openfda.generic_name:valsartan"}
+      - {name: sort, in: query, default: "report_date:desc"}
+      - {name: limit, in: query, type: integer, default: 10}
+    response_fields: [meta.last_updated, results.recall_number, results.recalling_firm, results.product_description, results.reason_for_recall, results.classification, results.status, results.recall_initiation_date, results.report_date]
+    as_of_field: meta.last_updated
+    max_chars: 500
+    sample_params: {}
+  - id: food_recalls
+    path: /food/enforcement.json
+    summary: FDA food recall enforcement reports — contaminated or mislabeled food products, allergens, listeria, salmonella
+    examples:
+      - Recent FDA food recalls for listeria
+      - Has any peanut butter been recalled for salmonella?
+      - Undeclared allergen food recalls in the US this year
+    params:
+      - {name: search, in: query, description: "e.g. reason_for_recall:listeria"}
+      - {name: sort, in: query, default: "report_date:desc"}
+      - {name: limit, in: query, type: integer, default: 10}
+    response_fields: [meta.last_updated, results.recall_number, results.recalling_firm, results.product_description, results.reason_for_recall, results.classification, results.status, results.distribution_pattern, results.report_date]
+    as_of_field: meta.last_updated
+    max_chars: 500
+    sample_params: {search: "reason_for_recall:listeria"}

@@ -1,0 +1,61 @@
+id: hacker-news
+name: Hacker News (official API)
+description: Official Hacker News API from Y Combinator (Firebase) — current front page top stories, best and newest story ids, Ask/Show HN lists, plus individual items and user profiles in near real time.
+base_url: https://hacker-news.firebaseio.com/v0
+homepage: https://github.com/HackerNews/API
+tags: [social, hacker news, hn, tech news, ycombinator, front page]
+licence: "official API, MIT (docs repo); HN content under Y Combinator terms: https://www.ycombinator.com/legal/"
+terms:
+  level: conditions
+  attribution: Content is owned by its authors (Y Combinator terms)
+  url: https://www.ycombinator.com/legal/
+  commercial_use: null
+trust: community
+freshness: near real time
+cache_ttl: 120
+endpoints:
+  - id: top_stories
+    path: /topstories.json
+    summary: Ids of the current Hacker News front page top stories in rank order (fetch details with the item endpoint)
+    examples:
+      - What is on the Hacker News front page right now?
+      - Current top stories on HN
+      - Ranked list of today's top Hacker News posts
+    params: []
+    max_items: 30
+    sample_params: {}
+  - id: story_list
+    path: /{list}.json
+    summary: Ids of the newest, best, Ask HN, Show HN or job stories on Hacker News
+    examples:
+      - Latest new submissions on Hacker News
+      - Best stories on HN this week
+      - Current Show HN and Ask HN posts
+    params:
+      - {name: list, in: path, required: true, enum: [newstories, beststories, askstories, showstories, jobstories], description: Which list}
+    max_items: 30
+    sample_params: {list: beststories}
+  - id: item
+    path: /item/{id}.json
+    summary: A single Hacker News story, comment, job or poll by id — title, url, score, author, time, comment ids
+    examples:
+      - Title, link and score of Hacker News item 8863
+      - Who posted HN story 8863 and how many comments does it have?
+      - Get details for a Hacker News story id from the front page
+    params:
+      - {name: id, in: path, required: true, type: integer, description: Item id}
+    response_fields: [id, type, by, time, title, url, text, score, descendants, kids, parent, dead, deleted]
+    max_items: 30
+    sample_params: {id: 8863}
+  - id: user
+    path: /user/{id}.json
+    summary: Hacker News user — karma, account creation time, about text, recent submission ids
+    examples:
+      - When did dang join Hacker News?
+      - Karma and recent submissions of an HN user
+      - Hacker News account details for pg
+    params:
+      - {name: id, in: path, required: true, description: Username (case-sensitive)}
+    response_fields: [id, created, karma, about, submitted]
+    max_items: 20
+    sample_params: {id: pg}

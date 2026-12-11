@@ -5,6 +5,13 @@ base_url: https://geocoding-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/geocoding-api
 tags: [geography, places]
 licence: CC BY 4.0
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Free API is for non-commercial use only; commercial use needs a paid Open-Meteo plan
+  attribution: Weather data by Open-Meteo.com (CC BY 4.0)
+  url: https://open-meteo.com/en/terms
 trust: community
 freshness: static reference data
 cache_ttl: 86400

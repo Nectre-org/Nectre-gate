@@ -1,0 +1,29 @@
+id: wikidata-sparql
+name: Wikidata Query Service (SPARQL)
+description: Run SPARQL queries over the Wikidata knowledge graph and get JSON result bindings — lists, counts and joins across entities and properties.
+base_url: https://query.wikidata.org
+homepage: https://query.wikidata.org
+tags: [search, knowledge graph, wikidata, sparql, linked data, structured query]
+licence: "CC0 1.0 (Wikidata data); Wikimedia Terms of Use and User-Agent policy apply"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: query time limits; contact User-Agent requested
+  url: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+trust: community
+freshness: near real time (minutes behind Wikidata edits)
+cache_ttl: 3600
+endpoints:
+  - id: sparql
+    path: /sparql
+    summary: Run a SPARQL query against the Wikidata Query Service and get JSON results (lists, counts, joins over the knowledge graph)
+    examples:
+      - SPARQL query Wikidata for all countries and their capitals
+      - Use the Wikidata Query Service to list Nobel laureates in physics
+      - Run a knowledge graph query for cities with population over 5 million
+    params:
+      - {name: query, in: query, required: true, description: "SPARQL query text, e.g. SELECT ?item ?itemLabel WHERE { ?item wdt:P31 wd:Q6256 . SERVICE wikibase:label { bd:serviceParam wikibase:language 'en'. } } LIMIT 10"}
+      - {name: format, in: query, default: json}
+    response_fields: [head.vars, results.bindings]
+    max_items: 200
+    sample_params: {query: "SELECT ?country ?countryLabel WHERE { ?country wdt:P31 wd:Q6256 . SERVICE wikibase:label { bd:serviceParam wikibase:language 'en'. } } LIMIT 5"}

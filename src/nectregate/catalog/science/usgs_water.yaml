@@ -1,0 +1,44 @@
+id: usgs-water
+name: USGS Water Data
+description: USGS Water Data OGC API — latest streamflow (discharge), gage height and water quality readings from 10,000+ US river and stream monitoring locations.
+base_url: https://api.waterdata.usgs.gov/ogcapi/v1
+homepage: https://api.waterdata.usgs.gov/
+tags: [science, hydrology, rivers, streamflow, water]
+licence: Public domain (US government work, USGS)
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: near real time (15-minute readings), provisional
+cache_ttl: 900
+endpoints:
+  - id: latest_streamflow
+    path: /collections/latest-continuous/items
+    summary: Latest US river streamflow (cubic feet per second) or gage height reading at a USGS monitoring site
+    examples:
+      - What is the current flow of the Potomac River at Little Falls?
+      - Latest gage height at USGS site 01646500
+      - How many cubic feet per second is this US stream running right now?
+    params:
+      - {name: monitoring_location_id, in: query, required: true, description: "USGS site, e.g. USGS-01646500"}
+      - {name: parameter_code, in: query, default: "00060", description: "00060 discharge (ft3/s), 00065 gage height (ft), 00010 water temperature"}
+      - {name: f, in: query, default: json, enum: [json]}
+    response_fields: [timeStamp, features.properties.monitoring_location_id, features.properties.parameter_code, features.properties.time, features.properties.value, features.properties.unit_of_measure, features.properties.approval_status, features.geometry.coordinates]
+    as_of_field: timeStamp
+    sample_params: {monitoring_location_id: USGS-01646500}
+  - id: find_monitoring_locations
+    path: /collections/monitoring-locations/items
+    summary: Find USGS water monitoring sites (stream gauges, wells) by state and site type, with site ids and coordinates
+    examples:
+      - List USGS stream gauges in Colorado
+      - Find the USGS site id for a river gauge in Oregon
+      - Which water monitoring locations does USGS have in Vermont?
+    params:
+      - {name: state_name, in: query, description: "US state name, e.g. Colorado"}
+      - {name: site_type, in: query, description: "e.g. Stream, Well, Lake, Spring"}
+      - {name: monitoring_location_name, in: query, description: Exact site name}
+      - {name: limit, in: query, type: integer, default: 20}
+      - {name: f, in: query, default: json, enum: [json]}
+      - {name: properties, in: query, default: "monitoring_location_name,state_name,county_name,site_type,drainage_area"}
+    response_fields: [features.id, features.properties, features.geometry.coordinates]
+    sample_params: {state_name: Colorado, site_type: Stream}

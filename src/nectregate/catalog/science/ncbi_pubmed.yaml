@@ -1,0 +1,44 @@
+id: ncbi-pubmed
+name: NCBI E-utilities (PubMed)
+description: NCBI Entrez E-utilities over PubMed's 38+ million biomedical citations — search for PubMed IDs, then fetch citation summaries (title, journal, authors, date).
+base_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils
+homepage: https://www.ncbi.nlm.nih.gov/books/NBK25501/
+tags: [science, biomedical, pubmed, literature, medicine]
+licence: "NLM/NCBI data, free to use (no NCBI restrictions); abstracts may be copyrighted by publishers"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Abstracts may be copyrighted by their publishers
+  url: https://www.ncbi.nlm.nih.gov/home/about/policies/
+trust: community
+freshness: PubMed updated daily
+cache_ttl: 3600
+endpoints:
+  - id: pubmed_search
+    path: /esearch.fcgi
+    summary: Search PubMed biomedical literature and get matching PMIDs and total hit count (supports MeSH and field tags)
+    examples:
+      - How many PubMed papers mention long COVID?
+      - Get PubMed IDs for recent studies on GLP-1 agonists and weight loss
+      - Search PubMed for randomized trials of vitamin D
+    params:
+      - {name: term, in: query, required: true, description: "PubMed query, e.g. crispr[tiab] AND 2025[dp]"}
+      - {name: db, in: query, default: pubmed, description: Entrez database (pubmed, pmc, gene, protein...)}
+      - {name: retmax, in: query, type: integer, default: 10}
+      - {name: sort, in: query, description: "relevance or pub_date"}
+      - {name: retmode, in: query, default: json, enum: [json]}
+    response_fields: [esearchresult.count, esearchresult.idlist, esearchresult.querytranslation]
+    sample_params: {term: crispr}
+  - id: pubmed_summary
+    path: /esummary.fcgi
+    summary: Citation summaries for PubMed IDs (PMIDs) — title, journal, authors, publication date, DOI
+    examples:
+      - What is the title and journal of PMID 38000000?
+      - Who are the authors of these PubMed articles?
+      - Get publication dates for a list of PMIDs
+    params:
+      - {name: id, in: query, required: true, description: Comma-separated PMIDs}
+      - {name: db, in: query, default: pubmed}
+      - {name: retmode, in: query, default: json, enum: [json]}
+    response_fields: [result]
+    sample_params: {id: "38000000"}

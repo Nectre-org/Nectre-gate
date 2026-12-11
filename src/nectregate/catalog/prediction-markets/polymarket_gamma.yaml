@@ -1,0 +1,60 @@
+id: polymarket-gamma
+name: Polymarket Gamma Markets API
+description: Polymarket prediction market catalogue (Gamma API) - events and markets with questions, outcomes, implied outcome prices (probabilities), volume, liquidity and end dates, plus keyword search across politics, crypto, sports, economics and world events.
+base_url: https://gamma-api.polymarket.com
+homepage: https://docs.polymarket.com/
+tags: [prediction-markets, polymarket, betting-odds, probabilities, events]
+licence: "free public API, no key; personal non-transferable licence, no resale to capital-markets firms; terms: https://polymarket.com/tos"
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Personal, non-transferable licence to the data
+  - No resale or redistribution, in particular to capital-markets firms
+  url: https://polymarket.com/tos
+trust: community
+freshness: live
+cache_ttl: 60
+endpoints:
+  - id: markets
+    path: /markets
+    summary: Trending Polymarket markets ranked by 24h volume (single yes/no questions) with outcome prices, best bid/ask, last trade, 24h volume and CLOB token ids
+    examples:
+      - List open Polymarket markets with the highest 24 hour volume
+      - Polymarket yes/no market prices and token ids
+      - Which Polymarket questions close soonest?
+      - What are the most traded Polymarket markets right now?
+    params:
+      - {name: active, in: query, type: boolean, default: true, description: Only active markets}
+      - {name: closed, in: query, type: boolean, default: false, description: Include closed markets}
+      - {name: order, in: query, default: volume24hr, description: "Sort field, e.g. volume24hr, volume, liquidity, endDate"}
+      - {name: ascending, in: query, type: boolean, default: false, description: Sort ascending}
+      - {name: limit, in: query, type: integer, default: 10, description: Number of markets}
+      - {name: slug, in: query, description: Market slug to fetch one market}
+    response_fields: [question, slug, endDate, outcomes, outcomePrices, lastTradePrice, bestBid, bestAsk, oneDayPriceChange, volume24hr, volume, liquidity, clobTokenIds, conditionId]
+    sample_params: {limit: 5}
+  - id: search
+    path: /public-search
+    summary: Keyword search for Polymarket events and markets on any topic, returning matching events with their markets and prices
+    examples:
+      - Search Polymarket for markets about the Fed
+      - Is there a Polymarket on bitcoin hitting 100k?
+      - Find Polymarket odds on the next UK election
+    params:
+      - {name: q, in: query, required: true, description: Search words}
+      - {name: limit_per_type, in: query, type: integer, default: 5, description: Results per type}
+      - {name: events_status, in: query, default: active, description: "active or closed"}
+    response_fields: [events.title, events.slug, events.endDate, events.volume, events.closed, events.markets.question, events.markets.outcomes, events.markets.outcomePrices]
+    sample_params: {q: bitcoin}
+  - id: event_by_slug
+    path: /events/slug/{slug}
+    summary: One Polymarket event by slug - description and resolution rules, end date, and every market's outcome prices, volume and CLOB token ids
+    examples:
+      - Polymarket odds for each candidate in presidential-election-winner-2028
+      - Resolution rules of a Polymarket event
+      - Show all markets inside a Polymarket event by its slug
+    params:
+      - {name: slug, in: path, required: true, description: "Event slug from a polymarket.com/event/<slug> URL"}
+    response_fields: [title, slug, description, endDate, volume, liquidity, markets.question, markets.groupItemTitle, markets.outcomes, markets.outcomePrices, markets.volume, markets.clobTokenIds]
+    max_items: 60
+    sample_params: {slug: presidential-election-winner-2028}

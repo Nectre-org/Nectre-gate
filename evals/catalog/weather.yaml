@@ -1,0 +1,10 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "how polluted is the air in Los Angeles today, PM2.5 and AQI", expect: open-meteo-air-quality.air_pollution}
+- {question: "wave and swell height off the coast near Hawaii for surfing", expect: open-meteo-marine.ocean_waves_swell}
+- {question: "ERA5 reanalysis rainfall on a past date in Tokyo in 1995", expect: open-meteo-archive.era5_past_weather}
+- {question: "river discharge flood forecast for the Mississippi near St Louis", expect: open-meteo-flood.river_flood_discharge}
+- {question: "CMIP6 projected temperatures for Phoenix around 2045", expect: open-meteo-climate.cmip6_climate_projection}
+- {question: "current NWS warnings and advisories in effect for Texas", expect: nws-alerts.active_warnings}
+- {question: "Kp index today, chance of aurora borealis", expect: noaa-swpc.planetary_kp_index}
+- {question: "NOAA R S G scale levels for solar activity today", expect: noaa-swpc.space_weather_scales}
+- {question: "latest coronal mass ejection or solar flare warnings issued", expect: noaa-swpc.space_weather_alerts}

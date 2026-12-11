@@ -5,6 +5,9 @@ base_url: https://www.ncei.noaa.gov/access/services/data
 homepage: https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily
 tags: [weather, climate, history, observations, bias, kalshi]
 licence: US government public domain
+terms:
+  level: open
+  commercial_use: true
 trust: verified
 freshness: daily, lagging real time by a day or more
 cache_ttl: 3600

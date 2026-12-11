@@ -1,0 +1,36 @@
+id: open-meteo-air-quality
+name: Open-Meteo Air Quality
+description: Open-Meteo air pollution and pollen API (CAMS) — PM2.5, PM10, ozone, NO2, US and European AQI, UV index and pollen for any latitude and longitude.
+base_url: https://air-quality-api.open-meteo.com/v1
+homepage: https://open-meteo.com/en/docs/air-quality-api
+tags: [weather, air-quality, pollution, pollen, health]
+licence: CC BY 4.0 (data; attribution to Open-Meteo and CAMS)
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Free API is for non-commercial use only; commercial use needs a paid Open-Meteo plan
+  attribution: Weather data by Open-Meteo.com (CC BY 4.0)
+  url: https://open-meteo.com/en/terms
+trust: community
+freshness: hourly, 5-day forecast
+cache_ttl: 1800
+endpoints:
+  - id: air_pollution
+    path: /air-quality
+    summary: Air quality index and pollution levels (PM2.5, PM10, ozone, nitrogen dioxide, AQI, pollen) now and forecast for a location
+    examples:
+      - What is the air quality index in Delhi right now?
+      - Is PM2.5 smog pollution high in Beijing today?
+      - Pollen and ozone levels forecast for Berlin
+    params:
+      - {name: latitude, in: query, required: true, type: number}
+      - {name: longitude, in: query, required: true, type: number}
+      - {name: current, in: query, default: "us_aqi,european_aqi,pm2_5,pm10,ozone,nitrogen_dioxide,uv_index", description: Comma-separated current variables}
+      - {name: hourly, in: query, description: "e.g. pm2_5,birch_pollen,grass_pollen"}
+      - {name: forecast_days, in: query, type: integer, default: 1}
+      - {name: timezone, in: query, default: auto}
+    response_fields: [latitude, longitude, timezone, current, current_units, hourly, hourly_units]
+    as_of_field: current.time
+    max_items: 120
+    sample_params: {latitude: 28.61, longitude: 77.21}

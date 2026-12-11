@@ -1,0 +1,49 @@
+id: uk-police
+name: UK Police Data
+description: data.police.uk open data for England, Wales and Northern Ireland — street-level crimes and outcomes by location and month, police forces and neighbourhoods.
+base_url: https://data.police.uk/api
+homepage: https://data.police.uk/docs/
+tags: [government, crime, police, uk, statistics]
+licence: Open Government Licence v3.0
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Contains public sector information licensed under the Open Government Licence v3.0
+trust: community
+freshness: monthly, about two months behind
+cache_ttl: 86400
+endpoints:
+  - id: street_crimes_near
+    path: /crimes-street/all-crime
+    summary: Street-level crimes reported within one mile of a UK latitude/longitude for a month (category, street, outcome)
+    examples:
+      - How much crime was reported near Leicester city centre last month?
+      - What kinds of crime happen around this address in Manchester?
+      - Burglaries and anti-social behaviour near a UK postcode location
+    params:
+      - {name: lat, in: query, required: true, type: number}
+      - {name: lng, in: query, required: true, type: number}
+      - {name: date, in: query, description: "YYYY-MM; defaults to latest available month"}
+    response_fields: [category, month, location.street.name, location.latitude, location.longitude, outcome_status.category]
+    max_items: 100
+    sample_params: {lat: 52.629729, lng: -1.131592}
+  - id: police_forces
+    path: /forces
+    summary: List of UK police forces (constabularies) with their ids
+    examples:
+      - Which police forces exist in England and Wales?
+      - What is the force id for the Metropolitan Police?
+      - List all UK constabularies
+    params: []
+    max_items: 60
+    sample_params: {}
+  - id: crime_data_last_updated
+    path: /crime-last-updated
+    summary: Month of the latest UK street-level crime data release
+    examples:
+      - How recent is the UK police crime data?
+      - When was data.police.uk last updated?
+      - Latest month available for England crime statistics
+    params: []
+    as_of_field: date
+    sample_params: {}

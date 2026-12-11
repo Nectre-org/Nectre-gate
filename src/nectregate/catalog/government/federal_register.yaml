@@ -1,0 +1,41 @@
+id: federal-register
+name: US Federal Register
+description: Official daily journal of the US government — proposed and final rules, notices and presidential documents (executive orders) from 1994 to today, plus documents on public inspection before publication.
+base_url: https://www.federalregister.gov/api/v1
+homepage: https://www.federalregister.gov/developers/documentation/api/v1
+tags: [government, regulation, legislation, us, rules, executive-orders]
+licence: Public domain (US government work)
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: published every federal business day
+cache_ttl: 3600
+endpoints:
+  - id: search_federal_regulations
+    path: /documents.json
+    summary: Search US Federal Register rules, proposed rules, notices and executive orders by keyword, agency, type and date
+    examples:
+      - Latest final rules from the EPA about emissions
+      - Has the US government published proposed regulations on artificial intelligence?
+      - Executive orders signed by the president this year
+    params:
+      - {name: "conditions[term]", in: query, description: Full-text search terms}
+      - {name: "conditions[agencies][]", in: query, description: "Agency slug, e.g. environmental-protection-agency"}
+      - {name: "conditions[type][]", in: query, enum: [RULE, PRORULE, NOTICE, PRESDOCU], description: Document type}
+      - {name: "conditions[publication_date][gte]", in: query, description: "Published on or after YYYY-MM-DD"}
+      - {name: order, in: query, default: newest, enum: [newest, oldest, relevance, executive_order_number]}
+      - {name: per_page, in: query, type: integer, default: 10}
+    response_fields: [count, results.title, results.type, results.abstract, results.document_number, results.publication_date, results.agencies.name, results.html_url]
+    sample_params: {"conditions[term]": artificial intelligence}
+  - id: public_inspection_today
+    path: /public-inspection-documents/current.json
+    summary: Federal Register documents on public inspection today, before official publication (upcoming rules and notices)
+    examples:
+      - What federal regulations will be published tomorrow?
+      - Documents filed for public inspection at the Federal Register today
+      - Any upcoming special filings from US agencies?
+    params: []
+    response_fields: [count, results.title, results.type, results.agencies.name, results.document_number, results.filed_at, results.publication_date, results.html_url]
+    max_items: 50
+    sample_params: {}

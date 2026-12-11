@@ -1,0 +1,30 @@
+id: opentopodata
+name: Open Topo Data (elevation)
+description: Open-source elevation API - terrain height above sea level for any coordinates from public digital elevation models (SRTM, ASTER, EU-DEM, Mapzen, GEBCO bathymetry ...).
+base_url: https://api.opentopodata.org/v1
+homepage: https://www.opentopodata.org
+tags: [geo, elevation, terrain, altitude]
+licence: "MIT (software); free public API limited to 1 call/s and 1,000 calls/day; datasets are public (e.g. SRTM public domain, EU-DEM Copernicus)"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: 1 call/second and 1,000 calls/day
+  url: https://www.opentopodata.org/#public-api
+trust: community
+freshness: static elevation models
+cache_ttl: 604800
+endpoints:
+  - id: elevation
+    path: /{dataset}
+    summary: Elevation / altitude (metres above sea level) of one or more latitude,longitude points, from a chosen elevation model
+    examples:
+      - How high above sea level is the summit of the Jungfrau at 46.5577,7.9971?
+      - What is the altitude at these coordinates?
+      - Elevation of Mont Blanc in metres
+      - Ocean depth at a point (GEBCO bathymetry)
+    params:
+      - {name: dataset, in: path, required: true, default: mapzen, description: "mapzen (global), srtm30m, srtm90m, aster30m, eudem25m (Europe), ned10m (US), gebco2020 (includes sea floor)"}
+      - {name: locations, in: query, required: true, description: "lat,lon pairs separated by |, e.g. 46.5577,7.9971|45.8326,6.8652 (max 100)"}
+    response_fields: [status, results.elevation, results.location, results.dataset]
+    max_items: 100
+    sample_params: {dataset: mapzen, locations: "46.5577,7.9971|45.8326,6.8652"}

@@ -5,6 +5,9 @@ base_url: https://restcountries.com/v3.1
 homepage: https://restcountries.com
 tags: [geography, countries, reference]
 licence: MPL 2.0
+terms:
+  level: open
+  commercial_use: true
 trust: community
 freshness: static reference data
 cache_ttl: 86400

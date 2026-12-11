@@ -1,0 +1,68 @@
+id: github-rest
+name: GitHub REST API (public, unauthenticated)
+description: Public GitHub data without a token - repository metadata (stars, forks, language, licence, last push), repository search, user/organisation profiles and the latest release. Unauthenticated limit is 60 requests per hour per IP.
+base_url: https://api.github.com
+homepage: https://docs.github.com/en/rest
+tags: [developer, code, git, repositories, open-source]
+licence: "free public API (60 req/h unauthenticated); terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: 60 requests/hour per IP
+  url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+trust: community
+freshness: live
+cache_ttl: 1800
+endpoints:
+  - id: repo
+    path: /repos/{owner}/{repo}
+    summary: GitHub repository details - stars, forks, open issues, main language, licence, topics, created and last pushed dates, archived status
+    examples:
+      - How many stars does the python/cpython repo have on GitHub?
+      - When was the last commit pushed to facebook/react?
+      - What licence does this GitHub repository use?
+      - Is this GitHub project archived or still active?
+    params:
+      - {name: owner, in: path, required: true, description: "Repository owner (user or org), e.g. python"}
+      - {name: repo, in: path, required: true, description: "Repository name, e.g. cpython"}
+    response_fields: [full_name, description, html_url, homepage, language, license.spdx_id, stargazers_count, forks_count, open_issues_count, subscribers_count, default_branch, archived, fork, created_at, updated_at, pushed_at, owner.login]
+    as_of_field: pushed_at
+    sample_params: {owner: python, repo: cpython}
+  - id: search_repos
+    path: /search/repositories
+    summary: Search GitHub repositories by keyword, topic, language or star count (GitHub search qualifiers supported)
+    examples:
+      - Find the most starred Rust web frameworks on GitHub
+      - Search GitHub for MCP server projects
+      - Popular open-source repositories about vector databases
+    params:
+      - {name: q, in: query, required: true, description: "Search query with optional qualifiers, e.g. 'mcp server language:python stars:>100'"}
+      - {name: sort, in: query, description: "stars, forks, help-wanted-issues or updated (default best match)"}
+      - {name: per_page, in: query, type: integer, default: 10, description: Results per page (max 100)}
+    response_fields: [total_count, items.full_name, items.description, items.html_url, items.language, items.stargazers_count, items.forks_count, items.topics, items.license.spdx_id, items.pushed_at, items.archived]
+    sample_params: {q: "mcp server", sort: stars, per_page: 5}
+  - id: user
+    path: /users/{username}
+    summary: Public GitHub user or organisation profile - name, company, location, bio, public repos, followers, account creation date
+    examples:
+      - Who is the GitHub user torvalds?
+      - How many followers does this GitHub account have?
+      - Where is this developer located according to their GitHub profile?
+    params:
+      - {name: username, in: path, required: true, description: "GitHub login, e.g. torvalds"}
+    response_fields: [login, type, name, company, blog, location, bio, twitter_username, public_repos, followers, following, created_at, updated_at, html_url]
+    sample_params: {username: torvalds}
+  - id: latest_release
+    path: /repos/{owner}/{repo}/releases/latest
+    summary: Latest published release of a GitHub repository - tag, name, publish date and release notes
+    examples:
+      - What is the latest release of nodejs/node on GitHub?
+      - When was the newest version of this project tagged?
+      - Show the release notes for the most recent GitHub release
+    params:
+      - {name: owner, in: path, required: true, description: Repository owner}
+      - {name: repo, in: path, required: true, description: Repository name}
+    response_fields: [tag_name, name, published_at, prerelease, html_url, body, author.login]
+    as_of_field: published_at
+    max_chars: 4000
+    sample_params: {owner: nodejs, repo: node}

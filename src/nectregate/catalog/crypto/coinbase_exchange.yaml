@@ -1,0 +1,50 @@
+id: coinbase-exchange
+name: Coinbase Exchange Public Market Data
+description: Public market data from Coinbase Exchange (the Coinbase spot order book) - product ticker, OHLC candles and 24h/30d stats for products such as BTC-USD, ETH-USD, SOL-USD.
+base_url: https://api.exchange.coinbase.com
+homepage: https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductticker
+tags: [crypto, exchange, coinbase, candles, spot-market]
+licence: "free public market-data API, no key; terms: https://www.coinbase.com/legal/developer-platform/terms-of-service"
+terms:
+  level: conditions
+  url: https://www.coinbase.com/legal/developer-platform/terms-of-service
+  commercial_use: null
+trust: community
+freshness: live
+cache_ttl: 10
+endpoints:
+  - id: product_ticker
+    path: /products/{product_id}/ticker
+    summary: Coinbase exchange ticker for a product - last trade price, best bid, best ask, 24h volume and trade time
+    examples:
+      - Bitcoin price on Coinbase right now
+      - Coinbase ETH-USD best bid and ask
+      - Last SOL-USD trade price at Coinbase
+    params:
+      - {name: product_id, in: path, required: true, description: "Coinbase product id, e.g. BTC-USD, ETH-USD, SOL-EUR"}
+    as_of_field: time
+    sample_params: {product_id: BTC-USD}
+  - id: candles
+    path: /products/{product_id}/candles
+    summary: Coinbase OHLCV candles for a product, newest first - [time, low, high, open, close, volume]
+    examples:
+      - Daily OHLC candles for BTC-USD on Coinbase
+      - Hourly ETH-USD candlesticks from Coinbase
+      - Coinbase bitcoin open high low close for the past week
+    params:
+      - {name: product_id, in: path, required: true, description: "Coinbase product id, e.g. BTC-USD"}
+      - {name: granularity, in: query, type: integer, default: 86400, enum: [60, 300, 900, 3600, 21600, 86400], description: Candle size in seconds}
+      - {name: start, in: query, description: ISO 8601 start time}
+      - {name: end, in: query, description: ISO 8601 end time}
+    max_items: 300
+    sample_params: {product_id: BTC-USD, granularity: 86400}
+  - id: product_stats
+    path: /products/{product_id}/stats
+    summary: Coinbase 24-hour stats for a product - open, high, low, last, 24h volume and 30-day volume
+    examples:
+      - Coinbase BTC-USD 24 hour high and low
+      - 30 day trading volume for ETH-USD on Coinbase
+      - How much has SOL moved on Coinbase since the 24h open?
+    params:
+      - {name: product_id, in: path, required: true, description: "Coinbase product id, e.g. BTC-USD"}
+    sample_params: {product_id: ETH-USD}

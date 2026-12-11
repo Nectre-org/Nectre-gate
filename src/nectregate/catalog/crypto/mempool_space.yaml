@@ -1,0 +1,87 @@
+id: mempool-space
+name: mempool.space Bitcoin Explorer API
+description: Open-source Bitcoin block explorer and mempool visualizer - recommended transaction fee rates in sat/vB, latest blocks, mempool backlog, difficulty adjustment, network hashrate, and address and transaction lookups on the Bitcoin blockchain.
+base_url: https://mempool.space/api
+homepage: https://mempool.space/docs/api/rest
+tags: [crypto, bitcoin, onchain, blockchain-explorer, fees]
+licence: "AGPL-3.0 open-source project; free public API, rate limited; terms: https://mempool.space/terms-of-service"
+terms:
+  level: conditions
+  rate_limit: rate limited (unpublished)
+  url: https://mempool.space/terms-of-service
+  commercial_use: null
+trust: community
+freshness: live (every block, about 10 minutes)
+cache_ttl: 60
+endpoints:
+  - id: recommended_fees
+    path: /v1/fees/recommended
+    summary: Recommended Bitcoin transaction fee rates in sat/vB - fastest (next block), half hour, hour, economy, minimum
+    examples:
+      - What fee should I pay for a bitcoin transaction right now?
+      - Current BTC network fee in sats per vbyte
+      - Cheapest bitcoin fee to confirm within an hour
+    params: []
+    sample_params: {}
+  - id: recent_blocks
+    path: /v1/blocks
+    summary: Latest Bitcoin blocks mined - height, hash, timestamp, transaction count, size, mining pool, median fee
+    examples:
+      - What is the current bitcoin block height?
+      - Which pool mined the latest bitcoin block?
+      - How many transactions were in the last few BTC blocks?
+    params: []
+    response_fields: [height, id, timestamp, tx_count, size, weight, difficulty, extras.pool.name, extras.medianFee, extras.totalFees, extras.reward]
+    sample_params: {}
+  - id: difficulty_adjustment
+    path: /v1/difficulty-adjustment
+    summary: Bitcoin difficulty adjustment progress - percent through epoch, estimated difficulty change, blocks remaining, estimated retarget date
+    examples:
+      - When is the next bitcoin difficulty adjustment?
+      - Estimated change in BTC mining difficulty at the next retarget
+      - How far through the current difficulty epoch are we?
+    params: []
+    sample_params: {}
+  - id: mempool_backlog
+    path: /mempool
+    summary: Bitcoin mempool backlog - number of unconfirmed transactions, total virtual size, total fees and fee histogram
+    examples:
+      - How many unconfirmed bitcoin transactions are waiting?
+      - Is the bitcoin mempool congested?
+      - Size of the BTC mempool in vbytes
+    params: []
+    response_fields: [count, vsize, total_fee, fee_histogram]
+    sample_params: {}
+  - id: hashrate
+    path: /v1/mining/hashrate/{period}
+    summary: Bitcoin network hashrate and difficulty history, plus current hashrate and current difficulty
+    examples:
+      - What is the bitcoin network hashrate now?
+      - BTC hash rate trend over the past month
+      - Bitcoin mining difficulty history this year
+    params:
+      - {name: period, in: path, required: true, default: 1m, enum: [1m, 3m, 6m, 1y, 2y, 3y, all], description: History window}
+    response_fields: [currentHashrate, currentDifficulty, hashrates, difficulty]
+    max_items: 60
+    sample_params: {period: 1m}
+  - id: address
+    path: /address/{address}
+    summary: Bitcoin address balance summary - funded and spent output totals in satoshis and transaction count (confirmed and mempool)
+    examples:
+      - How much bitcoin is in address 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa?
+      - Balance and transaction count for a BTC wallet address
+      - Look up a bc1 bitcoin address
+    params:
+      - {name: address, in: path, required: true, description: "Bitcoin address (legacy 1..., P2SH 3..., or bech32 bc1...)"}
+    sample_params: {address: 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa}
+  - id: transaction
+    path: /tx/{txid}
+    summary: Bitcoin transaction details by txid - confirmation status and block, fee, size, inputs and outputs with addresses and values
+    examples:
+      - Has bitcoin transaction f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16 confirmed?
+      - Fee paid by a BTC transaction id
+      - Outputs and amounts of a bitcoin txid
+    params:
+      - {name: txid, in: path, required: true, description: 64-hex-character transaction id}
+    response_fields: [txid, status, fee, size, weight, vin.txid, vin.prevout.scriptpubkey_address, vin.prevout.value, vout.scriptpubkey_address, vout.value]
+    sample_params: {txid: f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16}

@@ -117,7 +117,7 @@ def _call(server, name, args):
 def test_mcp_tools_end_to_end(demo_registry):
     server = build_server(demo_registry, executor=Executor(demo_registry, resolver=PUBLIC))
     names = {t.name for t in asyncio.run(server.list_tools())}
-    assert names == {"search_sources", "describe_source", "query_source", "list_categories"}
+    assert names == {"search_sources", "describe_source", "query_source", "list_categories", "get_weather"}
 
     found = _call(server, "search_sources", {"question": "convert dollars to euros"})
     assert found["matches"][0]["endpoint"] == "frankfurter.latest"

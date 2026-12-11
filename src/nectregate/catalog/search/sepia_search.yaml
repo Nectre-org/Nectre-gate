@@ -1,0 +1,44 @@
+id: sepia-search
+name: SepiaSearch (PeerTube search index)
+description: Search engine across the federated PeerTube network — open-source, decentralised video hosting — finding videos and channels on hundreds of PeerTube instances.
+base_url: https://sepiasearch.org/api/v1
+homepage: https://sepiasearch.org
+tags: [search, video, peertube, fediverse, decentralised video, open source]
+licence: "AGPL-3.0 (search-index code); video metadata from PeerTube instances; service by Framasoft: https://framasoft.org/en/legals/"
+terms:
+  level: conditions
+  url: https://framasoft.org/en/legals/
+  commercial_use: null
+trust: community
+freshness: indexed continuously from PeerTube instances
+cache_ttl: 1800
+endpoints:
+  - id: search_videos
+    path: /search/videos
+    summary: Search videos on the PeerTube fediverse (open alternative to YouTube) by keyword
+    examples:
+      - Find PeerTube videos about Linux
+      - Decentralised video hosting results for blender tutorials
+      - Fediverse videos about climate change
+    params:
+      - {name: search, in: query, required: true, description: Search words}
+      - {name: sort, in: query, description: "-match (relevance), -publishedAt (newest), -views"}
+      - {name: count, in: query, type: integer, default: 10, description: Max 100}
+      - {name: start, in: query, type: integer, description: Offset}
+      - {name: languageOneOf, in: query, description: Language code, e.g. en}
+    response_fields: [total, data.name, data.url, data.description, data.duration, data.views, data.likes, data.publishedAt, data.channel.displayName, data.account.displayName, data.host, data.language.label]
+    max_chars: 600
+    sample_params: {search: linux, count: 5}
+  - id: search_channels
+    path: /search/video-channels
+    summary: Search PeerTube video channels across instances by name or topic
+    examples:
+      - Find PeerTube channels about gaming
+      - Which fediverse video channels cover open source software?
+      - Search decentralised video channels named linux
+    params:
+      - {name: search, in: query, required: true, description: Search words}
+      - {name: count, in: query, type: integer, default: 10}
+    response_fields: [total, data.displayName, data.name, data.url, data.host, data.description, data.followersCount, data.createdAt]
+    max_chars: 600
+    sample_params: {search: linux, count: 5}

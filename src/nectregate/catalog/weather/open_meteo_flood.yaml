@@ -1,0 +1,34 @@
+id: open-meteo-flood
+name: Open-Meteo Flood (GloFAS river discharge)
+description: Open-Meteo flood API from the Copernicus Global Flood Awareness System (GloFAS) — daily river discharge forecasts and history for rivers worldwide.
+base_url: https://flood-api.open-meteo.com/v1
+homepage: https://open-meteo.com/en/docs/flood-api
+tags: [weather, flood, rivers, hydrology, glofas]
+licence: CC BY 4.0 (data; attribution to Open-Meteo and Copernicus GloFAS)
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Free API is for non-commercial use only; commercial use needs a paid Open-Meteo plan
+  attribution: Weather data by Open-Meteo.com (CC BY 4.0)
+  url: https://open-meteo.com/en/terms
+trust: community
+freshness: daily, forecasts up to ~7 months
+cache_ttl: 21600
+endpoints:
+  - id: river_flood_discharge
+    path: /flood
+    summary: River discharge (m³/s) flood forecast near a latitude and longitude from GloFAS, with ensemble max/median — is a river about to flood?
+    examples:
+      - Is the Rhine river at risk of flooding near Cologne this week?
+      - River discharge forecast for the Danube at Budapest
+      - Flood outlook for rivers near Dhaka over the next month
+    params:
+      - {name: latitude, in: query, required: true, type: number}
+      - {name: longitude, in: query, required: true, type: number}
+      - {name: daily, in: query, default: "river_discharge,river_discharge_median,river_discharge_max"}
+      - {name: forecast_days, in: query, type: integer, default: 30}
+      - {name: past_days, in: query, type: integer}
+    response_fields: [latitude, longitude, daily, daily_units]
+    max_items: 220
+    sample_params: {latitude: 50.94, longitude: 6.96}

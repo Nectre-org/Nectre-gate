@@ -1,0 +1,40 @@
+id: pypi-json
+name: PyPI JSON API
+description: Python Package Index metadata for any Python package - latest version, summary, licence, required Python, dependencies, project links and known vulnerabilities.
+base_url: https://pypi.org/pypi
+homepage: https://docs.pypi.org/api/json/
+tags: [developer, python, packages, pypi]
+licence: "free public API; terms: https://policies.python.org/pypi.org/Terms-of-Use/"
+terms:
+  level: conditions
+  commercial_use: true
+  url: https://policies.python.org/pypi.org/Terms-of-Use/
+trust: community
+freshness: live
+cache_ttl: 3600
+endpoints:
+  - id: project
+    path: /{project}/json
+    summary: Python package (pip / PyPI) metadata - latest version, summary, licence, requires_python, dependencies, homepage and vulnerabilities
+    examples:
+      - What is the latest version of requests on PyPI?
+      - Which Python versions does numpy support?
+      - What are the dependencies of the fastapi pip package?
+      - Does this PyPI package have known vulnerabilities?
+    params:
+      - {name: project, in: path, required: true, description: "PyPI project name, e.g. requests"}
+    response_fields: [info.name, info.version, info.summary, info.license, info.license_expression, info.requires_python, info.requires_dist, info.author, info.author_email, info.home_page, info.project_urls, info.yanked, urls.filename, urls.upload_time_iso_8601, vulnerabilities.id, vulnerabilities.aliases, vulnerabilities.fixed_in, vulnerabilities.summary]
+    max_items: 60
+    sample_params: {project: requests}
+  - id: project_version
+    path: /{project}/{version}/json
+    summary: Metadata for one specific release of a Python package - its dependencies, Python requirement, upload files and vulnerabilities
+    examples:
+      - What did Django 4.2 require as dependencies?
+      - Which Python version does pandas 2.0.0 need?
+      - Are there vulnerabilities in requests 2.25.0?
+    params:
+      - {name: project, in: path, required: true, description: PyPI project name}
+      - {name: version, in: path, required: true, description: "Release version, e.g. 2.25.0"}
+    response_fields: [info.name, info.version, info.requires_python, info.requires_dist, info.license, info.yanked, info.yanked_reason, urls.filename, urls.packagetype, urls.upload_time_iso_8601, vulnerabilities.id, vulnerabilities.aliases, vulnerabilities.fixed_in, vulnerabilities.summary]
+    sample_params: {project: requests, version: 2.25.0}

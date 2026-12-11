@@ -1,0 +1,61 @@
+id: postcodes-io
+name: Postcodes.io (UK postcodes)
+description: Free, open-source UK postcode lookup and geocoder - coordinates, local authority, ward, parliamentary constituency, region and statistical codes for every UK postcode, built on ONS and Ordnance Survey open data.
+base_url: https://api.postcodes.io
+homepage: https://postcodes.io
+tags: [geo, postcode, uk, geocoding, address]
+licence: "MIT (service code); data from ONS Postcode Directory and OS Open Names under the Open Government Licence v3 (Crown copyright, Royal Mail copyright)"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Contains OS and ONS data, Crown copyright (OGL v3)
+trust: community
+freshness: quarterly ONS postcode releases
+cache_ttl: 86400
+endpoints:
+  - id: postcode
+    path: /postcodes/{postcode}
+    summary: Look up a UK postcode - latitude/longitude, council (admin district), ward, parliamentary constituency, region, country
+    examples:
+      - Where is the UK postcode SW1A 2AA?
+      - Which council and constituency is postcode M1 1AE in?
+      - Latitude and longitude of a British postcode
+    params:
+      - {name: postcode, in: path, required: true, description: "Full UK postcode, spaces optional, e.g. SW1A2AA"}
+    response_fields: [result.postcode, result.country, result.region, result.latitude, result.longitude, result.eastings, result.northings, result.admin_district, result.admin_county, result.admin_ward, result.parish, result.parliamentary_constituency_2024, result.european_electoral_region, result.nhs_ha, result.pfa, result.codes]
+    sample_params: {postcode: SW1A2AA}
+  - id: nearest
+    path: /postcodes
+    summary: Reverse geocode coordinates to the nearest UK postcodes (latitude/longitude to postcode)
+    examples:
+      - What postcode is at latitude 51.5007, longitude -0.1246?
+      - Nearest UK postcodes to these GPS coordinates
+      - Convert a lat/long in Britain to a postcode
+    params:
+      - {name: lat, in: query, required: true, type: number, description: Latitude}
+      - {name: lon, in: query, required: true, type: number, description: Longitude}
+      - {name: limit, in: query, type: integer, default: 5, description: Max results (up to 100)}
+      - {name: radius, in: query, type: integer, description: Search radius in metres (default 100, max 2000)}
+    response_fields: [result.postcode, result.distance, result.latitude, result.longitude, result.admin_district, result.admin_ward, result.parliamentary_constituency_2024, result.country]
+    sample_params: {lat: 51.5007, lon: -0.1246}
+  - id: outcode
+    path: /outcodes/{outcode}
+    summary: UK outward postcode district (e.g. SW1A, M1) - centroid coordinates and the councils, wards and constituencies it covers
+    examples:
+      - Which areas does the postcode district SW1A cover?
+      - What council is the outcode LS1 in?
+      - Centre point of the M1 postcode area
+    params:
+      - {name: outcode, in: path, required: true, description: "Outward code, e.g. SW1A"}
+    response_fields: [result.outcode, result.latitude, result.longitude, result.admin_district, result.admin_county, result.admin_ward, result.parish, result.parliamentary_constituency, result.country]
+    sample_params: {outcode: SW1A}
+  - id: validate
+    path: /postcodes/{postcode}/validate
+    summary: Check whether a UK postcode is valid and exists (true/false)
+    examples:
+      - Is "EC1A 1BB" a real UK postcode?
+      - Validate this British postal code
+      - Does postcode ZZ9 9ZZ exist?
+    params:
+      - {name: postcode, in: path, required: true, description: UK postcode to validate}
+    sample_params: {postcode: EC1A1BB}

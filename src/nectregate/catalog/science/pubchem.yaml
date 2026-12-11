@@ -1,0 +1,27 @@
+id: pubchem
+name: PubChem PUG REST
+description: NCBI's open chemistry database — compound properties (formula, molecular weight, IUPAC name, SMILES, logP) for 100+ million chemicals, looked up by name or CID.
+base_url: https://pubchem.ncbi.nlm.nih.gov/rest/pug
+homepage: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
+tags: [science, chemistry, compounds, molecules]
+licence: "Public domain (NCBI data policy); some depositor-supplied data may carry their own terms"
+terms:
+  level: open
+  commercial_use: true
+  rate_limit: 5 requests/second
+trust: community
+freshness: updated continuously from depositors
+cache_ttl: 86400
+endpoints:
+  - id: compound_properties_by_name
+    path: /compound/name/{name}/property/{properties}/JSON
+    summary: Chemical compound properties by name — molecular formula, molecular weight, IUPAC name, SMILES, XLogP, PubChem CID
+    examples:
+      - What is the molecular formula and weight of caffeine?
+      - IUPAC name and SMILES for ibuprofen
+      - Find the PubChem CID for glyphosate
+    params:
+      - {name: name, in: path, required: true, description: Chemical or drug name, e.g. aspirin}
+      - {name: properties, in: path, default: "MolecularFormula,MolecularWeight,IUPACName,CanonicalSMILES,XLogP,ExactMass,Charge", description: Comma-separated PubChem property names}
+    response_fields: [PropertyTable.Properties]
+    sample_params: {name: caffeine}

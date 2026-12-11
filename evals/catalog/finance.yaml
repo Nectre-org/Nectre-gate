@@ -1,0 +1,13 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "how much does the federal government owe in total as of yesterday", expect: us-treasury-fiscal-data.debt_to_penny}
+- {question: "interest rate paid on marketable treasury securities last month", expect: us-treasury-fiscal-data.avg_interest_rates}
+- {question: "treasury official conversion rate for the Japanese yen this quarter", expect: us-treasury-fiscal-data.treasury_reporting_exchange_rates}
+- {question: "cash balance in the treasury general account this week", expect: us-treasury-fiscal-data.operating_cash_balance}
+- {question: "unemployment percentage in South Africa over recent years from world development indicators", expect: world-bank-indicators.country_indicator}
+- {question: "what income group does the World Bank put Indonesia in", expect: world-bank-indicators.country_profile}
+- {question: "european central bank marginal lending facility rate", expect: ecb-data-portal.key_interest_rates}
+- {question: "harmonised consumer price inflation for France monthly", expect: ecb-data-portal.hicp_inflation}
+- {question: "5 year euro area government bond spot rate", expect: ecb-data-portal.euro_yield_curve}
+- {question: "download an ECB statistical series given its SDMX key", expect: ecb-data-portal.series}
+- {question: "latest monthly jobless rate in the United States from the Bureau of Labor Statistics", expect: bls-public-data.timeseries}
+- {question: "World Bank GDP figures for Germany over recent years", expect: world-bank-indicators.country_indicator}

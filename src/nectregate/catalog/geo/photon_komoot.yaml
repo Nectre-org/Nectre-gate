@@ -1,0 +1,45 @@
+id: photon-komoot
+name: Photon geocoder (komoot, OpenStreetMap)
+description: Open-source, typo-tolerant geocoder over OpenStreetMap data run by komoot - forward search for places, addresses and points of interest worldwide, and reverse geocoding of coordinates.
+base_url: https://photon.komoot.io
+homepage: https://photon.komoot.io
+tags: [geo, geocoding, places, openstreetmap, address]
+licence: "Apache-2.0 (software); data © OpenStreetMap contributors, ODbL 1.0; public API fair use (heavy use throttled)"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: © OpenStreetMap contributors (ODbL 1.0, share-alike)
+  rate_limit: fair use; heavy use is throttled
+trust: community
+freshness: OpenStreetMap data refreshed regularly
+cache_ttl: 86400
+endpoints:
+  - id: search
+    path: /api/
+    summary: Geocode a place name, street address or point of interest anywhere in the world (OpenStreetMap) to coordinates
+    examples:
+      - Where is the Brandenburg Gate? Give coordinates
+      - Find the location of Ponsonby Road, Auckland
+      - Geocode an address in Berlin
+      - Coordinates of a landmark by name
+    params:
+      - {name: q, in: query, required: true, description: "Free-text place or address, e.g. Brandenburger Tor Berlin"}
+      - {name: limit, in: query, type: integer, default: 5, description: Max results}
+      - {name: lang, in: query, description: "Result language: default, en, de, fr"}
+      - {name: lat, in: query, type: number, description: Optional latitude to bias results}
+      - {name: lon, in: query, type: number, description: Optional longitude to bias results}
+    response_fields: [features.geometry.coordinates, features.properties.name, features.properties.osm_key, features.properties.osm_value, features.properties.type, features.properties.street, features.properties.housenumber, features.properties.postcode, features.properties.city, features.properties.state, features.properties.country, features.properties.countrycode]
+    sample_params: {q: Brandenburger Tor Berlin, limit: 3}
+  - id: reverse
+    path: /reverse
+    summary: Reverse geocode latitude/longitude to the nearest address or named place (OpenStreetMap)
+    examples:
+      - What address is at 52.5163, 13.3777?
+      - Which street and city are these GPS coordinates in?
+      - Reverse geocode a point to a place name
+    params:
+      - {name: lat, in: query, required: true, type: number, description: Latitude}
+      - {name: lon, in: query, required: true, type: number, description: Longitude}
+      - {name: limit, in: query, type: integer, default: 1, description: Max results}
+    response_fields: [features.geometry.coordinates, features.properties.name, features.properties.type, features.properties.street, features.properties.housenumber, features.properties.postcode, features.properties.city, features.properties.district, features.properties.state, features.properties.country, features.properties.countrycode]
+    sample_params: {lat: 52.5163, lon: 13.3777}

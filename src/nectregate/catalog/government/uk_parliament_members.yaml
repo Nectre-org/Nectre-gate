@@ -1,0 +1,31 @@
+id: uk-parliament-members
+name: UK Parliament Members
+description: UK Parliament Members API — current and former MPs and members of the House of Lords, with party, constituency and membership dates.
+base_url: https://members-api.parliament.uk/api
+homepage: https://members-api.parliament.uk/
+tags: [government, parliament, uk, mps, politicians]
+licence: Open Parliament Licence v3.0
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Contains Parliamentary information licensed under the Open Parliament Licence v3.0
+trust: community
+freshness: updated daily
+cache_ttl: 86400
+endpoints:
+  - id: search_mps_and_peers
+    path: /Members/Search
+    summary: Find UK MPs and Lords by name, constituency or party — party, constituency, house, membership start and end
+    examples:
+      - Who is the MP for Holborn and St Pancras?
+      - Which party does the British MP Keir Starmer belong to?
+      - List Green Party members of the House of Commons
+    params:
+      - {name: Name, in: query, description: Member name}
+      - {name: Location, in: query, description: Constituency name or postcode}
+      - {name: PartyId, in: query, type: integer, description: Party id}
+      - {name: House, in: query, type: integer, description: "1 = Commons, 2 = Lords"}
+      - {name: IsCurrentMember, in: query, type: boolean}
+      - {name: take, in: query, type: integer, default: 10}
+    response_fields: [totalResults, items.value.id, items.value.nameDisplayAs, items.value.latestParty.name, items.value.gender, items.value.latestHouseMembership.membershipFrom, items.value.latestHouseMembership.house, items.value.latestHouseMembership.membershipStartDate, items.value.latestHouseMembership.membershipEndDate, items.value.latestHouseMembership.membershipStatus]
+    sample_params: {Name: Starmer}

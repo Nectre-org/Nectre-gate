@@ -1,0 +1,13 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "stack overflow questions on fixing a CORS error in fetch", expect: stack-exchange.search_questions}
+- {question: "highest voted answers to a given stack overflow question id", expect: stack-exchange.question_answers}
+- {question: "how many questions are tagged pandas on stack overflow", expect: stack-exchange.popular_tags}
+- {question: "wikidata identifier for the Eiffel Tower", expect: wikidata.search_entities}
+- {question: "english label and wikipedia link of wikidata item Q90", expect: wikidata.entity}
+- {question: "wikidata claims for property P1082 on item Q60", expect: wikidata.statements}
+- {question: "run a SPARQL query listing rivers longer than 3000 km on wikidata", expect: wikidata-sparql.sparql}
+- {question: "reusable creative commons photo of a lighthouse", expect: openverse.search_images}
+- {question: "openly licensed sound effect of thunder for a game", expect: openverse.search_audio}
+- {question: "small web search for personal sites about knitting", expect: wiby.search}
+- {question: "peertube videos about woodworking", expect: sepia-search.search_videos}
+- {question: "peertube channels that post about music production", expect: sepia-search.search_channels}

@@ -1,0 +1,22 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "bluesky bio and follower count of nytimes.com", expect: bluesky-public.profile}
+- {question: "recent skeets posted by a bluesky account", expect: bluesky-public.author_feed}
+- {question: "search bluesky for accounts of astronomers", expect: bluesky-public.search_accounts}
+- {question: "list the followers of a bluesky handle", expect: bluesky-public.followers}
+- {question: "replies under a bluesky post at:// uri", expect: bluesky-public.post_thread}
+- {question: "trending topics on bluesky this hour", expect: bluesky-public.trending_topics}
+- {question: "most popular posts in bluesky's discover feed", expect: bluesky-public.whats_hot}
+- {question: "ids of the stories currently on the HN front page", expect: hacker-news.top_stories}
+- {question: "ask hn and show hn story ids right now", expect: hacker-news.story_list}
+- {question: "score and url of hacker news story id 121003", expect: hacker-news.item}
+- {question: "when was the hacker news account tptacek created", expect: hacker-news.user}
+- {question: "top posts on lemmy today", expect: lemmy-world.posts}
+- {question: "lemmy threads about self-hosting", expect: lemmy-world.search}
+- {question: "largest lemmy communities by subscribers", expect: lemmy-world.communities}
+- {question: "viral toots trending on mastodon", expect: mastodon-social.trending_posts}
+- {question: "hashtags trending on the fediverse today", expect: mastodon-social.trending_tags}
+- {question: "news articles shared most on mastodon", expect: mastodon-social.trending_links}
+- {question: "latest mastodon toots with the hashtag rust", expect: mastodon-social.hashtag_timeline}
+- {question: "follower count of a mastodon user account", expect: mastodon-social.account_lookup}
+- {question: "search mastodon for hashtags about birdwatching", expect: mastodon-social.search_hashtags}
+- {question: "how many monthly active users does mastodon.social have and what version", expect: mastodon-social.instance_info}

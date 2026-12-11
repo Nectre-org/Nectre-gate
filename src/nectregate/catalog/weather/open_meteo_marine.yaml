@@ -1,0 +1,35 @@
+id: open-meteo-marine
+name: Open-Meteo Marine
+description: Open-Meteo marine forecast API — ocean wave height, wave direction and period, swell, sea surface temperature and ocean currents for coastal and offshore points.
+base_url: https://marine-api.open-meteo.com/v1
+homepage: https://open-meteo.com/en/docs/marine-weather-api
+tags: [weather, marine, ocean, waves, surf, sailing]
+licence: CC BY 4.0 (data; attribution to Open-Meteo)
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Free API is for non-commercial use only; commercial use needs a paid Open-Meteo plan
+  attribution: Weather data by Open-Meteo.com (CC BY 4.0)
+  url: https://open-meteo.com/en/terms
+trust: community
+freshness: hourly, up to 16-day forecast
+cache_ttl: 1800
+endpoints:
+  - id: ocean_waves_swell
+    path: /marine
+    summary: Ocean wave height, swell height and period, sea surface temperature at sea for a coastal latitude and longitude (surf and sailing conditions)
+    examples:
+      - How big are the waves at Bondi Beach today?
+      - Swell forecast for surfing in Raglan this weekend
+      - Sea surface temperature and wave height off the coast of Portugal
+    params:
+      - {name: latitude, in: query, required: true, type: number}
+      - {name: longitude, in: query, required: true, type: number}
+      - {name: current, in: query, default: "wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,sea_surface_temperature"}
+      - {name: daily, in: query, default: "wave_height_max,swell_wave_height_max,wave_period_max"}
+      - {name: forecast_days, in: query, type: integer, default: 3}
+      - {name: timezone, in: query, default: auto}
+    response_fields: [latitude, longitude, timezone, current, current_units, daily, daily_units]
+    as_of_field: current.time
+    sample_params: {latitude: -33.89, longitude: 151.28}

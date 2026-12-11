@@ -1,0 +1,45 @@
+id: clinicaltrials-gov
+name: ClinicalTrials.gov API v2
+description: US National Library of Medicine registry of 500,000+ clinical studies worldwide — conditions, interventions, phase, recruitment status, sponsors and locations.
+base_url: https://clinicaltrials.gov/api/v2
+homepage: https://clinicaltrials.gov/data-api/api
+tags: [health, clinical-trials, medicine, research]
+licence: "US government (NLM) public data; see ClinicalTrials.gov terms and conditions"
+terms:
+  level: conditions
+  commercial_use: true
+  url: https://clinicaltrials.gov/about-site/terms-conditions
+trust: community
+freshness: refreshed daily (Monday to Friday)
+cache_ttl: 21600
+endpoints:
+  - id: search_clinical_trials
+    path: /studies
+    summary: Search clinical trials by condition, intervention, location and recruitment status — NCT id, title, phase, sponsor, enrollment
+    examples:
+      - Are there recruiting clinical trials for type 1 diabetes in New Zealand?
+      - Phase 3 trials testing semaglutide
+      - Find Alzheimer's disease studies currently enrolling patients
+    params:
+      - {name: query.cond, in: query, description: Condition or disease}
+      - {name: query.intr, in: query, description: Intervention or drug}
+      - {name: query.locn, in: query, description: Location (country, city)}
+      - {name: query.term, in: query, description: Other free-text terms}
+      - {name: filter.overallStatus, in: query, description: "e.g. RECRUITING, COMPLETED, NOT_YET_RECRUITING"}
+      - {name: pageSize, in: query, type: integer, default: 10}
+      - {name: fields, in: query, default: "NCTId,BriefTitle,OverallStatus,Phase,StartDate,Condition,InterventionName,LeadSponsorName,EnrollmentCount,LocationCountry,LastUpdatePostDate"}
+    response_fields: [studies.protocolSection]
+    sample_params: {query.cond: diabetes}
+  - id: clinical_trial_by_nct
+    path: /studies/{nct_id}
+    summary: Full record of one clinical trial by NCT number — description, eligibility, outcomes, arms, status
+    examples:
+      - Show details of clinical trial NCT04280705
+      - What are the eligibility criteria for this NCT study?
+      - Primary outcome measures of a registered trial
+    params:
+      - {name: nct_id, in: path, required: true, description: "NCT identifier, e.g. NCT04280705"}
+      - {name: fields, in: query, default: "IdentificationModule,StatusModule,DescriptionModule,ConditionsModule,DesignModule,EligibilityModule,OutcomesModule,SponsorCollaboratorsModule"}
+    response_fields: [protocolSection]
+    as_of_field: protocolSection.statusModule.lastUpdatePostDateStruct.date
+    sample_params: {nct_id: NCT04280705}

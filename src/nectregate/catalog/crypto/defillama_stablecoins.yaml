@@ -1,0 +1,41 @@
+id: defillama-stablecoins
+name: DefiLlama Stablecoins
+description: DefiLlama stablecoin tracker - circulating supply (market cap) of USDT, USDC, DAI and hundreds of other stablecoins, peg type and mechanism, and stablecoin supply per blockchain.
+base_url: https://stablecoins.llama.fi
+homepage: https://api-docs.defillama.com/
+tags: [crypto, stablecoins, defi, usdt, usdc]
+licence: "free open API (personal, non-commercial use; no resale or republishing without permission); terms: https://defillama.com/terms"
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Personal, non-commercial use only
+  - No resale or republishing of the data without permission
+  url: https://defillama.com/terms
+trust: community
+freshness: hourly
+cache_ttl: 1800
+endpoints:
+  - id: stablecoins
+    path: /stablecoins
+    summary: List stablecoins ranked by circulating supply, with peg type, peg mechanism, price and supply one day, week and month ago
+    examples:
+      - What is the total circulating supply of USDT?
+      - Largest stablecoins by market cap
+      - Has USDC supply grown over the past month?
+    params:
+      - {name: includePrices, in: query, type: boolean, default: true, description: Include current price}
+    response_fields: [peggedAssets.name, peggedAssets.symbol, peggedAssets.pegType, peggedAssets.pegMechanism, peggedAssets.price, peggedAssets.circulating, peggedAssets.circulatingPrevDay, peggedAssets.circulatingPrevWeek, peggedAssets.circulatingPrevMonth]
+    max_items: 50
+    sample_params: {}
+  - id: stablecoins_by_chain
+    path: /stablecoinchains
+    summary: Total stablecoin supply in US dollars held on each blockchain (Ethereum, Tron, Solana...)
+    examples:
+      - Which blockchain holds the most stablecoins?
+      - Stablecoin supply on Tron
+      - How many dollars of stablecoins are on Solana?
+    params: []
+    response_fields: [name, totalCirculatingUSD]
+    max_items: 400
+    sample_params: {}

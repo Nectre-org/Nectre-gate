@@ -1,0 +1,42 @@
+id: us-census-geocoder
+name: US Census Bureau Geocoder
+description: The US Census Bureau's free geocoding service - convert a US street address to coordinates, and look up the census geographies (state, county, tract, block, place, congressional district) for an address or point.
+base_url: https://geocoding.geo.census.gov/geocoder
+homepage: https://geocoding.geo.census.gov/geocoder/
+tags: [geo, geocoding, address, us, census]
+licence: public domain (US government work)
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: benchmarks refreshed with each TIGER/Line release
+cache_ttl: 86400
+endpoints:
+  - id: address
+    path: /locations/onelineaddress
+    summary: Geocode a United States (USA) street address - house number, avenue/street, city, state, ZIP - to latitude/longitude coordinates and a standardised matched address
+    examples:
+      - What are the coordinates of 1600 Pennsylvania Ave NW, Washington DC?
+      - Geocode this American street address
+      - Standardise and locate a US mailing address
+    params:
+      - {name: address, in: query, required: true, description: "One-line US address, e.g. 1600 Pennsylvania Ave NW, Washington, DC 20500"}
+      - {name: benchmark, in: query, default: Public_AR_Current, description: Address range benchmark}
+      - {name: format, in: query, default: json, enum: [json], description: Response format}
+    response_fields: [result.addressMatches.matchedAddress, result.addressMatches.coordinates, result.addressMatches.addressComponents]
+    sample_params: {address: "1600 Pennsylvania Ave NW, Washington, DC 20500"}
+  - id: geographies
+    path: /geographies/coordinates
+    summary: Census geographies at a point - state, county, census tract, block group, block, incorporated place, congressional and legislative districts, ZCTA, FIPS codes
+    examples:
+      - Which county and census tract is at longitude -77.0365, latitude 38.8977?
+      - What congressional district contains these coordinates?
+      - FIPS codes for a US location
+    params:
+      - {name: x, in: query, required: true, type: number, description: Longitude}
+      - {name: y, in: query, required: true, type: number, description: Latitude}
+      - {name: benchmark, in: query, default: Public_AR_Current, description: Benchmark}
+      - {name: vintage, in: query, default: Current_Current, description: Geography vintage}
+      - {name: format, in: query, default: json, enum: [json], description: Response format}
+    response_fields: [result.geographies]
+    sample_params: {x: -77.0365, y: 38.8977}

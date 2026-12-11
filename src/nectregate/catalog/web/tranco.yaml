@@ -1,0 +1,28 @@
+id: tranco
+name: Tranco Top Sites Ranking
+description: Tranco is a research-oriented ranking of the top 1 million websites/domains, combining several popularity lists and hardened against manipulation; daily updates with rank history.
+base_url: https://tranco-list.eu/api
+homepage: https://tranco-list.eu
+tags: [web, domain ranking, website popularity, top sites, traffic rank, alexa alternative]
+licence: "no explicit list licence; derived from sources incl. Cloudflare Radar (CC BY-NC 4.0), CrUX (CC BY-SA 4.0), Majestic (CC BY 3.0); API docs: https://tranco-list.eu/api_documentation"
+terms:
+  level: restricted
+  restrictions:
+  - The list includes Cloudflare Radar data licensed CC BY-NC 4.0 (non-commercial)
+  rate_limit: 1 request/second
+  url: https://tranco-list.eu/api_documentation
+  commercial_use: null
+trust: community
+freshness: daily
+cache_ttl: 43200
+endpoints:
+  - id: domain_rank
+    path: /ranks/domain/{domain}
+    summary: Popularity rank of a website/domain in the Tranco top-1M list, with daily rank history for the last month
+    examples:
+      - How popular is wikipedia.org — what is its global website rank?
+      - Tranco rank history for github.com
+      - Is reddit.com in the top 100 websites?
+    params:
+      - {name: domain, in: path, required: true, description: Registered domain, e.g. wikipedia.org}
+    sample_params: {domain: wikipedia.org}

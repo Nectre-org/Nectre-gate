@@ -1,0 +1,51 @@
+id: rxnav
+name: RxNav (NLM RxNorm)
+description: US National Library of Medicine RxNav APIs over RxNorm — normalized drug names, RxCUI identifiers, brand/generic products, spelling-tolerant drug lookup and drug classes (ATC, EPC, MoA).
+base_url: https://rxnav.nlm.nih.gov/REST
+homepage: https://lhncbc.nlm.nih.gov/RxNav/APIs/
+tags: [health, drugs, medications, rxnorm, pharmacy]
+licence: "Free NLM API, no licence needed; attribution to NLM requested (RxClass includes SNOMED CT content under its affiliate terms)"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Courtesy of the U.S. National Library of Medicine; RxClass includes SNOMED CT content under its affiliate terms
+trust: community
+freshness: RxNorm released monthly with weekly updates
+cache_ttl: 86400
+endpoints:
+  - id: drug_products_by_name
+    path: /drugs.json
+    summary: Branded and generic drug products (strengths, dose forms) and RxCUI codes for a medication name
+    examples:
+      - What strengths does Lipitor come in?
+      - RxCUI codes for atorvastatin tablets
+      - Which generic and brand products contain metformin?
+    params:
+      - {name: name, in: query, required: true, description: Drug name (brand or generic)}
+    response_fields: [drugGroup.conceptGroup.tty, drugGroup.conceptGroup.conceptProperties.rxcui, drugGroup.conceptGroup.conceptProperties.name, drugGroup.conceptGroup.conceptProperties.synonym]
+    max_items: 40
+    sample_params: {name: lipitor}
+  - id: approximate_drug_match
+    path: /approximateTerm.json
+    summary: Spelling-tolerant drug name matching to RxNorm (fix a misspelled medication name and get its RxCUI)
+    examples:
+      - I think the drug is spelled "zocorr", what is it?
+      - Match a misspelled medicine name to RxNorm
+      - Closest RxNorm concept for "amoxicilin"
+    params:
+      - {name: term, in: query, required: true, description: Drug name as typed}
+      - {name: maxEntries, in: query, type: integer, default: 5}
+    response_fields: [approximateGroup.candidate.rxcui, approximateGroup.candidate.name, approximateGroup.candidate.score, approximateGroup.candidate.source]
+    sample_params: {term: zocor}
+  - id: drug_classes
+    path: /rxclass/class/byDrugName.json
+    summary: Pharmacologic drug classes for a medication — ATC code, established pharmacologic class, mechanism of action
+    examples:
+      - What drug class is morphine?
+      - ATC classification code for omeprazole
+      - Mechanism of action class of lisinopril
+    params:
+      - {name: drugName, in: query, required: true}
+      - {name: relaSource, in: query, description: "Class source: ATC, MEDRT, DAILYMED, FDASPL, VA"}
+    response_fields: [rxclassDrugInfoList.rxclassDrugInfo.minConcept.name, rxclassDrugInfoList.rxclassDrugInfo.rxclassMinConceptItem.classId, rxclassDrugInfoList.rxclassDrugInfo.rxclassMinConceptItem.className, rxclassDrugInfoList.rxclassDrugInfo.rxclassMinConceptItem.classType, rxclassDrugInfoList.rxclassDrugInfo.rela]
+    sample_params: {drugName: morphine, relaSource: ATC}

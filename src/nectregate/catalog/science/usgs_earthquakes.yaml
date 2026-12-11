@@ -1,0 +1,45 @@
+id: usgs-earthquakes
+name: USGS Earthquake Hazards
+description: USGS real-time and historical earthquake catalogue (ComCat) worldwide — magnitude, location, depth, time, tsunami flag and PAGER alert level.
+base_url: https://earthquake.usgs.gov
+homepage: https://earthquake.usgs.gov/fdsnws/event/1/
+tags: [science, earthquakes, seismic, natural-hazards, geology]
+licence: Public domain (US government work, USGS)
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: live, events appear within minutes
+cache_ttl: 300
+endpoints:
+  - id: earthquake_search
+    path: /fdsnws/event/1/query
+    summary: Search earthquakes by time window, minimum magnitude and region (lat/lon radius) — magnitude, place, time, depth
+    examples:
+      - Were there any earthquakes above magnitude 6 this month?
+      - Recent earthquakes near Wellington New Zealand
+      - Largest quakes in Japan since January 2026
+    params:
+      - {name: format, in: query, default: geojson, enum: [geojson]}
+      - {name: starttime, in: query, description: "ISO date, default last 30 days"}
+      - {name: endtime, in: query, description: ISO date}
+      - {name: minmagnitude, in: query, type: number}
+      - {name: latitude, in: query, type: number, description: Centre latitude for a radius search}
+      - {name: longitude, in: query, type: number}
+      - {name: maxradiuskm, in: query, type: number, description: Radius in km around latitude/longitude}
+      - {name: orderby, in: query, default: time, description: "time or magnitude"}
+      - {name: limit, in: query, type: integer, default: 20}
+    response_fields: [metadata.generated, metadata.count, features.id, features.properties.mag, features.properties.place, features.properties.time, features.properties.tsunami, features.properties.alert, features.properties.url, features.geometry.coordinates]
+    as_of_field: metadata.generated
+    sample_params: {minmagnitude: 5}
+  - id: significant_earthquakes_week
+    path: /earthquakes/feed/v1.0/summary/significant_week.geojson
+    summary: Significant earthquakes worldwide in the past 7 days (USGS live summary feed)
+    examples:
+      - Any major earthquakes in the world this week?
+      - What significant quakes happened in the last seven days?
+      - Latest destructive or felt earthquakes globally
+    params: []
+    response_fields: [metadata.generated, metadata.count, features.properties.mag, features.properties.place, features.properties.time, features.properties.alert, features.properties.tsunami, features.properties.felt, features.properties.url]
+    as_of_field: metadata.generated
+    sample_params: {}

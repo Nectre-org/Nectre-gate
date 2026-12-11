@@ -1,0 +1,10 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "archive.org library items for old 1950s educational films", expect: internet-archive.search_items}
+- {question: "file list and description of an archive.org item identifier", expect: internet-archive.item_metadata}
+- {question: "nearest wayback machine snapshot of bbc.co.uk from 2005", expect: internet-archive.wayback_available}
+- {question: "every wayback capture of a domain, one per year, with status codes", expect: wayback-cdx.captures}
+- {question: "most recent common crawl crawl and its date range", expect: common-crawl.crawls}
+- {question: "check a website's html for w3c validation errors", expect: w3c-nu-validator.validate_url}
+- {question: "global popularity rank of the website stackoverflow.com", expect: tranco.domain_rank}
+- {question: "is twitter.com on the chrome HSTS preload list", expect: hsts-preload.status}
+- {question: "does my domain meet the hsts preload submission requirements", expect: hsts-preload.preloadable}

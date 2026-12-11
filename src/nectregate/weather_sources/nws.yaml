@@ -5,6 +5,9 @@ base_url: https://api.weather.gov
 homepage: https://www.weather.gov/documentation/services-web-api
 tags: [weather, forecast, observations, us, temperature, kalshi]
 licence: US government public domain
+terms:
+  level: open
+  commercial_use: true
 trust: verified
 freshness: forecasts update hourly; observations every 5 to 60 minutes
 cache_ttl: 300

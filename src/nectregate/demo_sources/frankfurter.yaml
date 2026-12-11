@@ -5,6 +5,9 @@ base_url: https://api.frankfurter.dev/v1
 homepage: https://frankfurter.dev
 tags: [finance, currency]
 licence: open data (ECB reference rates)
+terms:
+  level: open
+  commercial_use: true
 trust: community
 freshness: daily, working days around 16:00 CET
 cache_ttl: 3600

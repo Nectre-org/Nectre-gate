@@ -1,0 +1,32 @@
+id: medlineplus-connect
+name: MedlinePlus Connect
+description: US National Library of Medicine service that maps diagnosis codes (ICD-10-CM, SNOMED CT), drugs (RxCUI) and lab tests (LOINC) to plain-language MedlinePlus patient health information.
+base_url: https://connect.medlineplus.gov
+homepage: https://medlineplus.gov/medlineplus-connect/web-service/
+tags: [health, patient-education, icd-10, conditions]
+licence: "NLM-authored MedlinePlus health topics, public domain (US government work); attribution to NLM requested"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Courtesy of the U.S. National Library of Medicine
+trust: community
+freshness: health topics reviewed and updated continuously
+cache_ttl: 86400
+endpoints:
+  - id: health_topic_for_diagnosis_code
+    path: /service
+    summary: Plain-language patient health information for an ICD-10-CM diagnosis code (what the condition is, symptoms, treatment)
+    examples:
+      - Explain ICD-10 code E11.9 in plain language
+      - Patient-friendly information for diagnosis code J45.909
+      - What does the medical code I10 mean for a patient?
+    params:
+      - {name: mainSearchCriteria.v.c, in: query, required: true, description: "Diagnosis code, e.g. E11.9"}
+      - {name: mainSearchCriteria.v.cs, in: query, default: 2.16.840.1.113883.6.90, description: "Code system OID: 2.16.840.1.113883.6.90 ICD-10-CM, 2.16.840.1.113883.6.96 SNOMED CT"}
+      - {name: knowledgeResponseType, in: query, default: application/json, enum: [application/json]}
+      - {name: informationRecipient.languageCode.c, in: query, description: "en or es"}
+    response_fields: [feed.subtitle._value, feed.entry.title._value, feed.entry.link.href, feed.entry.summary._value, feed.updated._value]
+    as_of_field: feed.updated._value
+    max_items: 5
+    max_chars: 3000
+    sample_params: {mainSearchCriteria.v.c: E11.9}

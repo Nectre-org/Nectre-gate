@@ -1,0 +1,47 @@
+id: openverse
+name: Openverse
+description: Search engine for openly licensed media — 800M+ Creative Commons and public-domain images and audio tracks from Flickr, Wikimedia Commons, museums, Freesound and more, with licence and attribution for each result.
+base_url: https://api.openverse.org/v1
+homepage: https://openverse.org
+tags: [search, images, audio, creative commons, public domain, free media, stock photos, sounds]
+licence: "media under per-item CC/public-domain licences; API terms: https://docs.openverse.org/terms_of_service.html; code MIT"
+terms:
+  level: conditions
+  attribution: Each media item carries its own CC or public-domain licence; credit the creator
+  rate_limit: 100 requests/minute, 1,000/day anonymous
+  url: https://docs.openverse.org/terms_of_service.html
+  commercial_use: null
+trust: community
+freshness: indexed continuously from providers
+cache_ttl: 3600
+endpoints:
+  - id: search_images
+    path: /images/
+    summary: Search Creative Commons / public domain images (free-to-use photos and pictures) with licence and creator
+    examples:
+      - Find free-to-use photos of kauri trees
+      - Creative Commons images of the Golden Gate Bridge
+      - Public domain pictures of cats I can reuse
+      - CC0 stock photo of a mountain lake
+    params:
+      - {name: q, in: query, required: true, description: Search words}
+      - {name: license, in: query, description: "Comma-separated licences: by, by-sa, cc0, pdm, by-nc, ..."}
+      - {name: license_type, in: query, description: "commercial or modification"}
+      - {name: source, in: query, description: "Provider, e.g. flickr, wikimedia"}
+      - {name: page_size, in: query, type: integer, default: 10, description: Max 20 anonymously}
+    response_fields: [result_count, results.title, results.creator, results.license, results.license_version, results.license_url, results.url, results.foreign_landing_url, results.source, results.attribution, results.width, results.height]
+    sample_params: {q: kauri, page_size: 5}
+  - id: search_audio
+    path: /audio/
+    summary: Search Creative Commons / public domain audio — sound effects, music tracks, field recordings — with licence
+    examples:
+      - Free sound effect of rain I can use in a video
+      - Creative Commons music tracks for a podcast intro
+      - Openly licensed bird song recordings
+    params:
+      - {name: q, in: query, required: true, description: Search words}
+      - {name: license, in: query, description: "Comma-separated licences: by, by-sa, cc0, pdm, ..."}
+      - {name: category, in: query, description: "music, sound_effect, podcast, audiobook, news"}
+      - {name: page_size, in: query, type: integer, default: 10}
+    response_fields: [result_count, results.title, results.creator, results.license, results.license_url, results.url, results.foreign_landing_url, results.source, results.duration, results.genres, results.attribution]
+    sample_params: {q: rain, page_size: 5}

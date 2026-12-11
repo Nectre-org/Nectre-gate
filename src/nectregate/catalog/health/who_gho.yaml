@@ -1,0 +1,44 @@
+id: who-gho
+name: WHO Global Health Observatory
+description: World Health Organization GHO OData API — 2,000+ global health indicators (life expectancy, mortality, immunization coverage, disease burden) by country, year and sex.
+base_url: https://ghoapi.azureedge.net/api
+homepage: https://www.who.int/data/gho/info/gho-odata-api
+tags: [health, statistics, who, global-health, countries]
+licence: "WHO data terms: royalty-free use for public health purposes; WHO retains copyright"
+terms:
+  level: restricted
+  restrictions:
+  - Royalty-free use is granted for public health purposes; WHO retains copyright
+  attribution: World Health Organization, Global Health Observatory
+  url: https://www.who.int/about/policies/publishing/copyright
+  commercial_use: null
+trust: community
+freshness: updated as WHO publishes estimates
+cache_ttl: 86400
+endpoints:
+  - id: find_who_indicators
+    path: /Indicator
+    summary: Find WHO health indicator codes by name using an OData filter (e.g. contains(IndicatorName,'malaria'))
+    examples:
+      - What is the WHO indicator code for life expectancy at birth?
+      - Which World Health Organization indicators cover tuberculosis?
+      - Find GHO indicator ids about immunization coverage
+    params:
+      - {name: $filter, in: query, required: true, description: "OData filter, e.g. contains(IndicatorName,'life expectancy')"}
+    response_fields: [value.IndicatorCode, value.IndicatorName]
+    max_items: 60
+    sample_params: {$filter: "contains(IndicatorName,'life expectancy')"}
+  - id: who_indicator_by_country
+    path: /{indicator}
+    summary: WHO global health statistic values for an indicator code by country, year and sex (e.g. WHOSIS_000001 life expectancy)
+    examples:
+      - WHO life expectancy at birth for Japan by year
+      - Healthy life expectancy in Nigeria according to the World Health Organization
+      - Measles immunization coverage in Brazil from WHO data
+    params:
+      - {name: indicator, in: path, required: true, description: "GHO indicator code, e.g. WHOSIS_000001"}
+      - {name: $filter, in: query, description: "OData filter, e.g. SpatialDim eq 'NZL' and TimeDim ge 2015"}
+      - {name: $top, in: query, type: integer, default: 50}
+    response_fields: [value.SpatialDim, value.TimeDim, value.Dim1, value.Value, value.NumericValue, value.Low, value.High, value.Date]
+    max_items: 100
+    sample_params: {indicator: WHOSIS_000001, $filter: "SpatialDim eq 'NZL'"}

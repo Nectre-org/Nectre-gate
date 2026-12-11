@@ -1,0 +1,9 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "new US federal agency rules on drones published in the Federal Register", expect: federal-register.search_federal_regulations}
+- {question: "federal register filings on public inspection ahead of publication", expect: federal-register.public_inspection_today}
+- {question: "street crimes reported near a latitude and longitude in Bristol England", expect: uk-police.street_crimes_near}
+- {question: "list of police force ids in England, Wales and Northern Ireland", expect: uk-police.police_forces}
+- {question: "most recent month of UK police street crime data available", expect: uk-police.crime_data_last_updated}
+- {question: "progress of a housing bill through the House of Commons", expect: uk-parliament-bills.search_uk_bills}
+- {question: "which constituency does a named British member of parliament represent", expect: uk-parliament-members.search_mps_and_peers}
+- {question: "European open government datasets about public transport", expect: eu-data-portal.search_eu_datasets}

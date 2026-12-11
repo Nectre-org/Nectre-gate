@@ -32,6 +32,15 @@ STATIONS: dict[str, Station] = {
         Station("den", "Denver (International)", "KDEN", "DEN", "CO_ASOS", "USW00003017", 39.8561, -104.6737, "America/Denver", "BOU"),
         Station("phl", "Philadelphia (International)", "KPHL", "PHL", "PA_ASOS", "USW00013739", 39.8721, -75.2407, "America/New_York", "PHI"),
         Station("lax", "Los Angeles (LAX)", "KLAX", "LAX", "CA_ASOS", "USW00023174", 33.9425, -118.4081, "America/Los_Angeles", "LOX"),
+        # Settlement stations named in Polymarket daily-temperature market rules (Dec 2026). Note NYC settles on LaGuardia
+        # and Chicago on O'Hare, not on the Central Park / Midway entries above.
+        Station("lga", "New York (LaGuardia)", "KLGA", "LGA", "NY_ASOS", "USW00014732", 40.7795, -73.8803, "America/New_York", "OKX"),
+        Station("ord", "Chicago (O'Hare)", "KORD", "ORD", "IL_ASOS", "USW00094846", 41.9602, -87.9316, "America/Chicago", "LOT"),
+        Station("atl", "Atlanta (Hartsfield-Jackson)", "KATL", "ATL", "GA_ASOS", "USW00013874", 33.6297, -84.4422, "America/New_York", "FFC"),
+        Station("dal", "Dallas (Love Field)", "KDAL", "DAL", "TX_ASOS", "USW00013960", 32.8384, -96.8358, "America/Chicago", "FWD"),
+        Station("hou", "Houston (Hobby)", "KHOU", "HOU", "TX_ASOS", "USW00012918", 29.6458, -95.2821, "America/Chicago", "HGX"),
+        Station("sea", "Seattle (Sea-Tac)", "KSEA", "SEA", "WA_ASOS", "USW00024233", 47.4447, -122.3144, "America/Los_Angeles", "SEW"),
+        Station("sfo", "San Francisco (International)", "KSFO", "SFO", "CA_ASOS", "USW00023234", 37.6196, -122.3656, "America/Los_Angeles", "MTR"),
     ]
 }
 

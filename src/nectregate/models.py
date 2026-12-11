@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
@@ -58,6 +58,9 @@ class Endpoint(BaseModel):
     max_chars: int | None = Field(
         None, ge=1, le=200_000, description="Raise the per-string cap for this endpoint (default 2000, hard limit 200000)"
     )
+    sample_params: dict[str, Any] | None = Field(
+        None, description="Known-good parameters for a live smoke test (`nectre-gate check`)"
+    )
 
     @field_validator("id")
     @classmethod
@@ -65,6 +68,29 @@ class Endpoint(BaseModel):
         if not SLUG_RE.match(v):
             raise ValueError(f"endpoint id {v!r} must be a lowercase slug")
         return v
+
+
+class Terms(BaseModel):
+    """What a user agrees to by enabling a source. Shown before selection; `restricted` needs explicit acceptance.
+
+    level:
+      open        open licence (public domain, CC0, CC BY, OGL, MIT...) and no usage restrictions
+      conditions  usable, with obligations: attribution, share-alike, provider terms of service, rate limits
+      restricted  limits on who may use it or how (non-commercial, research only, no redistribution, ...)
+    """
+
+    level: Literal["open", "conditions", "restricted"] = "conditions"
+    commercial_use: bool | None = Field(None, description="True allowed, False not allowed, None unclear")
+    restrictions: list[str] = Field(default_factory=list, description="Limits the user must accept (restricted level)")
+    attribution: str | None = Field(None, description="Credit the provider asks for")
+    rate_limit: str | None = Field(None, description="Anonymous quota, e.g. '60 requests/hour per IP'")
+    url: str | None = Field(None, description="Terms of use page")
+
+    @model_validator(mode="after")
+    def _restricted_has_reasons(self) -> "Terms":
+        if self.level == "restricted" and not self.restrictions:
+            raise ValueError("terms.level 'restricted' needs at least one entry in terms.restrictions")
+        return self
 
 
 class Source(BaseModel):
@@ -83,6 +109,7 @@ class Source(BaseModel):
         default_factory=list,
         description="Extra hosts (glob patterns like '*.example.com') that redirects may go to",
     )
+    terms: Terms = Field(default_factory=Terms, description="Usage terms shown to users before they enable the source")
     endpoints: list[Endpoint]
 
     @field_validator("id")

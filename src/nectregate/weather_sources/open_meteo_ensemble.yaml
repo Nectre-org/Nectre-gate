@@ -5,6 +5,13 @@ base_url: https://ensemble-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/ensemble-api
 tags: [weather, forecast, ensemble, temperature, probability, kalshi]
 licence: CC BY 4.0 (free for non-commercial use; commercial use needs an API key)
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Free API is for non-commercial use only; commercial use needs a paid Open-Meteo plan
+  attribution: Weather data by Open-Meteo.com (CC BY 4.0)
+  url: https://open-meteo.com/en/terms
 trust: community
 freshness: updated every model run (6 to 12 hours)
 cache_ttl: 900

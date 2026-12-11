@@ -1,0 +1,29 @@
+id: eu-data-portal
+name: data.europa.eu Open Data Portal
+description: Official open data portal of the European Union — search 1.9+ million datasets published by EU institutions and national/regional portals of European countries.
+base_url: https://data.europa.eu/api/hub/search
+homepage: https://data.europa.eu/en
+tags: [government, open-data, europe, datasets, catalog]
+licence: "CC0 1.0 (portal metadata); each dataset carries its own licence"
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: harvested daily from national portals
+cache_ttl: 3600
+endpoints:
+  - id: search_eu_datasets
+    path: /search
+    summary: Search European government open datasets across EU and national portals — title, publisher country, catalogue, licence, formats
+    examples:
+      - Find open datasets about air quality in Europe
+      - Does any European government publish open data on bicycle counts?
+      - Search EU open data for energy consumption statistics
+    params:
+      - {name: q, in: query, required: true, description: Search terms}
+      - {name: filter, in: query, default: dataset, enum: [dataset]}
+      - {name: limit, in: query, type: integer, default: 10}
+      - {name: page, in: query, type: integer}
+    response_fields: [result.count, result.results.id, result.results.title.en, result.results.description.en, result.results.country.label, result.results.catalog.id, result.results.modified, result.results.distributions.format.label, result.results.distributions.license.label]
+    max_chars: 400
+    sample_params: {q: air quality}

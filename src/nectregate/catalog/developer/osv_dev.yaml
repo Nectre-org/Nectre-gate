@@ -1,0 +1,29 @@
+id: osv-dev
+name: OSV.dev Open Source Vulnerabilities
+description: Google's open, distributed vulnerability database for open-source packages (npm, PyPI, Maven, Go, crates.io, Debian ...), aggregating GitHub advisories, PyPA, RustSec, Go and more in the OSV schema.
+base_url: https://api.osv.dev/v1
+homepage: https://osv.dev
+tags: [developer, security, vulnerabilities, cve, open-source]
+licence: "free API (Apache-2.0 project); advisory data under each source database's licence (mostly CC-BY 4.0 / CC0); https://google.github.io/osv.dev/faq/"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Each advisory database's licence (mostly CC BY 4.0 or CC0)
+  url: https://google.github.io/osv.dev/faq/
+trust: community
+freshness: live (sources imported continuously)
+cache_ttl: 3600
+endpoints:
+  - id: vuln
+    path: /vulns/{id}
+    summary: Open-source vulnerability advisory by ID (GHSA, CVE, PYSEC, RUSTSEC, GO ...) - summary, affected packages and version ranges, fixed versions, severity, references
+    examples:
+      - Which package versions are affected by GHSA-jfh8-c2jp-5v3q?
+      - In which version was the log4j vulnerability fixed?
+      - Show details of advisory PYSEC-2021-19
+    params:
+      - {name: id, in: path, required: true, description: "OSV, GHSA or CVE id, e.g. GHSA-jfh8-c2jp-5v3q or CVE-2021-44228"}
+    response_fields: [id, summary, details, aliases, published, modified, severity, database_specific.severity, database_specific.cwe_ids, affected.package, affected.ranges, references.url]
+    as_of_field: modified
+    max_chars: 4000
+    sample_params: {id: GHSA-jfh8-c2jp-5v3q}

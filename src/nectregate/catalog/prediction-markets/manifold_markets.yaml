@@ -1,0 +1,44 @@
+id: manifold-markets
+name: Manifold Markets
+description: Manifold, a play-money prediction market community - search thousands of user-created markets on AI, politics, science, tech and personal questions, with current probabilities, volume and close dates.
+base_url: https://api.manifold.markets/v0
+homepage: https://docs.manifold.markets/api
+tags: [prediction-markets, manifold, forecasting, play-money, probabilities]
+licence: "free public API, no key for reads (500 req/min); no commercial AI training without a data licence; terms: https://manifold.markets/terms"
+terms:
+  level: restricted
+  restrictions:
+  - No commercial AI or model training on the data without a Manifold data licence
+  rate_limit: 500 requests/minute
+  url: https://manifold.markets/terms
+  commercial_use: null
+trust: community
+freshness: live
+cache_ttl: 120
+endpoints:
+  - id: search_markets
+    path: /search-markets
+    summary: Search Manifold prediction markets by keyword, with probability, volume, close time and resolution status
+    examples:
+      - What does Manifold think about AGI by 2030?
+      - Search Manifold Markets for questions on fusion power
+      - Community forecast markets about SpaceX on Manifold
+    params:
+      - {name: term, in: query, required: true, description: Search words}
+      - {name: limit, in: query, type: integer, default: 10, description: Number of markets (max 1000)}
+      - {name: sort, in: query, default: score, enum: [score, newest, liquidity, close-date, most-popular, 24-hour-vol, last-updated], description: Sort order}
+      - {name: filter, in: query, default: open, enum: [all, open, closed, resolved, closing-this-month], description: Market state filter}
+    response_fields: [question, slug, url, outcomeType, probability, volume, uniqueBettorCount, closeTime, isResolved, resolution]
+    sample_params: {term: AI, limit: 5}
+  - id: market_by_slug
+    path: /slug/{slug}
+    summary: One Manifold market by its URL slug - question, probability or answer probabilities, volume, bettors, description and resolution
+    examples:
+      - Manifold market will-ai-wipe-out-humanity-by-2030-r current probability
+      - Details and description of a Manifold market from its link
+      - Answers and odds for a multiple choice Manifold question
+    params:
+      - {name: slug, in: path, required: true, description: "Market slug, the last part of manifold.markets/<user>/<slug>"}
+    response_fields: [question, url, outcomeType, probability, answers.text, answers.probability, volume, uniqueBettorCount, closeTime, isResolved, resolution, textDescription]
+    max_items: 50
+    sample_params: {slug: will-ai-wipe-out-humanity-by-2030-r}

@@ -1,0 +1,43 @@
+id: france-geoplateforme-geocoding
+name: Géoplateforme Geocoding (France, IGN / BAN)
+description: The French government's national address geocoder (successor to api-adresse.data.gouv.fr) on IGN's Géoplateforme - geocode French addresses using the Base Adresse Nationale, and reverse geocode coordinates in France.
+base_url: https://data.geopf.fr/geocodage
+homepage: https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/
+tags: [geo, geocoding, address, france, open-data]
+licence: "Licence Ouverte / Etalab 2.0 (BAN, IGN data); free public service limited to 50 req/s per IP"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: IGN / BAN (Licence Ouverte 2.0)
+  rate_limit: 50 requests/second per IP
+trust: community
+freshness: BAN updated continuously
+cache_ttl: 86400
+endpoints:
+  - id: search
+    path: /search
+    summary: Geocode a French address (adresse) to coordinates with postcode, INSEE commune code and match score
+    examples:
+      - Coordinates of 8 boulevard du Port, Cergy
+      - Geocode the address 20 avenue de Ségur Paris
+      - Find the postcode for a street in Lyon, France
+    params:
+      - {name: q, in: query, required: true, description: "French address text, e.g. 20 avenue de Segur Paris"}
+      - {name: limit, in: query, type: integer, default: 5, description: Max results}
+      - {name: postcode, in: query, description: Optional postcode filter}
+      - {name: citycode, in: query, description: Optional INSEE commune code filter}
+    response_fields: [features.geometry.coordinates, features.properties.label, features.properties.score, features.properties.housenumber, features.properties.street, features.properties.postcode, features.properties.city, features.properties.citycode, features.properties.context, features.properties.type]
+    sample_params: {q: 20 avenue de Segur Paris, limit: 3}
+  - id: reverse
+    path: /reverse
+    summary: Reverse geocode coordinates in France to the nearest French address
+    examples:
+      - What French address is at latitude 48.85, longitude 2.30?
+      - Nearest street address to this point in Marseille
+      - Reverse geocode a location in France
+    params:
+      - {name: lat, in: query, required: true, type: number, description: Latitude}
+      - {name: lon, in: query, required: true, type: number, description: Longitude}
+      - {name: limit, in: query, type: integer, default: 1, description: Max results}
+    response_fields: [features.geometry.coordinates, features.properties.label, features.properties.distance, features.properties.postcode, features.properties.city, features.properties.citycode, features.properties.context]
+    sample_params: {lat: 48.8502, lon: 2.3076}

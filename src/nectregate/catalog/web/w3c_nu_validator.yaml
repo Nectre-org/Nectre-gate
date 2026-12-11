@@ -1,0 +1,28 @@
+id: w3c-nu-validator
+name: W3C Nu HTML Checker
+description: The W3C's open-source Nu Html Checker (validator.w3.org/nu) — validates a live web page's HTML and reports errors and warnings with line numbers.
+base_url: https://validator.w3.org
+homepage: https://validator.github.io/validator/
+tags: [web, html validation, w3c, markup errors, accessibility, web standards]
+licence: "free W3C service, use reasonably; checker code MIT"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: use reasonably; run your own instance for bulk checks
+trust: community
+freshness: live (checks the page on request)
+cache_ttl: 3600
+endpoints:
+  - id: validate_url
+    path: /nu/
+    summary: Validate the HTML of a web page by URL — list markup errors and warnings (W3C validator)
+    examples:
+      - Does https://example.com have valid HTML?
+      - Run the W3C validator on my homepage
+      - What HTML markup errors does this page have?
+    params:
+      - {name: doc, in: query, required: true, description: Page URL to check}
+      - {name: out, in: query, default: json}
+    response_fields: [url, messages.type, messages.subType, messages.message, messages.lastLine, messages.extract]
+    max_items: 50
+    sample_params: {doc: "https://www.w3.org/"}

@@ -1,0 +1,51 @@
+id: open-library
+name: Open Library
+description: Internet Archive's open catalogue of books, editions and authors (millions of records), with publication years, subjects and borrowable ebook status.
+base_url: https://openlibrary.org
+homepage: https://openlibrary.org/developers/api
+tags: [open-data, books, library, literature]
+licence: "Internet Archive asserts no new rights over Open Library data (open data dumps); see openlibrary.org/developers/licensing"
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: continuously edited by librarians and the community
+cache_ttl: 86400
+endpoints:
+  - id: search_books
+    path: /search.json
+    summary: Search books by title, author or keyword; returns works with author, first publish year, edition count and ISBN-style keys
+    examples:
+      - Find books about the history of Rome
+      - Who wrote The Left Hand of Darkness and when was it first published?
+      - Search Open Library for novels by Octavia Butler
+    params:
+      - {name: q, in: query, required: true, description: Free-text book search (title, author, subject)}
+      - {name: author, in: query, description: Restrict to an author name}
+      - {name: limit, in: query, type: integer, default: 10, description: Number of results}
+    response_fields: [numFound, docs.key, docs.title, docs.author_name, docs.first_publish_year, docs.edition_count, docs.subject, docs.ebook_access, docs.language, docs.cover_i]
+    sample_params: {q: dune}
+  - id: book_work
+    path: /works/{work_id}.json
+    summary: Details of one book work by Open Library work id (OL…W) — description, subjects, covers, links
+    examples:
+      - What is the plot description of Open Library work OL893414W?
+      - Show the subjects listed for this book work
+      - Get the full Open Library record for a book
+    params:
+      - {name: work_id, in: path, required: true, description: "Open Library work id, e.g. OL893414W"}
+    response_fields: [key, title, description, subjects, first_publish_date, covers, links, authors.author.key, last_modified.value]
+    as_of_field: last_modified.value
+    sample_params: {work_id: OL893414W}
+  - id: search_authors
+    path: /search/authors.json
+    summary: Find book authors and writers — birth and death dates, top work and number of works
+    examples:
+      - When was the author Ursula K. Le Guin born?
+      - What is Terry Pratchett's best known book?
+      - How many books has Stephen King written according to Open Library?
+    params:
+      - {name: q, in: query, required: true, description: Author name}
+      - {name: limit, in: query, type: integer, default: 5}
+    response_fields: [numFound, docs.key, docs.name, docs.birth_date, docs.death_date, docs.top_work, docs.work_count, docs.top_subjects]
+    sample_params: {q: tolkien}

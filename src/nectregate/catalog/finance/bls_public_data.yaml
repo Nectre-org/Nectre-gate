@@ -1,0 +1,29 @@
+id: bls-public-data
+name: US Bureau of Labor Statistics Public Data API (v1)
+description: US labor and price statistics from the BLS - CPI consumer price index, unemployment rate, nonfarm payroll employment, wages and producer prices - by BLS series id. Keyless v1 API (25 queries per day per IP).
+base_url: https://api.bls.gov/publicAPI/v1
+homepage: https://www.bls.gov/developers/
+tags: [finance, macroeconomics, inflation, employment, labor, us-government]
+licence: public domain (US government work)
+terms:
+  level: open
+  commercial_use: true
+  rate_limit: 25 queries/day per IP without a key
+trust: community
+freshness: monthly releases
+cache_ttl: 21600
+endpoints:
+  - id: timeseries
+    path: /timeseries/data/{series_id}
+    summary: Monthly values for a BLS series - US CPI-U (CUUR0000SA0), unemployment rate (LNS14000000), total nonfarm payrolls (CES0000000001), average hourly earnings (CES0500000003)
+    description: Returns up to 3 years of observations, newest first. Unregistered v1 access is limited to 25 queries a day.
+    examples:
+      - What is the latest US unemployment rate from BLS?
+      - US consumer price index CPI-U for the last few months
+      - How many nonfarm payroll jobs did the US add last month?
+      - BLS average hourly earnings series
+    params:
+      - {name: series_id, in: path, required: true, description: "BLS series id, e.g. CUUR0000SA0 (CPI-U), LNS14000000 (unemployment rate), CES0000000001 (nonfarm payrolls)"}
+    max_items: 36
+    response_fields: [status, Results.series.seriesID, Results.series.data.year, Results.series.data.periodName, Results.series.data.value, Results.series.data.latest]
+    sample_params: {series_id: LNS14000000}

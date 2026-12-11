@@ -1,0 +1,51 @@
+id: polymarket-clob
+name: Polymarket CLOB Order Book
+description: Polymarket central limit order book (CLOB) public data for one outcome token - full order book, best buy/sell price and midpoint. Token ids come from polymarket-gamma clobTokenIds.
+base_url: https://clob.polymarket.com
+homepage: https://docs.polymarket.com/market-data/prices-order-books
+tags: [prediction-markets, polymarket, order-book, clob]
+licence: "free public API, no key; personal non-transferable licence, no resale to capital-markets firms; terms: https://polymarket.com/tos"
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Personal, non-transferable licence to the data
+  - No resale or redistribution, in particular to capital-markets firms
+  url: https://polymarket.com/tos
+trust: community
+freshness: live
+cache_ttl: 10
+endpoints:
+  - id: order_book
+    path: /book
+    summary: Polymarket CLOB order book for an outcome token - bid and ask levels with price and size
+    examples:
+      - Show the order book for a Polymarket outcome token
+      - How much liquidity is on the Polymarket yes side at each price?
+      - Polymarket CLOB bids and asks for token id
+    params:
+      - {name: token_id, in: query, required: true, description: Outcome token id (clobTokenIds from polymarket-gamma)}
+    response_fields: [market, asset_id, timestamp, bids, asks, last_trade_price, tick_size]
+    max_items: 100
+    sample_params: {token_id: "16040015440196279900485035793550429453516625694844857319147506590755961451627"}
+  - id: midpoint
+    path: /midpoint
+    summary: Polymarket midpoint price (implied probability) for an outcome token, halfway between best bid and best ask
+    examples:
+      - Polymarket midpoint price for this token
+      - Implied probability from the Polymarket mid
+      - Current mid of a Polymarket yes share
+    params:
+      - {name: token_id, in: query, required: true, description: Outcome token id}
+    sample_params: {token_id: "16040015440196279900485035793550429453516625694844857319147506590755961451627"}
+  - id: best_price
+    path: /price
+    summary: Best available Polymarket price to buy or sell an outcome token
+    examples:
+      - What would it cost to buy a Polymarket yes share now?
+      - Best sell price on Polymarket for a token
+      - Polymarket top-of-book buy price
+    params:
+      - {name: token_id, in: query, required: true, description: Outcome token id}
+      - {name: side, in: query, required: true, default: buy, enum: [buy, sell], description: buy or sell}
+    sample_params: {token_id: "16040015440196279900485035793550429453516625694844857319147506590755961451627", side: buy}

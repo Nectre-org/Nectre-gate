@@ -1,0 +1,32 @@
+id: polymarket-data
+name: Polymarket Data API (price history)
+description: Polymarket Data API v2 - historical price (implied probability) time series for a Polymarket outcome token.
+base_url: https://data-api.polymarket.com/v2
+homepage: https://docs.polymarket.com/api-reference/data-api/overview
+tags: [prediction-markets, polymarket, price-history, time-series]
+licence: "free public API, no key; personal non-transferable licence, no resale to capital-markets firms; terms: https://polymarket.com/tos"
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Personal, non-transferable licence to the data
+  - No resale or redistribution, in particular to capital-markets firms
+  url: https://polymarket.com/tos
+trust: community
+freshness: live
+cache_ttl: 300
+endpoints:
+  - id: prices_history
+    path: /prices-history
+    summary: Historical Polymarket price series for an outcome token - how the market's implied probability moved over time
+    examples:
+      - How have Polymarket odds for JD Vance winning 2028 changed over the past month?
+      - Price history chart of a Polymarket outcome token
+      - Daily Polymarket probability series for a market
+    params:
+      - {name: token_id, in: query, required: true, description: Outcome token id (clobTokenIds from polymarket-gamma)}
+      - {name: interval, in: query, default: 1m, enum: [1h, 6h, 1d, 1w, 1m, max], description: Lookback window}
+      - {name: bucket_seconds, in: query, type: integer, default: 86400, description: "Bucket size in seconds, e.g. 3600 hourly, 86400 daily"}
+    response_fields: [data.timestamp, data.price]
+    max_items: 400
+    sample_params: {token_id: "16040015440196279900485035793550429453516625694844857319147506590755961451627", interval: 1m}

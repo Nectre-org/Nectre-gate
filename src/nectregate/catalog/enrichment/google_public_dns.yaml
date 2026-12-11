@@ -1,0 +1,28 @@
+id: google-public-dns
+name: Google Public DNS (JSON API)
+description: Resolve DNS records (A, AAAA, MX, TXT, NS, CNAME, SOA, CAA ...) for any hostname over HTTPS via Google Public DNS's JSON API.
+base_url: https://dns.google
+homepage: https://developers.google.com/speed/public-dns/docs/doh/json
+tags: [enrichment, dns, domain, network]
+licence: "free public service; terms: https://developers.google.com/speed/public-dns/terms"
+terms:
+  level: conditions
+  commercial_use: true
+  url: https://developers.google.com/speed/public-dns/terms
+trust: community
+freshness: live (record TTLs apply)
+cache_ttl: 300
+endpoints:
+  - id: resolve
+    path: /resolve
+    summary: DNS lookup - resolve a hostname's DNS records (A/AAAA IP address, MX mail servers, TXT/SPF/DMARC, NS, CNAME, CAA)
+    examples:
+      - What are the MX records for gmail.com?
+      - What IP address does example.com resolve to?
+      - Show the TXT / SPF records for a domain
+      - Which mail server handles email for this domain?
+    params:
+      - {name: name, in: query, required: true, description: "Hostname to resolve, e.g. example.com (use _dmarc.example.com for DMARC)"}
+      - {name: type, in: query, default: A, description: "Record type: A, AAAA, MX, TXT, NS, CNAME, SOA, CAA, PTR, SRV, DS, DNSKEY"}
+    response_fields: [Status, AD, Question, Answer, Authority, Comment]
+    sample_params: {name: example.com, type: MX}

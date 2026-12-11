@@ -1,0 +1,36 @@
+id: wayback-cdx
+name: Wayback Machine CDX Server
+description: Capture index of the Internet Archive Wayback Machine — every archived snapshot of a URL, domain or prefix with timestamps, status codes and MIME types, for tracking a page's history over time.
+base_url: https://web.archive.org
+homepage: https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server
+tags: [web archive, wayback machine, snapshots, captures, page history, cdx, archived websites]
+licence: "Internet Archive terms of use (scholarship and research use): https://archive.org/about/terms"
+terms:
+  level: restricted
+  restrictions:
+  - Internet Archive terms scope use to scholarship and research
+  - Archived items keep their own copyright
+  url: https://archive.org/about/terms
+  commercial_use: null
+trust: community
+freshness: live
+cache_ttl: 3600
+endpoints:
+  - id: captures
+    path: /cdx/search/cdx
+    summary: List Wayback Machine captures (snapshot history) of a URL or domain, with timestamp, HTTP status and MIME type, filterable by date range
+    examples:
+      - List all Wayback Machine snapshots of example.com in 2005
+      - How many times was a web page archived and when was the first capture?
+      - Show the archive history of a site, one capture per year
+    params:
+      - {name: url, in: query, required: true, description: "URL; use a trailing * or matchType for prefixes, e.g. example.com/*"}
+      - {name: matchType, in: query, enum: [exact, prefix, host, domain]}
+      - {name: from, in: query, description: "Start, YYYY[MMDDhhmmss]"}
+      - {name: to, in: query, description: "End, YYYY[MMDDhhmmss]"}
+      - {name: collapse, in: query, description: "Collapse adjacent rows, e.g. timestamp:4 = one per year, digest = unique content"}
+      - {name: filter, in: query, description: "Field filter, e.g. statuscode:200 or mimetype:text/html"}
+      - {name: limit, in: query, type: integer, default: 50, description: Max rows (negative = last N)}
+      - {name: output, in: query, default: json}
+    max_items: 200
+    sample_params: {url: example.com, collapse: "timestamp:4", limit: 10}

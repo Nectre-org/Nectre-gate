@@ -1,0 +1,34 @@
+id: hsts-preload
+name: HSTS Preload List
+description: Chromium's HSTS preload list service (hstspreload.org) — whether a domain is on the browser HTTPS-only preload list, and whether it meets the requirements to be added.
+base_url: https://hstspreload.org/api/v2
+homepage: https://hstspreload.org
+tags: [web, https, hsts, security headers, tls, browser preload, chromium]
+licence: "free service, no published API terms; code BSD-3-Clause"
+terms:
+  level: conditions
+  commercial_use: null
+trust: community
+freshness: live
+cache_ttl: 3600
+endpoints:
+  - id: status
+    path: /status
+    summary: Is a domain on the HSTS preload list (pending, preloaded, rejected or unknown)?
+    examples:
+      - Is github.com HSTS preloaded in browsers?
+      - Check a domain's status on the HSTS preload list
+      - Has my site been added to Chrome's HTTPS-only preload list?
+    params:
+      - {name: domain, in: query, required: true, description: Domain name, e.g. github.com}
+    sample_params: {domain: github.com}
+  - id: preloadable
+    path: /preloadable
+    summary: Check whether a domain meets HSTS preload requirements (Strict-Transport-Security header, includeSubDomains, redirects) — errors and warnings
+    examples:
+      - Can example.org be submitted to the HSTS preload list?
+      - What is wrong with my Strict-Transport-Security header for preloading?
+      - Check HSTS preload eligibility errors for a site
+    params:
+      - {name: domain, in: query, required: true, description: Domain name}
+    sample_params: {domain: example.com}

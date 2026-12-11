@@ -3,3 +3,9 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 *.db
+
+# Local data. The archived paper-trading database lives at ~/.nectre-gate/paper.db; keep any copy out of git.
+.nectre-gate/
+paper.db
+paper.db-*
+dashboard.html

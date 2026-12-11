@@ -1,0 +1,59 @@
+id: huggingface-hub
+name: Hugging Face Hub API
+description: Public metadata from the Hugging Face Hub - search machine-learning models and datasets by name, task, library or author, with downloads, likes and update dates.
+base_url: https://huggingface.co/api
+homepage: https://huggingface.co/docs/hub/api
+tags: [developer, machine-learning, ai, models, datasets]
+licence: "free public API (rate limited); terms: https://huggingface.co/terms-of-service"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: rate limited (unpublished)
+  url: https://huggingface.co/terms-of-service
+trust: community
+freshness: live
+cache_ttl: 3600
+endpoints:
+  - id: search_models
+    path: /models
+    summary: Search machine-learning / AI models on Hugging Face by name, task (pipeline_tag), library or author, ranked by downloads or likes
+    examples:
+      - Most downloaded Llama models on Hugging Face
+      - Find text-to-speech models on the Hugging Face Hub
+      - Which sentence embedding models are popular?
+    params:
+      - {name: search, in: query, description: "Name substring, e.g. llama"}
+      - {name: author, in: query, description: "Organisation or user, e.g. meta-llama"}
+      - {name: pipeline_tag, in: query, description: "Task, e.g. text-generation, text-to-speech, sentence-similarity"}
+      - {name: sort, in: query, default: downloads, description: "downloads, likes, trendingScore, lastModified, createdAt"}
+      - {name: limit, in: query, type: integer, default: 10, description: Number of results (max 100)}
+    response_fields: [id, pipeline_tag, library_name, downloads, likes, tags, createdAt]
+    sample_params: {search: llama, limit: 5}
+  - id: model_info
+    path: /models/{owner}/{model}
+    summary: Details of one Hugging Face model repo - task, library, downloads, likes, licence tags, gated status, last modified, parameter count
+    examples:
+      - How many downloads does meta-llama/Llama-3.1-8B-Instruct have?
+      - What licence is the mistralai/Mistral-7B-v0.1 model released under?
+      - When was this Hugging Face model last updated?
+    params:
+      - {name: owner, in: path, required: true, description: "Model owner (org or user), e.g. google-bert"}
+      - {name: model, in: path, required: true, description: "Model name, e.g. bert-base-uncased"}
+    response_fields: [id, author, pipeline_tag, library_name, downloads, likes, tags, gated, lastModified, createdAt, cardData.license, safetensors.total]
+    as_of_field: lastModified
+    max_items: 60
+    sample_params: {owner: google-bert, model: bert-base-uncased}
+  - id: search_datasets
+    path: /datasets
+    summary: Search datasets on the Hugging Face Hub by name or author, ranked by downloads or likes
+    examples:
+      - Find question answering datasets like SQuAD on Hugging Face
+      - Popular Hugging Face datasets for code generation
+      - Which datasets has the allenai organisation published?
+    params:
+      - {name: search, in: query, description: "Name substring, e.g. squad"}
+      - {name: author, in: query, description: Organisation or user}
+      - {name: sort, in: query, default: downloads, description: "downloads, likes, trendingScore, lastModified"}
+      - {name: limit, in: query, type: integer, default: 10, description: Number of results (max 100)}
+    response_fields: [id, author, downloads, likes, tags, lastModified, gated]
+    sample_params: {search: squad, limit: 5}

@@ -5,6 +5,10 @@ base_url: https://mesonet.agron.iastate.edu
 homepage: https://mesonet.agron.iastate.edu
 tags: [weather, observations, climate, history, mos, backtest, settlement, kalshi]
 licence: Free to use; IEM asks for attribution
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Iowa Environmental Mesonet, Iowa State University
 trust: community
 freshness: observations within minutes; CLI reports after each NWS climate release
 cache_ttl: 300

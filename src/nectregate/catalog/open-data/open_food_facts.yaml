@@ -1,0 +1,28 @@
+id: open-food-facts
+name: Open Food Facts
+description: Collaborative open database of 3+ million food products worldwide — ingredients, allergens, nutrition facts, Nutri-Score and NOVA processing level, looked up by barcode.
+base_url: https://world.openfoodfacts.org
+homepage: https://openfoodfacts.github.io/openfoodfacts-server/api/
+tags: [open-data, food, nutrition, barcode]
+licence: ODbL 1.0 (database); contents DbCL 1.0; images CC BY-SA
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Open Food Facts contributors (ODbL 1.0, share-alike)
+trust: community
+freshness: continuously updated by contributors
+cache_ttl: 86400
+endpoints:
+  - id: food_product_by_barcode
+    path: /api/v2/product/{barcode}.json
+    summary: Food product by barcode (EAN/UPC) — name, brand, ingredients, allergens, nutrition per 100g, Nutri-Score grade
+    examples:
+      - What are the ingredients in the product with barcode 3017624010701?
+      - Nutri-Score and sugar content of a Nutella jar
+      - Does this packaged food contain allergens like nuts or milk?
+    params:
+      - {name: barcode, in: path, required: true, description: EAN-13 or UPC barcode digits}
+      - {name: fields, in: query, default: "product_name,brands,quantity,categories,ingredients_text,allergens_tags,nutriscore_grade,nova_group,nutriments,last_modified_t", description: Comma-separated product fields}
+    response_fields: [code, status, product]
+    as_of_field: product.last_modified_t
+    sample_params: {barcode: "3017624010701"}

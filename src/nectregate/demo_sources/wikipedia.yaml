@@ -5,6 +5,11 @@ base_url: https://en.wikipedia.org
 homepage: https://en.wikipedia.org
 tags: [encyclopedia, reference, general knowledge]
 licence: CC BY-SA 4.0
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Wikipedia contributors (CC BY-SA 4.0)
+  url: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
 trust: community
 freshness: continuously edited
 cache_ttl: 3600

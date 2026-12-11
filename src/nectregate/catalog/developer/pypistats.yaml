@@ -1,0 +1,39 @@
+id: pypistats
+name: PyPI Stats (pypistats.org)
+description: Download statistics for Python packages on PyPI, aggregated daily from the public PyPI BigQuery dataset.
+base_url: https://pypistats.org/api
+homepage: https://pypistats.org/api/
+tags: [developer, python, packages, statistics, downloads]
+licence: "free public API (open-source project, MIT); data from the PyPI public BigQuery dataset; etiquette: https://pypistats.org/api/"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: light use; cache results
+  url: https://pypistats.org/api/
+trust: community
+freshness: daily
+cache_ttl: 21600
+endpoints:
+  - id: recent
+    path: /packages/{package}/recent
+    summary: Recent pip download totals for a Python package - last day, last week and last month
+    examples:
+      - How many times was requests downloaded from PyPI last month?
+      - Weekly pip downloads of pandas
+      - How popular is this Python library by download count?
+    params:
+      - {name: package, in: path, required: true, description: "PyPI package name, e.g. requests"}
+      - {name: period, in: query, enum: [day, week, month], description: Optional single period}
+    sample_params: {package: requests}
+  - id: python_minor
+    path: /packages/{package}/python_minor
+    summary: Daily downloads of a Python package broken down by Python minor version (3.9, 3.12 ...), last 180 days
+    examples:
+      - Which Python versions are numpy users on?
+      - What share of downloads of django come from Python 3.12?
+      - Python version breakdown of installs for a package
+    params:
+      - {name: package, in: path, required: true, description: PyPI package name}
+      - {name: version, in: query, description: "Optional single minor version, e.g. 3.12"}
+    max_items: 400
+    sample_params: {package: numpy, version: "3.12"}

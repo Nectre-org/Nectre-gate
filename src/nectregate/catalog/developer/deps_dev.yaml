@@ -1,0 +1,55 @@
+id: deps-dev
+name: deps.dev Open Source Insights
+description: Google's Open Source Insights - versions, licences, security advisories, provenance and OpenSSF Scorecard data for packages across npm, PyPI, Go, Maven, Cargo, NuGet and RubyGems.
+base_url: https://api.deps.dev/v3
+homepage: https://docs.deps.dev/api/v3/
+tags: [developer, packages, security, supply-chain, licences]
+licence: "CC-BY 4.0 (deps.dev generated data); API subject to Google APIs Terms of Service"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: deps.dev (CC BY 4.0)
+  url: https://developers.google.com/terms
+trust: community
+freshness: daily
+cache_ttl: 21600
+endpoints:
+  - id: package
+    path: /systems/{system}/packages/{name}
+    summary: All published versions of an open-source package in any ecosystem, with publish dates, default version and deprecation flags
+    examples:
+      - List all versions of the express npm package with release dates
+      - Which version of this Maven artifact is the default?
+      - Has this Go module ever deprecated a version?
+    params:
+      - {name: system, in: path, required: true, enum: [npm, pypi, go, maven, cargo, nuget, rubygems], description: Package ecosystem}
+      - {name: name, in: path, required: true, description: "Package name; Maven uses group:artifact, Go uses module path"}
+    response_fields: [packageKey, versions.versionKey.version, versions.publishedAt, versions.isDefault, versions.isDeprecated]
+    max_items: 500
+    sample_params: {system: npm, name: express}
+  - id: version
+    path: /systems/{system}/packages/{name}/versions/{version}
+    summary: One package version's licences, security advisories (GHSA ids), source repository links, provenance and registries - supply-chain risk check
+    examples:
+      - What licence and security advisories apply to express 4.18.2?
+      - Is lodash 4.17.20 affected by any known advisory?
+      - Which source repo is this package version built from?
+    params:
+      - {name: system, in: path, required: true, enum: [npm, pypi, go, maven, cargo, nuget, rubygems], description: Package ecosystem}
+      - {name: name, in: path, required: true, description: Package name}
+      - {name: version, in: path, required: true, description: "Exact version, e.g. 4.18.2"}
+    response_fields: [versionKey, publishedAt, isDefault, isDeprecated, licenses, advisoryKeys, links, relatedProjects, slsaProvenances]
+    sample_params: {system: npm, name: express, version: 4.18.2}
+  - id: project
+    path: /projects/{project}
+    summary: Source repository project stats from deps.dev - stars, forks, open issues, licence and OpenSSF Scorecard security score
+    examples:
+      - What is the OpenSSF Scorecard of github.com/expressjs/express?
+      - How secure is this repository's development practice?
+      - Scorecard checks for a GitHub project
+    params:
+      - {name: project, in: path, required: true, description: "Project key, e.g. github.com/expressjs/express (slashes encoded automatically)"}
+    response_fields: [projectKey, description, license, starsCount, forksCount, openIssuesCount, scorecard.date, scorecard.overallScore, scorecard.checks.name, scorecard.checks.score]
+    as_of_field: scorecard.date
+    max_items: 30
+    sample_params: {project: github.com/expressjs/express}

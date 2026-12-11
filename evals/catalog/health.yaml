@@ -1,0 +1,13 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "which adverse reactions are reported most for atorvastatin in FDA data", expect: openfda.drug_adverse_event_counts}
+- {question: "FDA package insert warnings for sertraline", expect: openfda.drug_label}
+- {question: "recent prescription drug recalls announced by the FDA", expect: openfda.drug_recalls}
+- {question: "contaminated food products recalled in the US for salmonella", expect: openfda.food_recalls}
+- {question: "clinical studies recruiting patients with breast cancer in Australia", expect: clinicaltrials-gov.search_clinical_trials}
+- {question: "eligibility and outcomes for trial NCT05123456", expect: clinicaltrials-gov.clinical_trial_by_nct}
+- {question: "RxNorm products and strengths available for gabapentin", expect: rxnav.drug_products_by_name}
+- {question: "correct the spelling of a medication name typed as ibuprofin", expect: rxnav.approximate_drug_match}
+- {question: "ATC therapeutic class of metoprolol", expect: rxnav.drug_classes}
+- {question: "patient leaflet text for ICD-10-CM diagnosis code K21.9", expect: medlineplus-connect.health_topic_for_diagnosis_code}
+- {question: "WHO GHO indicator code for maternal mortality", expect: who-gho.find_who_indicators}
+- {question: "World Health Organization life expectancy figures for Kenya", expect: who-gho.who_indicator_by_country}

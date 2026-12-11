@@ -1,0 +1,30 @@
+id: europe-pmc
+name: Europe PMC
+description: Europe PMC search over 45+ million life-science abstracts and full-text articles, including preprints, PubMed and PMC, with open-access flags and citation counts.
+base_url: https://www.ebi.ac.uk/europepmc/webservices/rest
+homepage: https://europepmc.org/RestfulWebService
+tags: [science, biomedical, literature, preprints, open-access]
+licence: "EMBL-EBI terms of use (no added restrictions on metadata); article text under each article's own licence"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Article text is under each article's own licence
+  url: https://www.ebi.ac.uk/about/terms-of-use
+trust: community
+freshness: updated daily
+cache_ttl: 3600
+endpoints:
+  - id: search_life_science_articles
+    path: /search
+    summary: Search Europe PMC life-science articles and preprints — title, authors, journal, year, open-access status, citations
+    examples:
+      - Find open access articles about malaria vaccines
+      - Recent bioRxiv preprints on protein folding in Europe PMC
+      - Most cited life science papers on gut microbiome
+    params:
+      - {name: query, in: query, required: true, description: "Europe PMC query, e.g. malaria AND OPEN_ACCESS:y or SRC:PPR"}
+      - {name: format, in: query, default: json, enum: [json]}
+      - {name: pageSize, in: query, type: integer, default: 10}
+      - {name: sort, in: query, description: "e.g. CITED desc or P_PDATE_D desc"}
+    response_fields: [hitCount, resultList.result.id, resultList.result.source, resultList.result.pmid, resultList.result.doi, resultList.result.title, resultList.result.authorString, resultList.result.journalTitle, resultList.result.pubYear, resultList.result.isOpenAccess, resultList.result.citedByCount]
+    sample_params: {query: malaria}

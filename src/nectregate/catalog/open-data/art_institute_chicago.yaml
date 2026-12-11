@@ -1,0 +1,41 @@
+id: art-institute-chicago
+name: Art Institute of Chicago API
+description: Public API of the Art Institute of Chicago — artworks, artists and exhibitions, with IIIF image ids.
+base_url: https://api.artic.edu/api/v1
+homepage: https://api.artic.edu/docs/
+tags: [open-data, art, museum, culture]
+licence: "CC0 1.0 (description fields CC BY 4.0), per the API's license_text"
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Artwork descriptions are CC BY 4.0 (Art Institute of Chicago); other data CC0
+trust: community
+freshness: updated nightly from the museum's collection systems
+cache_ttl: 86400
+endpoints:
+  - id: search_aic_artworks
+    path: /artworks/search
+    summary: Search Art Institute of Chicago artworks by keyword — title, artist, date, medium, origin, public-domain flag
+    examples:
+      - What Monet paintings are at the Art Institute of Chicago?
+      - Find impressionist works in the Chicago art museum
+      - Is Nighthawks by Edward Hopper in the Art Institute of Chicago?
+    params:
+      - {name: q, in: query, required: true, description: Search keywords}
+      - {name: limit, in: query, type: integer, default: 10}
+      - {name: fields, in: query, default: "id,title,artist_display,date_display,medium_display,place_of_origin,is_public_domain,image_id", description: Comma-separated fields to return}
+    response_fields: [pagination.total, data.id, data.title, data.artist_display, data.date_display, data.medium_display, data.place_of_origin, data.is_public_domain, data.image_id]
+    sample_params: {q: monet}
+  - id: aic_artwork
+    path: /artworks/{id}
+    summary: One Art Institute of Chicago artwork by id with its description, dimensions, gallery and credit line
+    examples:
+      - Describe Art Institute of Chicago artwork 27992
+      - Is this Chicago artwork on display and in which gallery?
+      - Get dimensions and credit line of an AIC artwork
+    params:
+      - {name: id, in: path, required: true, type: integer, description: AIC artwork id}
+      - {name: fields, in: query, default: "id,title,artist_display,date_display,medium_display,dimensions,description,credit_line,gallery_title,is_on_view,image_id,updated_at"}
+    response_fields: [data]
+    as_of_field: data.updated_at
+    sample_params: {id: 27992}

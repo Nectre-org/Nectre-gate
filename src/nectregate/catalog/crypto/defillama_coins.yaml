@@ -1,0 +1,54 @@
+id: defillama-coins
+name: DefiLlama Coin Prices
+description: DefiLlama token price oracle - current and historical USD prices for any token by CoinGecko id or by chain plus contract address (e.g. ethereum:0x...), with confidence scores and percentage change.
+base_url: https://coins.llama.fi
+homepage: https://api-docs.defillama.com/
+tags: [crypto, token-prices, defi, contract-address]
+licence: "free open API (personal, non-commercial use; no resale or republishing without permission); terms: https://defillama.com/terms"
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Personal, non-commercial use only
+  - No resale or republishing of the data without permission
+  url: https://defillama.com/terms
+trust: community
+freshness: live (minutes)
+cache_ttl: 60
+endpoints:
+  - id: current_prices
+    path: /prices/current/{coins}
+    summary: Current USD price of tokens identified by contract address (chain:0xaddress) or coingecko:id, aggregated by the DefiLlama oracle
+    examples:
+      - What is the price of the token at contract 0xdac17f958d2ee523a2206206994597c13d831ec7 on Ethereum?
+      - USD price of an ERC-20 token by its contract address
+      - Current price of coingecko:bitcoin and coingecko:ethereum from DefiLlama
+    params:
+      - {name: coins, in: path, required: true, description: "Comma-separated ids: coingecko:<id> or <chain>:<contract address>, e.g. coingecko:bitcoin,ethereum:0xdac17f958d2ee523a2206206994597c13d831ec7"}
+    sample_params: {coins: "coingecko:bitcoin,ethereum:0xdac17f958d2ee523a2206206994597c13d831ec7"}
+  - id: price_chart
+    path: /chart/{coins}
+    summary: Historical token price series at regular intervals (daily, hourly) for tokens by contract address or coingecko id
+    examples:
+      - Token price history for the last 10 days by contract address
+      - Daily price chart of coingecko:solana over two weeks
+      - Hourly USD price of a DeFi token over the past day
+    params:
+      - {name: coins, in: path, required: true, description: "Comma-separated coin ids, e.g. coingecko:ethereum"}
+      - {name: span, in: query, type: integer, default: 10, description: Number of data points}
+      - {name: period, in: query, default: 1d, description: "Interval between points, e.g. 1h, 4h, 1d, 1w"}
+      - {name: end, in: query, type: integer, description: End time as unix timestamp (default now)}
+    max_items: 200
+    sample_params: {coins: "coingecko:ethereum", span: 5, period: 1d}
+  - id: price_change
+    path: /percentage/{coins}
+    summary: Percentage price change of tokens over a lookback period (default 24 hours)
+    examples:
+      - How much has the token price changed in the last 24 hours in percent?
+      - Percent change of coingecko:bitcoin over the last week
+      - Weekly percentage move for an ERC-20 token contract
+    params:
+      - {name: coins, in: path, required: true, description: "Comma-separated coin ids, e.g. coingecko:bitcoin,coingecko:ethereum"}
+      - {name: period, in: query, default: 24h, description: "Lookback, e.g. 24h, 7d, 30d"}
+      - {name: lookForward, in: query, type: boolean, description: Measure forward from timestamp instead of back}
+    sample_params: {coins: "coingecko:bitcoin,coingecko:ethereum", period: 7d}

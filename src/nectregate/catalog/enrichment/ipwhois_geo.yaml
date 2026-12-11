@@ -1,0 +1,28 @@
+id: ipwhois-geo
+name: ipwho.is IP Geolocation
+description: Keyless IP address geolocation from ipwhois.io - country, region, city, coordinates, time zone and the network's ASN, ISP and organisation.
+base_url: https://ipwho.is
+homepage: https://ipwhois.io
+tags: [enrichment, ip, geolocation, network, isp]
+licence: "free plan, no key, commercial use allowed, 1,000 requests/day per IP; terms: https://ipwhois.io/documentation"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: 1,000 requests/day per IP
+  url: https://ipwhois.io/documentation
+trust: community
+freshness: live (geolocation database updated regularly)
+cache_ttl: 86400
+endpoints:
+  - id: ip_geolocation
+    path: /{ip}
+    summary: Geolocate an IP address - country, city, latitude/longitude, time zone, ISP, ASN and organisation
+    examples:
+      - Where is the IP address 8.8.8.8 located?
+      - Which country and city is this IP from?
+      - What ISP does this IP address belong to?
+      - IP to location lookup
+    params:
+      - {name: ip, in: path, required: true, description: "IPv4 or IPv6 address, e.g. 8.8.8.8"}
+    response_fields: [ip, success, message, type, continent, country, country_code, region, city, postal, latitude, longitude, is_eu, connection, timezone]
+    sample_params: {ip: 8.8.8.8}

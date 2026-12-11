@@ -1,0 +1,54 @@
+id: gleif-lei
+name: GLEIF Legal Entity Identifier (LEI) API
+description: Global LEI index from the Global Legal Entity Identifier Foundation - official legal names, registered and headquarters addresses, jurisdiction, legal form, registration status and corporate parents for 2.9M+ legal entities worldwide. Data is CC0.
+base_url: https://api.gleif.org/api/v1
+homepage: https://www.gleif.org/en/lei-data/gleif-api
+tags: [enrichment, company, legal-entity, lei, kyc, finance]
+licence: CC0 1.0 (LEI data; https://www.gleif.org/en/meta/lei-data-terms-of-use)
+terms:
+  level: open
+  commercial_use: true
+  url: https://www.gleif.org/en/meta/lei-data-terms-of-use
+trust: community
+freshness: daily golden copy (three publications a day)
+cache_ttl: 21600
+endpoints:
+  - id: search_entities
+    path: /lei-records
+    summary: Search legal entities (companies, funds, organisations) by legal name and get their LEI code, registered address, jurisdiction, legal form and status
+    examples:
+      - What is the LEI of Apple Inc?
+      - Find the registered legal address of Siemens AG
+      - Look up a company's legal entity identifier by name
+      - Which jurisdiction is Deutsche Bank incorporated in?
+    params:
+      - {name: "filter[entity.legalName]", in: query, required: true, description: "Legal name (or start of it), e.g. Apple Inc"}
+      - {name: "filter[entity.legalAddress.country]", in: query, description: "Optional ISO 3166-1 alpha-2 country filter, e.g. US"}
+      - {name: "page[size]", in: query, type: integer, default: 10, description: Results per page (max 200)}
+    response_fields: [meta.goldenCopy, meta.pagination.total, data.id, data.attributes.entity.legalName.name, data.attributes.entity.legalAddress, data.attributes.entity.headquartersAddress, data.attributes.entity.jurisdiction, data.attributes.entity.legalForm, data.attributes.entity.status, data.attributes.entity.creationDate, data.attributes.entity.registeredAs, data.attributes.registration.status, data.attributes.registration.lastUpdateDate, data.attributes.bic]
+    as_of_field: meta.goldenCopy.publishDate
+    sample_params: {"filter[entity.legalName]": Apple Inc, "page[size]": 5}
+  - id: lei_record
+    path: /lei-records/{lei}
+    summary: Full LEI record for a 20-character LEI code - legal name, other names, addresses, registration authority, legal form, renewal dates
+    examples:
+      - Look up LEI HWUPKR0MPOU8FGXBT394
+      - Who is the legal entity behind this LEI code?
+      - When does the LEI registration for this entity need renewal?
+    params:
+      - {name: lei, in: path, required: true, description: "20-character LEI code, e.g. HWUPKR0MPOU8FGXBT394"}
+    response_fields: [meta.goldenCopy, data.id, data.attributes.entity, data.attributes.registration, data.attributes.bic]
+    as_of_field: meta.goldenCopy.publishDate
+    sample_params: {lei: HWUPKR0MPOU8FGXBT394}
+  - id: ultimate_parent
+    path: /lei-records/{lei}/ultimate-parent
+    summary: Ultimate parent company (corporate ownership / group holding entity) of a legal entity identified by LEI
+    examples:
+      - Who is the ultimate parent company of this subsidiary?
+      - Which group owns the entity with this LEI?
+      - Corporate ownership parent lookup by LEI
+    params:
+      - {name: lei, in: path, required: true, description: 20-character LEI code of the child entity}
+    response_fields: [meta.goldenCopy, data.id, data.attributes.entity.legalName.name, data.attributes.entity.legalAddress, data.attributes.entity.jurisdiction, data.attributes.entity.status]
+    as_of_field: meta.goldenCopy.publishDate
+    sample_params: {lei: 5493004QI6E3PJNCEB09}

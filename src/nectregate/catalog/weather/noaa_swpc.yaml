@@ -1,0 +1,44 @@
+id: noaa-swpc
+name: NOAA Space Weather Prediction Center
+description: NOAA SWPC space weather products — planetary Kp index (geomagnetic storms, aurora chances), NOAA R/S/G space weather scales and alerts for solar flares and radiation storms.
+base_url: https://services.swpc.noaa.gov
+homepage: https://www.swpc.noaa.gov/content/data-access
+tags: [weather, space-weather, aurora, geomagnetic, solar]
+licence: Public domain (US government work, NOAA)
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: live, minutes
+cache_ttl: 300
+endpoints:
+  - id: planetary_kp_index
+    path: /products/noaa-planetary-k-index.json
+    summary: Planetary Kp geomagnetic index (3-hourly, last 7 days) — gauge geomagnetic storms and northern lights aurora chances
+    examples:
+      - Is there a geomagnetic storm right now?
+      - What is the current Kp index for seeing the aurora?
+      - Will the northern lights be visible tonight based on Kp?
+    params: []
+    max_items: 60
+    sample_params: {}
+  - id: space_weather_scales
+    path: /products/noaa-scales.json
+    summary: NOAA space weather scales today and forecast (R radio blackouts from solar flares, S solar radiation storms, G geomagnetic storms)
+    examples:
+      - Current NOAA G-scale geomagnetic storm level
+      - Chance of solar flare radio blackouts in the next three days
+      - Is there a solar radiation storm today?
+    params: []
+    sample_params: {}
+  - id: space_weather_alerts
+    path: /products/alerts.json
+    summary: Recent space weather alerts, watches and warnings issued by NOAA SWPC (solar flares, CMEs, geomagnetic storm watches)
+    examples:
+      - Latest SWPC space weather warnings
+      - Has NOAA issued a geomagnetic storm watch for a coronal mass ejection?
+      - Recent solar flare alerts from the Space Weather Prediction Center
+    params: []
+    max_items: 15
+    max_chars: 1200
+    sample_params: {}

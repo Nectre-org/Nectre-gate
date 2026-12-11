@@ -1,0 +1,42 @@
+id: nvd-cve
+name: NIST National Vulnerability Database (CVE API 2.0)
+description: The US NVD catalogue of CVE vulnerabilities with CVSS severity scores, CWE weaknesses, affected products (CPE), CISA known-exploited flags and references.
+base_url: https://services.nvd.nist.gov/rest/json/cves/2.0
+homepage: https://nvd.nist.gov/developers/vulnerabilities
+tags: [developer, security, vulnerabilities, cve, cvss]
+licence: "public domain (US government work); NVD API terms of use: https://nvd.nist.gov/developers/terms-of-use"
+terms:
+  level: open
+  commercial_use: true
+  rate_limit: 5 requests per 30 seconds without a key
+  url: https://nvd.nist.gov/developers/terms-of-use
+trust: community
+freshness: continuously updated
+cache_ttl: 3600
+endpoints:
+  - id: cve
+    path: ""
+    summary: Look up one CVE by its CVE ID - description, CVSS base score and severity, CWE, publish and modified dates, CISA KEV status, references
+    examples:
+      - What is the CVSS score of CVE-2021-44228?
+      - Describe CVE-2014-0160 (Heartbleed)
+      - How severe is this CVE and is it known to be exploited?
+    params:
+      - {name: cveId, in: query, required: true, description: "CVE identifier, e.g. CVE-2021-44228"}
+    response_fields: [totalResults, timestamp, vulnerabilities.cve.id, vulnerabilities.cve.published, vulnerabilities.cve.lastModified, vulnerabilities.cve.vulnStatus, vulnerabilities.cve.descriptions, vulnerabilities.cve.metrics.cvssMetricV31.cvssData, vulnerabilities.cve.weaknesses.description, vulnerabilities.cve.cisaExploitAdd, vulnerabilities.cve.cisaVulnerabilityName, vulnerabilities.cve.references.url]
+    as_of_field: timestamp
+    sample_params: {cveId: CVE-2021-44228}
+  - id: search
+    path: ""
+    summary: Search CVE vulnerabilities by keyword (product, vendor or phrase), optionally by CVSS v3 severity
+    examples:
+      - Find critical CVEs mentioning Apache Struts
+      - Search vulnerabilities related to OpenSSH
+      - List known security flaws in WordPress plugins
+    params:
+      - {name: keywordSearch, in: query, required: true, description: "Words that must appear in the CVE description, e.g. openssh"}
+      - {name: cvssV3Severity, in: query, enum: [LOW, MEDIUM, HIGH, CRITICAL], description: Optional CVSS v3 severity filter}
+      - {name: resultsPerPage, in: query, type: integer, default: 10, description: Results per page (max 2000)}
+    response_fields: [totalResults, timestamp, vulnerabilities.cve.id, vulnerabilities.cve.published, vulnerabilities.cve.descriptions, vulnerabilities.cve.metrics.cvssMetricV31.cvssData.baseScore, vulnerabilities.cve.metrics.cvssMetricV31.cvssData.baseSeverity]
+    as_of_field: timestamp
+    sample_params: {keywordSearch: openssh, cvssV3Severity: CRITICAL, resultsPerPage: 5}

@@ -1,0 +1,29 @@
+id: uk-parliament-bills
+name: UK Parliament Bills
+description: UK Parliament Bills API — public and private bills before the House of Commons and House of Lords, their current stage and whether they became Acts.
+base_url: https://bills-api.parliament.uk/api/v1
+homepage: https://developer.parliament.uk/
+tags: [government, legislation, parliament, uk, bills, mps]
+licence: Open Parliament Licence v3.0
+terms:
+  level: conditions
+  commercial_use: true
+  attribution: Contains Parliamentary information licensed under the Open Parliament Licence v3.0
+trust: community
+freshness: updated as bills progress, daily
+cache_ttl: 3600
+endpoints:
+  - id: search_uk_bills
+    path: /Bills
+    summary: Search UK Parliament bills by keyword — title, current house, current stage, whether it became an Act
+    examples:
+      - What bills about energy are going through the UK Parliament?
+      - What stage is the UK assisted dying bill at?
+      - Recent government bills in the House of Lords
+    params:
+      - {name: SearchTerm, in: query, description: Words in the bill title}
+      - {name: Take, in: query, type: integer, default: 10}
+      - {name: SortOrder, in: query, default: DateUpdatedDescending, enum: [DateUpdatedDescending, DateUpdatedAscending, TitleAscending, TitleDescending]}
+      - {name: CurrentHouse, in: query, enum: [All, Commons, Lords, Unassigned]}
+    response_fields: [totalResults, items.billId, items.shortTitle, items.currentHouse, items.originatingHouse, items.lastUpdate, items.isAct, items.billWithdrawn, items.currentStage.description, items.currentStage.house]
+    sample_params: {SearchTerm: energy}

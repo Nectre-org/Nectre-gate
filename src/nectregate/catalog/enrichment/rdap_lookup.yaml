@@ -1,0 +1,51 @@
+id: rdap-lookup
+name: RDAP Registration Lookup (rdap.org)
+description: Registration data (the modern replacement for WHOIS) for domain names, IP addresses and autonomous system numbers. rdap.org is a free bootstrap service that redirects each query to the authoritative registry or regional internet registry (Verisign, ARIN, RIPE, APNIC, ...).
+base_url: https://rdap.org
+homepage: https://about.rdap.org
+tags: [enrichment, domain, whois, ip, network, rdap]
+licence: "free public service (rate limit 10 req/10s); registry data subject to each registry's RDAP terms notice"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: 10 requests per 10 seconds
+  url: https://about.rdap.org
+trust: community
+freshness: live from the authoritative registry
+cache_ttl: 3600
+allowed_hosts: ["rdap.*", "*.rdap.*", "rdap-*.*", "*.rdap-*.*", "pubapi.registry.google", "rdap.db.ripe.net", "*.nic.*"]
+endpoints:
+  - id: domain
+    path: /domain/{domain}
+    summary: WHOIS / RDAP registration record for a domain name - registrar, creation and expiry dates, status, nameservers, DNSSEC
+    examples:
+      - Who is the registrar for example.com and when does it expire?
+      - When was the domain python.org registered?
+      - WHOIS lookup for a domain name
+      - What nameservers does wikipedia.org use according to the registry?
+    params:
+      - {name: domain, in: path, required: true, description: "Domain name, e.g. example.com"}
+    response_fields: [ldhName, handle, status, events, nameservers.ldhName, secureDNS.delegationSigned, entities.roles, entities.handle, entities.vcardArray, port43]
+    sample_params: {domain: example.com}
+  - id: ip
+    path: /ip/{ip}
+    summary: RDAP / WHOIS record for an IP address - owning network name, organisation, CIDR range, allocation country and registry
+    examples:
+      - Who owns the IP address 8.8.8.8?
+      - Which organisation is the network block for this IP registered to?
+      - IP WHOIS lookup for 1.1.1.1
+    params:
+      - {name: ip, in: path, required: true, description: "IPv4 or IPv6 address (or CIDR), e.g. 8.8.8.8"}
+    response_fields: [handle, name, type, country, startAddress, endAddress, ipVersion, parentHandle, cidr0_cidrs, status, events, entities.handle, entities.roles, entities.vcardArray, port43]
+    sample_params: {ip: 8.8.8.8}
+  - id: autnum
+    path: /autnum/{asn}
+    summary: RDAP record for an autonomous system number (ASN) - AS name, holder organisation, registry and dates
+    examples:
+      - Who operates AS15169?
+      - Look up autonomous system number 13335
+      - Which company holds this ASN?
+    params:
+      - {name: asn, in: path, required: true, type: integer, description: "AS number without the AS prefix, e.g. 15169"}
+    response_fields: [handle, name, type, country, startAutnum, endAutnum, status, events, entities.handle, entities.roles, entities.vcardArray, port43]
+    sample_params: {asn: 15169}

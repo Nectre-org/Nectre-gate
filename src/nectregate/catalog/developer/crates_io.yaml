@@ -1,0 +1,41 @@
+id: crates-io
+name: crates.io (Rust packages)
+description: The Rust community's package registry - crate metadata, versions, downloads and search.
+base_url: https://crates.io/api/v1
+homepage: https://crates.io/data-access
+tags: [developer, rust, packages, cargo]
+licence: "free public API (max 1 req/s, identifying User-Agent); policy: https://crates.io/data-access"
+terms:
+  level: conditions
+  commercial_use: true
+  rate_limit: 1 request/second; identifying User-Agent required
+  url: https://crates.io/data-access
+trust: community
+freshness: live
+cache_ttl: 3600
+endpoints:
+  - id: crate
+    path: /crates/{crate}
+    summary: Rust crate (cargo package) details - latest and max stable version, description, total and recent downloads, repository, last update
+    examples:
+      - What is the latest version of serde on crates.io?
+      - How many downloads does the tokio crate have?
+      - Where is the repository for this Rust crate?
+    params:
+      - {name: crate, in: path, required: true, description: "Crate name, e.g. serde"}
+    response_fields: [crate.name, crate.description, crate.max_stable_version, crate.newest_version, crate.downloads, crate.recent_downloads, crate.repository, crate.homepage, crate.documentation, crate.created_at, crate.updated_at, keywords.id, categories.category]
+    as_of_field: crate.updated_at
+    sample_params: {crate: serde}
+  - id: search
+    path: /crates
+    summary: Search Rust crates on crates.io by keyword, sorted by relevance, downloads or recent downloads
+    examples:
+      - Find a Rust crate for HTTP clients
+      - Most downloaded Rust libraries for JSON parsing
+      - Search cargo packages about async runtimes
+    params:
+      - {name: q, in: query, required: true, description: "Search text, e.g. http client"}
+      - {name: sort, in: query, description: "relevance, downloads, recent-downloads, recent-updates, new"}
+      - {name: per_page, in: query, type: integer, default: 10, description: Results per page (max 100)}
+    response_fields: [meta.total, crates.name, crates.description, crates.max_stable_version, crates.downloads, crates.recent_downloads, crates.repository, crates.updated_at]
+    sample_params: {q: http client, sort: downloads, per_page: 5}

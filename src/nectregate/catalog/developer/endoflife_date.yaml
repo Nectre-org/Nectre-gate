@@ -1,0 +1,40 @@
+id: endoflife-date
+name: endoflife.date
+description: Community-maintained end-of-life and support lifecycle dates for 400+ products - languages, frameworks, databases, operating systems, cloud services and devices.
+base_url: https://endoflife.date/api/v1
+homepage: https://endoflife.date/docs/api/v1/
+tags: [developer, lifecycle, eol, support, software-versions]
+licence: MIT (data and code; https://github.com/endoflife-date/endoflife.date)
+terms:
+  level: open
+  commercial_use: true
+trust: community
+freshness: daily
+cache_ttl: 21600
+endpoints:
+  - id: product
+    path: /products/{product}
+    summary: End-of-life (EOL), LTS and support dates for every release cycle of a software product, plus its latest patch version
+    examples:
+      - When does Python 3.9 reach end of life?
+      - Is Node.js 18 still supported?
+      - Which Ubuntu versions are LTS and when do they expire?
+      - What is the latest patch release of PostgreSQL 16?
+    params:
+      - {name: product, in: path, required: true, description: "Product slug, e.g. python, nodejs, ubuntu, postgresql, django, kubernetes"}
+    response_fields: [last_modified, result.name, result.label, result.category, result.links.releasePolicy, result.releases]
+    as_of_field: last_modified
+    max_items: 60
+    sample_params: {product: python}
+  - id: products
+    path: /products
+    summary: List all products tracked by endoflife.date with their slugs and categories
+    examples:
+      - Which products does endoflife.date track?
+      - What is the slug for Red Hat Enterprise Linux on endoflife.date?
+      - List software with published end-of-life schedules
+    params: []
+    response_fields: [total, last_modified, result.name, result.label, result.category]
+    as_of_field: last_modified
+    max_items: 600
+    sample_params: {}

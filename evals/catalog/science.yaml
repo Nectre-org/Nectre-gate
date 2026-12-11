@@ -1,0 +1,14 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "find the DOI and publisher of a journal article about graphene batteries", expect: crossref.search_works_by_doi_metadata}
+- {question: "ISSN and publisher for the journal Global Change Biology", expect: crossref.search_journals}
+- {question: "boiling-point style chemical data: molecular weight of acetaminophen", expect: pubchem.compound_properties_by_name}
+- {question: "number of PubMed citations matching sepsis biomarkers", expect: ncbi-pubmed.pubmed_search}
+- {question: "journal and authors for PubMed ID 31452104", expect: ncbi-pubmed.pubmed_summary}
+- {question: "life science preprints and open access papers about antimicrobial resistance", expect: europe-pmc.search_life_science_articles}
+- {question: "magnitude 4 or greater earthquakes near Los Angeles in the last week", expect: usgs-earthquakes.earthquake_search}
+- {question: "biggest earthquakes worldwide over the past seven days", expect: usgs-earthquakes.significant_earthquakes_week}
+- {question: "current river discharge in cubic feet per second at a USGS gauge", expect: usgs-water.latest_streamflow}
+- {question: "USGS stream gauge sites located in Montana", expect: usgs-water.find_monitoring_locations}
+- {question: "high and low tide times for NOAA station 8518750 today", expect: noaa-tides.tide_predictions}
+- {question: "latest measured coastal water level at a NOAA tide gauge", expect: noaa-tides.observed_water_level}
+- {question: "protein accession and function of human hemoglobin beta in UniProt", expect: uniprot.search_proteins}

@@ -1,0 +1,80 @@
+id: defillama
+name: DefiLlama TVL and DEX volumes
+description: DefiLlama open DeFi analytics - total value locked (TVL) per DeFi protocol and per blockchain, decentralized exchange (DEX) trading volume, and protocol fees and revenue.
+base_url: https://api.llama.fi
+homepage: https://api-docs.defillama.com/
+tags: [crypto, defi, tvl, dex, blockchain, onchain]
+licence: "free open API (personal, non-commercial use; no resale or republishing without permission); terms: https://defillama.com/terms"
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Personal, non-commercial use only
+  - No resale or republishing of the data without permission
+  url: https://defillama.com/terms
+trust: community
+freshness: TVL hourly; volumes and fees daily with intraday 24h totals
+cache_ttl: 900
+endpoints:
+  - id: protocol_tvl
+    path: /tvl/{protocol}
+    summary: Current total value locked (TVL) in US dollars for one DeFi protocol (Aave, Lido, Uniswap, EigenLayer...)
+    examples:
+      - What is Aave's TVL right now?
+      - How much value is locked in Lido?
+      - Total value locked in the Uniswap protocol
+    params:
+      - {name: protocol, in: path, required: true, description: "DefiLlama protocol slug, e.g. aave, lido, uniswap, eigenlayer, makerdao"}
+    sample_params: {protocol: aave}
+  - id: chains_tvl
+    path: /v2/chains
+    summary: DeFi TVL for every blockchain (Ethereum, Solana, Tron, Base, Arbitrum...) with its native gas token
+    examples:
+      - Which blockchain has the most DeFi TVL?
+      - How much is locked in DeFi on Solana versus Ethereum?
+      - DeFi TVL on Base chain
+    params: []
+    response_fields: [name, tvl, tokenSymbol, chainId]
+    max_items: 500
+    sample_params: {}
+  - id: chain_dex_volume
+    path: /overview/dexs/{chain}
+    summary: Decentralized exchange (DEX) trading volume on one blockchain - 24h, 7d and 30d totals plus per-DEX breakdown
+    examples:
+      - What was DEX trading volume on Ethereum in the last 24 hours?
+      - Which decentralized exchanges have the most volume on Solana?
+      - Weekly on-chain DEX volume on Arbitrum
+    params:
+      - {name: chain, in: path, required: true, description: "Chain name, e.g. ethereum, solana, base, arbitrum, bsc"}
+      - {name: excludeTotalDataChart, in: query, type: boolean, default: true, description: Leave out the daily history chart}
+      - {name: excludeTotalDataChartBreakdown, in: query, type: boolean, default: true, description: Leave out the per-protocol history chart}
+    response_fields: [chain, total24h, total7d, total30d, change_1d, change_7d, change_1m, protocols.name, protocols.total24h, protocols.total7d, protocols.change_1d]
+    max_items: 300
+    sample_params: {chain: ethereum}
+  - id: protocol_dex_volume
+    path: /summary/dexs/{protocol}
+    summary: Trading volume of one DEX protocol (Uniswap, Curve, PancakeSwap...) - 24h, 7d, 30d, all-time, per chain
+    examples:
+      - How much volume did Uniswap do in the last day?
+      - PancakeSwap 30 day trading volume
+      - Curve DEX all-time volume
+    params:
+      - {name: protocol, in: path, required: true, description: "DEX protocol slug, e.g. uniswap, curve-dex, pancakeswap, raydium"}
+      - {name: excludeTotalDataChart, in: query, type: boolean, default: true, description: Leave out the daily history chart}
+      - {name: excludeTotalDataChartBreakdown, in: query, type: boolean, default: true, description: Leave out the breakdown chart}
+    response_fields: [name, total24h, total48hto24h, total7d, total30d, total1y, totalAllTime, change_1d, chains]
+    sample_params: {protocol: uniswap}
+  - id: protocol_fees
+    path: /summary/fees/{protocol}
+    summary: Fees or revenue earned by a crypto protocol (Aave, Uniswap, Lido, Tether, Hyperliquid) - 24h, 7d, 30d, 1y, all-time
+    examples:
+      - How much in fees does Aave generate per day?
+      - Uniswap protocol revenue over the past year
+      - Annualized fees earned by Lido
+    params:
+      - {name: protocol, in: path, required: true, description: "Protocol slug, e.g. aave, uniswap, lido, hyperliquid"}
+      - {name: dataType, in: query, default: dailyFees, enum: [dailyFees, dailyRevenue, dailyHoldersRevenue], description: Fees paid by users or revenue kept by the protocol}
+      - {name: excludeTotalDataChart, in: query, type: boolean, default: true, description: Leave out the daily history chart}
+      - {name: excludeTotalDataChartBreakdown, in: query, type: boolean, default: true, description: Leave out the breakdown chart}
+    response_fields: [name, total24h, total48hto24h, total7d, total30d, total1y, totalAllTime, change_1d, chains]
+    sample_params: {protocol: aave}

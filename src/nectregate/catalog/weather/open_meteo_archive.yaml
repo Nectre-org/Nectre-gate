@@ -1,0 +1,35 @@
+id: open-meteo-archive
+name: Open-Meteo Historical Weather (ERA5 reanalysis)
+description: Open-Meteo historical weather archive from ERA5 reanalysis since 1940 — what the weather actually was (temperature, rain, snow, wind) on past dates anywhere, gridded not station-based.
+base_url: https://archive-api.open-meteo.com/v1
+homepage: https://open-meteo.com/en/docs/historical-weather-api
+tags: [weather, climate, history, reanalysis, era5]
+licence: CC BY 4.0 (data; attribution to Open-Meteo and Copernicus ERA5)
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - Free API is for non-commercial use only; commercial use needs a paid Open-Meteo plan
+  attribution: Weather data by Open-Meteo.com (CC BY 4.0)
+  url: https://open-meteo.com/en/terms
+trust: community
+freshness: daily, with a ~5-day delay
+cache_ttl: 86400
+endpoints:
+  - id: era5_past_weather
+    path: /archive
+    summary: ERA5 reanalysis archive of past observed-like weather for any place since 1940 — daily rain totals, snowfall, temperatures on historical dates
+    examples:
+      - How much rain fell in London on 1 July 1990?
+      - What was the weather like in Paris on my birthday in 1985?
+      - Reanalysis snowfall totals in Denver last winter
+    params:
+      - {name: latitude, in: query, required: true, type: number}
+      - {name: longitude, in: query, required: true, type: number}
+      - {name: start_date, in: query, required: true, description: YYYY-MM-DD}
+      - {name: end_date, in: query, required: true, description: YYYY-MM-DD}
+      - {name: daily, in: query, default: "temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max"}
+      - {name: timezone, in: query, default: auto}
+    response_fields: [latitude, longitude, timezone, daily, daily_units]
+    max_items: 400
+    sample_params: {latitude: 51.51, longitude: -0.13, start_date: "1990-07-01", end_date: "1990-07-07"}

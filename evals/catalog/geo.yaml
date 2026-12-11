@@ -1,0 +1,14 @@
+# Held-out questions (worded differently from endpoint examples). expect = the endpoint that should rank in the top 3.
+- {question: "local council and coordinates for UK postcode EH1 1YZ", expect: postcodes-io.postcode}
+- {question: "closest UK postcodes to latitude 53.48 longitude -2.24", expect: postcodes-io.nearest}
+- {question: "what areas does the UK postcode district B1 include", expect: postcodes-io.outcode}
+- {question: "is W1A 1AA a valid postcode in the UK", expect: postcodes-io.validate}
+- {question: "geocode 350 Fifth Avenue New York NY to latitude longitude", expect: us-census-geocoder.address}
+- {question: "census tract and county FIPS for a point in Chicago", expect: us-census-geocoder.geographies}
+- {question: "elevation in metres above sea level at latitude 27.98 longitude 86.92", expect: opentopodata.elevation}
+- {question: "coordinates of the Sydney Opera House", expect: photon-komoot.search}
+- {question: "nearest address to coordinates 40.7484, -73.9857", expect: photon-komoot.reverse}
+- {question: "geocode a French street address in Bordeaux", expect: france-geoplateforme-geocoding.search}
+- {question: "French address nearest to latitude 43.2965 longitude 5.3698", expect: france-geoplateforme-geocoding.reverse}
+- {question: "INSEE code and population of the French commune Toulouse", expect: geo-api-gouv-fr.communes}
+- {question: "list of French départements and their codes", expect: geo-api-gouv-fr.departements}
