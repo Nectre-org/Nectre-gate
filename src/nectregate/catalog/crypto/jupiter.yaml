@@ -1,0 +1,55 @@
+id: jupiter
+name: Jupiter (Solana swap aggregator)
+description: Jupiter, the Solana DEX aggregator - best-route swap quotes between two SPL tokens, token USD prices and token search by name, symbol or mint address. Read-only; it cannot execute swaps.
+base_url: https://api.jup.ag
+homepage: https://developers.jup.ag
+tags: [crypto, solana, dex, swap, aggregator]
+licence: "Jupiter SDK & API License Agreement; keyless tier; terms: https://developers.jup.ag/docs/legal/sdk-api-license-agreement.md"
+terms:
+  level: restricted
+  commercial_use: null
+  restrictions:
+  - Do not share data obtained from the API with third parties
+  - Licence covers building your own products or services that integrate the API; fees may apply
+  attribution: "Powered by Metis"
+  rate_limit: "0.5 requests/second without a key"
+  url: https://developers.jup.ag/docs/legal/sdk-api-license-agreement.md
+trust: community
+freshness: live
+cache_ttl: 5
+endpoints:
+  - id: quote
+    path: /swap/v1/quote
+    summary: Jupiter best-route swap quote on Solana - how much of the output token you receive for an input amount, with slippage, price impact and route
+    examples:
+      - How much USDC would I get for swapping 1 SOL on Jupiter?
+      - Best swap route from SOL to BONK on Solana
+      - Price impact of selling a large SOL amount through Jupiter
+    params:
+      - {name: inputMint, in: query, required: true, description: "Mint address of the token sold (SOL is So11111111111111111111111111111111111111112)"}
+      - {name: outputMint, in: query, required: true, description: "Mint address of the token bought (USDC is EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)"}
+      - {name: amount, in: query, type: integer, required: true, description: "Input amount in base units: SOL has 9 decimals (1 SOL = 1000000000), USDC has 6"}
+      - {name: slippageBps, in: query, type: integer, default: 50, description: Slippage tolerance in basis points}
+    as_of_field: contextSlot
+    sample_params: {inputMint: So11111111111111111111111111111111111111112, outputMint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, amount: 1000000000}
+  - id: price
+    path: /price/v3
+    summary: Jupiter USD price of Solana tokens by mint address, with liquidity and 24h price change
+    examples:
+      - Jupiter price of a Solana token by mint address
+      - USD price and 24h change of SOL from Jupiter
+      - Current price of several SPL tokens at once
+    params:
+      - {name: ids, in: query, required: true, description: "Comma-separated mint addresses (max 50)"}
+    sample_params: {ids: So11111111111111111111111111111111111111112}
+  - id: token_search
+    path: /tokens/v2/search
+    summary: Find a Solana token on Jupiter by name, symbol or mint address - mint, decimals, holders, market cap, verification
+    examples:
+      - What is the mint address of BONK?
+      - Look up a Solana token's decimals and holder count
+      - Search Jupiter token list for JUP
+    params:
+      - {name: query, in: query, required: true, description: "Name, symbol or mint address"}
+    response_fields: [id, name, symbol, decimals, holderCount, mcap, fdv, liquidity, usdPrice, isVerified, organicScore, updatedAt]
+    sample_params: {query: BONK}

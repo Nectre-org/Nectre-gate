@@ -1,0 +1,71 @@
+id: geckoterminal
+name: GeckoTerminal
+description: GeckoTerminal DEX pool data across many chains - OHLCV candles for a liquidity pool, trending and newly created pools, pool search and recent trades.
+base_url: https://api.geckoterminal.com/api/v2
+homepage: https://www.geckoterminal.com/dex-api
+tags: [crypto, dex, ohlcv, pools, trades]
+licence: "free public API, no key; terms (CoinGecko API Terms): https://www.coingecko.com/en/api_terms"
+terms:
+  level: conditions
+  commercial_use: null
+  attribution: "Powered by CoinGecko"
+  rate_limit: "10 requests/minute"
+  url: https://www.coingecko.com/en/api_terms
+trust: community
+freshness: live (about a minute)
+cache_ttl: 60
+endpoints:
+  - id: pool_ohlcv
+    path: /networks/{network}/pools/{pool}/ohlcv/{timeframe}
+    summary: GeckoTerminal OHLCV candles for a DEX liquidity pool - [time, open, high, low, close, volume], newest first
+    examples:
+      - Hourly candles for this Solana pool
+      - Daily OHLCV history of a DEX pool
+      - 5 minute chart data for an on-chain pair
+    params:
+      - {name: network, in: path, required: true, description: "GeckoTerminal network id, e.g. solana, eth, base, bsc"}
+      - {name: pool, in: path, required: true, description: Pool address}
+      - {name: timeframe, in: path, required: true, default: hour, enum: [day, hour, minute], description: Candle unit}
+      - {name: aggregate, in: query, type: integer, default: 1, description: "Units per candle: day 1; hour 1, 4, 12; minute 1, 5, 15"}
+      - {name: limit, in: query, type: integer, default: 100, description: Number of candles (max 1000)}
+    max_items: 1000
+    sample_params: {network: solana, pool: Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE, timeframe: hour, limit: 5}
+  - id: trending_pools
+    path: /networks/{network}/trending_pools
+    summary: GeckoTerminal trending DEX pools on a chain
+    examples:
+      - What pools are trending on Solana right now?
+      - Hot DEX pairs on Base
+    params:
+      - {name: network, in: path, required: true, description: "e.g. solana, eth, base"}
+    sample_params: {network: solana}
+  - id: new_pools
+    path: /networks/{network}/new_pools
+    summary: GeckoTerminal newly created DEX liquidity pools on a chain
+    examples:
+      - Which pools were just created on Solana?
+      - Brand new liquidity pools on Ethereum
+    params:
+      - {name: network, in: path, required: true, description: "e.g. solana, eth, base"}
+    sample_params: {network: solana}
+  - id: search_pools
+    path: /search/pools
+    summary: GeckoTerminal pool search by token symbol, name or address
+    examples:
+      - Find GeckoTerminal pools for BONK
+      - Search liquidity pools by token symbol
+    params:
+      - {name: query, in: query, required: true, description: Token symbol, name or address}
+      - {name: network, in: query, description: "Limit to one network, e.g. solana"}
+    sample_params: {query: BONK, network: solana}
+  - id: pool_trades
+    path: /networks/{network}/pools/{pool}/trades
+    summary: GeckoTerminal recent individual trades (swaps) in a DEX pool - buy/sell, amounts, wallet, transaction hash
+    examples:
+      - Recent swaps in this pool
+      - Who has been buying in this DEX pool lately?
+    params:
+      - {name: network, in: path, required: true, description: "e.g. solana, eth, base"}
+      - {name: pool, in: path, required: true, description: Pool address}
+      - {name: trade_volume_in_usd_greater_than, in: query, type: number, description: Only trades above this USD size}
+    sample_params: {network: solana, pool: Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE}

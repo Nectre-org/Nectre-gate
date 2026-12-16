@@ -6,6 +6,8 @@ import respx
 
 from nectregate.executor import UNTRUSTED_NOTE, CallError, Executor
 from nectregate.importers import import_source
+from nectregate.models import Source
+from nectregate.registry import Registry
 from nectregate.server import build_server
 
 from .conftest import FIXTURES
@@ -133,3 +135,19 @@ def test_mcp_tools_end_to_end(demo_registry):
 
     cats = _call(server, "list_categories", {})
     assert cats["total_sources"] == 6
+
+
+def test_cache_is_separate_per_header_param():
+    seen = []
+
+    def handler(request):
+        seen.append(request.headers["x-chain"])
+        return httpx.Response(200, json={"n": len(seen)})
+
+    reg = Registry(":memory:")
+    reg.upsert(Source(id="hdr", name="Hdr", description="d", base_url="https://api.example.com", endpoints=[
+        {"id": "price", "path": "/price", "summary": "s", "params": [{"name": "x-chain", "in": "header"}]}]))
+    ex = Executor(reg, client=httpx.Client(transport=httpx.MockTransport(handler)), resolver=lambda h: ["93.184.216.34"])
+    for chain in ("solana", "base", "base"):
+        env = ex.call("hdr.price", {"x-chain": chain})
+    assert seen == ["solana", "base"] and env.data["n"] == 2

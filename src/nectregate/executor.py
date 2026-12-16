@@ -209,7 +209,9 @@ class Executor:
             raise CallError(str(e).strip("'\"")) from None
         url, headers, public_url = self._build(source, ep, params or {})
 
-        cache_key = public_url
+        # header parameters (e.g. a chain selector) change the answer but are not part of the URL
+        sent = {p.name: headers[p.name] for p in ep.params if p.location == "header" and p.name in headers}
+        cache_key = public_url + (json.dumps(sent, sort_keys=True) if sent else "")
         hit = self._cache.get(cache_key)
         if hit and source.cache_ttl and time.monotonic() - hit[0] < source.cache_ttl:
             env = hit[1].model_copy(deep=True)

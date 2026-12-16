@@ -1,0 +1,62 @@
+id: dexscreener
+name: DEX Screener
+description: DEX Screener on-chain pair data across many chains - search trading pairs, price, liquidity, volume, buy/sell counts, and newly listed or boosted token profiles. No candles, trades or history.
+base_url: https://api.dexscreener.com
+homepage: https://docs.dexscreener.com/api/reference
+tags: [crypto, dex, pairs, liquidity, new-tokens]
+licence: "free API, no key; terms: https://docs.dexscreener.com/api/api-terms-and-conditions"
+terms:
+  level: restricted
+  commercial_use: true
+  restrictions:
+  - Do not make the API or any part of it available to third parties
+  - Do not build a product that primarily competes with DEX Screener
+  rate_limit: "300/minute for pairs and tokens, 60/minute for profiles and boosts"
+  url: https://docs.dexscreener.com/api/api-terms-and-conditions
+trust: community
+freshness: live
+cache_ttl: 10
+endpoints:
+  - id: search_pairs
+    path: /latest/dex/search
+    summary: DEX Screener search for DEX trading pairs by token name, symbol or address - price, liquidity, 24h volume, price change
+    examples:
+      - Search DEX Screener for SOL/USDC pairs
+      - Which DEX pairs trade a token called PEPE, and how liquid are they?
+    params:
+      - {name: q, in: query, required: true, description: "Token name, symbol, pair or address, e.g. SOL USDC"}
+    sample_params: {q: SOL USDC}
+  - id: pair
+    path: /latest/dex/pairs/{chain}/{pair}
+    summary: DEX Screener data for one pair address - price, liquidity, volume, buys and sells, pair creation time
+    examples:
+      - DEX Screener stats for this pair address on Solana
+      - Liquidity and buy/sell count of a specific DEX pair
+    params:
+      - {name: chain, in: path, required: true, description: "Chain id, e.g. solana, ethereum, base, bsc"}
+      - {name: pair, in: path, required: true, description: Pair contract address}
+    sample_params: {chain: solana, pair: Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE}
+  - id: token_pairs
+    path: /token-pairs/v1/{chain}/{token}
+    summary: DEX Screener list of all pools that trade a token on one chain, with price, liquidity and volume per pool
+    examples:
+      - All pools trading this token on Solana
+      - Where is the deepest liquidity for a token address?
+    params:
+      - {name: chain, in: path, required: true, description: "Chain id, e.g. solana, ethereum, base"}
+      - {name: token, in: path, required: true, description: Token address}
+    sample_params: {chain: solana, token: So11111111111111111111111111111111111111112}
+  - id: latest_token_profiles
+    path: /token-profiles/latest/v1
+    summary: Newest token profiles submitted to DEX Screener - freshly listed tokens with chain, address, description and links
+    examples:
+      - What new tokens just got a profile on DEX Screener?
+      - Latest newly listed token profiles
+    sample_params: {}
+  - id: top_boosted_tokens
+    path: /token-boosts/top/v1
+    summary: Tokens with the most active DEX Screener boosts (paid promotion)
+    examples:
+      - Which tokens are most boosted on DEX Screener?
+      - Top paid-promoted tokens right now
+    sample_params: {}

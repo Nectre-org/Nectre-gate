@@ -158,7 +158,7 @@ def test_load_catalog_skips_restricted_without_acceptance(tmp_path, capsys):
     out = capsys.readouterr().out
     ids = {s.id for s in Registry(db).all()}
     assert "kraken-spot" in ids and "defillama" not in ids
-    assert "Skipped 3 sources with RESTRICTED terms" in out
+    assert "Skipped 6 sources with RESTRICTED terms" in out
     main(["--db", db, "sources", "enable", "defillama", "--accept-terms"])
     assert "defillama" in {s.id for s in Registry(db).all()}
 

@@ -25,3 +25,21 @@
 - {question: "bitcoin network hash rate over the past three months", expect: mempool-space.hashrate}
 - {question: "balance of bitcoin address bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh", expect: mempool-space.address}
 - {question: "confirmation status and fee of a bitcoin txid", expect: mempool-space.transaction}
+- {question: "what would Jupiter give me if I traded SOL into USDC right now", expect: jupiter.quote}
+- {question: "jupiter USD price for these SPL mint addresses", expect: jupiter.price}
+- {question: "find the Solana mint address for a ticker symbol on Jupiter", expect: jupiter.token_search}
+- {question: "dexscreener pair search for WIF", expect: dexscreener.search_pairs}
+- {question: "dexscreener liquidity and transactions for one pair contract", expect: dexscreener.pair}
+- {question: "every dexscreener pool that trades this token address", expect: dexscreener.token_pairs}
+- {question: "freshly submitted token profiles on dexscreener", expect: dexscreener.latest_token_profiles}
+- {question: "dexscreener boosted tokens leaderboard", expect: dexscreener.top_boosted_tokens}
+- {question: "candlestick history for a Raydium liquidity pool from geckoterminal", expect: geckoterminal.pool_ohlcv}
+- {question: "geckoterminal trending pools on ethereum", expect: geckoterminal.trending_pools}
+- {question: "geckoterminal pools created in the last few minutes", expect: geckoterminal.new_pools}
+- {question: "search geckoterminal for pools of a symbol", expect: geckoterminal.search_pools}
+- {question: "individual swaps recently executed in a pool on geckoterminal", expect: geckoterminal.pool_trades}
+- {question: "dexpaprika supported blockchains", expect: dexpaprika.networks}
+- {question: "dexpaprika top pools by volume on base", expect: dexpaprika.top_pools}
+- {question: "dexpaprika token buy and sell volume summary", expect: dexpaprika.token}
+- {question: "dexpaprika information about a single pool", expect: dexpaprika.pool}
+- {question: "dexpaprika lookup of a token name across chains", expect: dexpaprika.search}

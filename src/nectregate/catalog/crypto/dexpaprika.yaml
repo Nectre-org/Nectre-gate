@@ -1,0 +1,68 @@
+id: dexpaprika
+name: DexPaprika
+description: DexPaprika (CoinPaprika) DEX data across many chains - networks, token summaries with buy/sell volume, top pools and pool details.
+base_url: https://api.dexpaprika.com
+homepage: https://docs.dexpaprika.com
+tags: [crypto, dex, pools, tokens, liquidity]
+licence: "free tier, no key; non-commercial only; terms: https://dexpaprika.com/api/terms"
+terms:
+  level: restricted
+  commercial_use: false
+  restrictions:
+  - No commercial use on the free tier
+  - No further distribution of the data
+  attribution: "Powered by DexPaprika"
+  rate_limit: "15 requests/minute and 10,000 credits per 30 days per IP without a key"
+  url: https://dexpaprika.com/api/terms
+trust: community
+freshness: live
+cache_ttl: 30
+endpoints:
+  - id: networks
+    path: /networks
+    summary: DexPaprika list of supported blockchains with DEX 24h volume, transaction and pool counts per chain
+    examples:
+      - Which chains does DexPaprika cover?
+      - DEX volume and pool count per network from DexPaprika
+    max_items: 100
+    sample_params: {}
+  - id: top_pools
+    path: /networks/{network}/pools/search
+    summary: DexPaprika pools on a chain ranked by 24h volume, liquidity or creation time
+    examples:
+      - Highest volume pools on Solana according to DexPaprika
+      - DexPaprika newest pools on a network
+    params:
+      - {name: network, in: path, required: true, description: "e.g. solana, ethereum, base"}
+      - {name: order_by, in: query, default: volume_usd_24h, description: "volume_usd_24h, liquidity_usd or created_at"}
+      - {name: limit, in: query, type: integer, default: 10, description: Number of pools}
+    sample_params: {network: solana, limit: 5}
+  - id: token
+    path: /networks/{network}/tokens/{token}
+    summary: DexPaprika token summary - price, FDV, liquidity, and buy/sell volume and counts over 24h, 6h, 1h and shorter windows
+    examples:
+      - DexPaprika buy versus sell volume for a token
+      - Token liquidity, FDV and order flow across all its pools
+    params:
+      - {name: network, in: path, required: true, description: "e.g. solana, ethereum"}
+      - {name: token, in: path, required: true, description: Token address}
+    sample_params: {network: solana, token: So11111111111111111111111111111111111111112}
+  - id: pool
+    path: /networks/{network}/pools/{pool}
+    summary: DexPaprika details for one pool - DEX, token pair, price and volume stats
+    examples:
+      - DexPaprika details of this pool address
+      - Which DEX and token pair is this pool?
+    params:
+      - {name: network, in: path, required: true, description: "e.g. solana, ethereum"}
+      - {name: pool, in: path, required: true, description: Pool address}
+    sample_params: {network: solana, pool: Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE}
+  - id: search
+    path: /search
+    summary: DexPaprika search across tokens, pools and DEXes on all chains
+    examples:
+      - Search DexPaprika for a token by name
+      - Find which chains have a token called BONK on DexPaprika
+    params:
+      - {name: query, in: query, required: true, description: Name, symbol or address}
+    sample_params: {query: bonk}

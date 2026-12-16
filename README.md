@@ -73,7 +73,7 @@ uv venv                                  # creates .venv (Python 3.11+)
 source .venv/bin/activate                # Windows: .venv\Scripts\activate
 uv pip install -e ".[dev]"               # add ",embeddings" for hybrid search
 nectre-gate load-demo                    # six keyless public APIs
-nectre-gate select                       # pick from 97 bundled sources in a terminal client; terms shown first
+nectre-gate select                       # pick from 101 bundled sources in a terminal client; terms shown first
 nectre-gate search "convert 100 USD to NZD"
 nectre-gate call frankfurter.latest base=USD symbols=NZD
 nectre-gate eval evals/routing.yaml      # routing accuracy on held-out questions
@@ -140,8 +140,8 @@ The enabled sources are exactly what `nectre-gate serve` gives your agents. Noth
 | Level | Meaning | Examples |
 | --- | --- | --- |
 | **OPEN** (26) | Open licence (public domain, CC0, MIT...), no usage restrictions | NWS, USGS, openFDA, Federal Register, GLEIF, Met Museum |
-| **COND** (50) | Usable, with obligations: attribution or share-alike, the provider's terms of service, rate limits | Wikipedia, Stack Exchange, GitHub, World Bank, OpenStreetMap-based geocoding |
-| **RESTRICTED** (21) | Limits on who may use it or how: non-commercial, research-only, no redistribution | Open-Meteo (all 9 sources: free tier is non-commercial), DefiLlama, Polymarket, Manifold, Kalshi, Internet Archive, Tranco, WHO GHO |
+| **COND** (51) | Usable, with obligations: attribution or share-alike, the provider's terms of service, rate limits | Wikipedia, Stack Exchange, GitHub, World Bank, OpenStreetMap-based geocoding |
+| **RESTRICTED** (24) | Limits on who may use it or how: non-commercial, research-only, no redistribution | Open-Meteo (all 9 sources: free tier is non-commercial), DefiLlama, Jupiter, DEX Screener, DexPaprika, Polymarket, Manifold, Kalshi, Internet Archive, Tranco, WHO GHO |
 
 Accepted terms are saved to `terms-accepted.json` next to the registry (`~/.nectre-gate/` by default), with the date and
 a fingerprint of the terms. If a provider's terms change in a later version of the catalog, you're asked again. The levels
@@ -242,7 +242,7 @@ Notes:
 
 ## Connector catalog
 
-Nectre-gate ships a catalog of **85 sources and 197 endpoints** in `src/nectregate/catalog/<category>/`, on top of the
+Nectre-gate ships a catalog of **89 sources and 215 endpoints** in `src/nectregate/catalog/<category>/`, on top of the
 demo and weather bundles. Every catalog connector:
 
 - is **keyless**: no account, token or signup, so it works the moment it is loaded;
@@ -263,7 +263,8 @@ nectre-gate search "bitcoin mempool fees right now"
 nectre-gate call mempool-space.recommended_fees
 ```
 
-On 11 Dec 2026 all 197 catalog endpoints returned live data in `nectre-gate check`.
+On 11 Dec 2026 the original 197 catalog endpoints returned live data in `nectre-gate check`; the 18 Jupiter,
+DEX Screener, GeckoTerminal and DexPaprika endpoints did so on 17 Dec 2026.
 
 **Adding a connector.** Drop a manifest in `src/nectregate/catalog/<category>/` (copy
 `catalog/open-data/nager_date.yaml`). Give each endpoint at least two example questions and `sample_params`. Record
@@ -273,25 +274,29 @@ the examples. Then run `nectre-gate check --category <category>` and `pytest tes
 connectors that need keys, lack a licence or terms, or that routing can't find.
 
 **Read the terms before you build on a source.** The Terms and Licence columns are a summary, not legal advice. Most
-sources are open data (CC0, CC BY, ODbL, OGL, US public domain), but 17 catalog sources (21 counting the demo and
+sources are open data (CC0, CC BY, ODbL, OGL, US public domain), but 20 catalog sources (24 counting the demo and
 weather bundles) are RESTRICTED:
 
 - **Non-commercial or no-redistribution:** Open-Meteo (all `open-meteo*` sources: the free API is non-commercial;
   commercial use needs a paid plan), DefiLlama (`defillama*`: personal use, no republishing), Internet Archive and Wayback
   (scholarship and research), Tranco (inputs include CC BY-NC data), Manifold (no commercial AI training without a
-  licence), Polymarket (personal licence, no resale to capital-markets firms), WHO GHO (public-health purposes),
+  licence), Jupiter (no sharing API data with third parties), DEX Screener (no making the API available to third
+  parties), DexPaprika (no commercial use on the free tier), Polymarket (personal licence, no resale to capital-markets firms), WHO GHO (public-health purposes),
   Kalshi (developer agreement not reviewed; read it first).
 - **Tight anonymous quotas, shared per IP:** GitHub (60 requests/hour), BLS v1 (25/day), Stack Exchange (300/day),
   ipwho.is (1,000/day), Open Topo Data (1,000/day), Wikidata (10/minute for unidentified clients), rdap.org
-  (10 per 10 seconds), Tranco (1/second).
+  (10 per 10 seconds), Tranco (1/second), Jupiter (0.5/second without a key), GeckoTerminal (10/minute),
+  DexPaprika (15/minute).
 - **User-Agent etiquette:** Wikimedia, crates.io and Packagist ask for a descriptive User-Agent with contact details.
   Nectre-gate sends `nectre-gate/0.1`; set your own contact there before heavy use.
 
 **Not included, and why.** Several providers from the original wish list need API keys or paid plans, so they are
 not keyless catalog entries: Serper, Brave Search, Exa, Tavily, DataForSEO, Firecrawl, ScrapingBee, TikHub,
-ScrapeCreators, Hunter, Apollo, People Data Labs, Finnhub, Polygon, FRED, CoinGecko (Demo key required; no
+ScrapeCreators, Birdeye, Hunter, Apollo, People Data Labs, Finnhub, Polygon, FRED, CoinGecko (Demo key required; no
 redistribution), Census, GovInfo, CourtListener search, and generative-media hosts (Replicate, fal, OpenRouter).
-Any of them can still be registered with `nectre-gate add` and a key in an environment variable. Keyless services that
+Syndica and Hello Moon are RPC and streaming services (JSON-RPC over POST,
+gRPC), which this GET-only gateway does not speak. Any of the keyed REST providers can still be registered with
+`nectre-gate add` and a key in an environment variable. Keyless services that
 were tried and rejected include Nominatim (usage policy forbids generic platform use), OpenSky (written agreement
 required), Jina Reader (terms forbid automated extraction), DuckDuckGo Instant Answer (no maintained docs), IMF
 DataMapper (blocks API clients), Datamuse (key required from Feb 2027), arXiv (XML only) and Pollinations (plain-text
@@ -363,7 +368,7 @@ output).
 | [US Treasury Fiscal Data](https://fiscaldata.treasury.gov/api-documentation/) `us-treasury-fiscal-data` | `debt_to_penny`, `avg_interest_rates`, `treasury_reporting_exchange_rates`, `operating_cash_balance` | Official US federal finance datasets from the Bureau of the Fiscal Service - total public debt… | OPEN | free and unrestricted, commercial or non-commercial (US Treasury Fiscal Data; open, no registration) |
 | [World Bank Indicators (World Development Indicators)](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) `world-bank-indicators` | `country_indicator`, `country_profile` | World Bank Open Data development indicators for every country by year - GDP, GDP growth,… | COND | CC BY 4.0 (World Bank open data default licence) |
 
-#### Crypto (7 sources, 26 endpoints)
+#### Crypto (11 sources, 44 endpoints)
 
 | Source | Endpoints | Covers | Terms | Licence |
 | --- | --- | --- | --- | --- |
@@ -372,6 +377,10 @@ output).
 | [DefiLlama TVL and DEX volumes](https://api-docs.defillama.com/) `defillama` | `protocol_tvl`, `chains_tvl`, `chain_dex_volume`, `protocol_dex_volume`, `protocol_fees` | DefiLlama open DeFi analytics - total value locked (TVL) per DeFi protocol and per blockchain,… | **RESTRICTED** | free open API (personal, non-commercial use; no resale or republishing without permission); terms: https://defillama.com/terms |
 | [DefiLlama Coin Prices](https://api-docs.defillama.com/) `defillama-coins` | `current_prices`, `price_chart`, `price_change` | DefiLlama token price oracle - current and historical USD prices for any token by CoinGecko id… | **RESTRICTED** | free open API (personal, non-commercial use; no resale or republishing without permission); terms: https://defillama.com/terms |
 | [DefiLlama Stablecoins](https://api-docs.defillama.com/) `defillama-stablecoins` | `stablecoins`, `stablecoins_by_chain` | DefiLlama stablecoin tracker - circulating supply (market cap) of USDT, USDC, DAI and hundreds… | **RESTRICTED** | free open API (personal, non-commercial use; no resale or republishing without permission); terms: https://defillama.com/terms |
+| [DEX Screener](https://docs.dexscreener.com/api/reference) `dexscreener` | `search_pairs`, `pair`, `token_pairs`, `latest_token_profiles`, `top_boosted_tokens` | On-chain pairs across many chains - price, liquidity, volume, new and boosted tokens | **RESTRICTED** | free API, no key; terms: https://docs.dexscreener.com/api/api-terms-and-conditions |
+| [DexPaprika](https://docs.dexpaprika.com) `dexpaprika` | `networks`, `top_pools`, `token`, `pool`, `search` | DEX networks, token buy/sell summaries and pools (keyless tier: no trades or long history) | **RESTRICTED** | free tier, non-commercial; terms: https://dexpaprika.com/api/terms |
+| [GeckoTerminal](https://www.geckoterminal.com/dex-api) `geckoterminal` | `pool_ohlcv`, `trending_pools`, `new_pools`, `search_pools`, `pool_trades` | DEX pool OHLCV candles, trending and new pools, recent swaps | COND | free public API, no key; terms: https://www.coingecko.com/en/api_terms |
+| [Jupiter](https://developers.jup.ag) `jupiter` | `quote`, `price`, `token_search` | Solana best-route swap quotes, token prices and search (quotes only, no execution) | **RESTRICTED** | keyless tier; terms: https://developers.jup.ag/docs/legal/sdk-api-license-agreement.md |
 | [Kraken Exchange Public Market Data](https://docs.kraken.com/api/docs/rest-api/get-ticker-information) `kraken-spot` | `ticker`, `order_book`, `recent_trades` | Public spot market data from the Kraken crypto exchange - single-exchange ticker (bid, ask,… | COND | free public market-data API, no key; terms: https://www.kraken.com/legal |
 | [mempool.space Bitcoin Explorer API](https://mempool.space/docs/api/rest) `mempool-space` | `recommended_fees`, `recent_blocks`, `difficulty_adjustment`, `mempool_backlog`, `hashrate`, `address`, `transaction` | Open-source Bitcoin block explorer and mempool visualizer - recommended transaction fee rates… | COND | AGPL-3.0 open-source project; free public API, rate limited; terms: https://mempool.space/terms-of-service |
 
