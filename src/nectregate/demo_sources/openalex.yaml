@@ -1,6 +1,7 @@
 id: openalex
 name: OpenAlex Scholarly Works
 description: Open catalogue of research papers, authors and citations across all fields of science.
+menu: research papers, scholars
 base_url: https://api.openalex.org
 homepage: https://openalex.org
 tags: [research, academic, science]

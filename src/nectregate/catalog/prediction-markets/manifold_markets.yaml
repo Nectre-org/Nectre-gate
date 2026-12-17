@@ -1,6 +1,7 @@
 id: manifold-markets
 name: Manifold Markets
 description: Manifold, a play-money prediction market community - search thousands of user-created markets on AI, politics, science, tech and personal questions, with current probabilities, volume and close dates.
+menu: play-money event odds
 base_url: https://api.manifold.markets/v0
 homepage: https://docs.manifold.markets/api
 tags: [prediction-markets, manifold, forecasting, play-money, probabilities]

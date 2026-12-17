@@ -1,6 +1,7 @@
 id: open-meteo-climate
 name: Open-Meteo Climate Change Projections
 description: Open-Meteo climate API — downscaled CMIP6 climate model projections of daily temperature and precipitation from 1950 to 2050 for any location.
+menu: projections
 base_url: https://climate-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/climate-api
 tags: [weather, climate-change, cmip6, projections]

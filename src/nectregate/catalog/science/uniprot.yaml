@@ -1,6 +1,7 @@
 id: uniprot
 name: UniProt Knowledgebase
 description: UniProtKB protein sequence and function database — protein names, genes, organisms, lengths and reviewed (Swiss-Prot) status.
+menu: proteins
 base_url: https://rest.uniprot.org
 homepage: https://www.uniprot.org/help/api
 tags: [science, proteins, biology, genes, bioinformatics]

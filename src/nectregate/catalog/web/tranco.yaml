@@ -1,6 +1,7 @@
 id: tranco
 name: Tranco Top Sites Ranking
 description: Tranco is a research-oriented ranking of the top 1 million websites/domains, combining several popularity lists and hardened against manipulation; daily updates with rank history.
+menu: website popularity rank
 base_url: https://tranco-list.eu/api
 homepage: https://tranco-list.eu
 tags: [web, domain ranking, website popularity, top sites, traffic rank, alexa alternative]

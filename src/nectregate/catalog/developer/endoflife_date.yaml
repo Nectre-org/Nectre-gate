@@ -1,6 +1,7 @@
 id: endoflife-date
 name: endoflife.date
 description: Community-maintained end-of-life and support lifecycle dates for 400+ products - languages, frameworks, databases, operating systems, cloud services and devices.
+menu: software support end dates
 base_url: https://endoflife.date/api/v1
 homepage: https://endoflife.date/docs/api/v1/
 tags: [developer, lifecycle, eol, support, software-versions]

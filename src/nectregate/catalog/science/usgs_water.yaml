@@ -1,6 +1,7 @@
 id: usgs-water
 name: USGS Water Data
 description: USGS Water Data OGC API — latest streamflow (discharge), gage height and water quality readings from 10,000+ US river and stream monitoring locations.
+menu: US river flow
 base_url: https://api.waterdata.usgs.gov/ogcapi/v1
 homepage: https://api.waterdata.usgs.gov/
 tags: [science, hydrology, rivers, streamflow, water]

@@ -1,6 +1,7 @@
 id: crates-io
 name: crates.io (Rust packages)
 description: The Rust community's package registry - crate metadata, versions, downloads and search.
+menu: Rust packages
 base_url: https://crates.io/api/v1
 homepage: https://crates.io/data-access
 tags: [developer, rust, packages, cargo]

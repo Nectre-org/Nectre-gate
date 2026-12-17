@@ -1,6 +1,7 @@
 id: kalshi
 name: Kalshi Prediction Market Data
 description: Kalshi, the CFTC-regulated US event contract exchange - public market data on series, events and markets (yes/no prices in dollars, volume, open interest, rules), order books and trades, covering economics (Fed rates, CPI), politics, weather, sports and more.
+menu: event odds (US exchange)
 base_url: https://api.elections.kalshi.com/trade-api/v2
 homepage: https://docs.kalshi.com/getting_started/quick_start_market_data
 tags: [prediction-markets, kalshi, event-contracts, cftc, probabilities]

@@ -1,6 +1,7 @@
 id: lemmy-world
 name: Lemmy (lemmy.world)
 description: Public Lemmy API on lemmy.world, the largest server of Lemmy — an open-source, federated Reddit-style link aggregator and forum (threadiverse). Posts, communities and search across federated content.
+menu: posts
 base_url: https://lemmy.world/api/v3
 homepage: https://join-lemmy.org/docs/
 tags: [social, lemmy, fediverse, forum, reddit alternative, communities, link aggregator]

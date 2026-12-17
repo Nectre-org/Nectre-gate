@@ -1,6 +1,7 @@
 id: gleif-lei
 name: GLEIF Legal Entity Identifier (LEI) API
 description: Global LEI index from the Global Legal Entity Identifier Foundation - official legal names, registered and headquarters addresses, jurisdiction, legal form, registration status and corporate parents for 2.9M+ legal entities worldwide. Data is CC0.
+menu: company legal entities
 base_url: https://api.gleif.org/api/v1
 homepage: https://www.gleif.org/en/lei-data/gleif-api
 tags: [enrichment, company, legal-entity, lei, kyc, finance]

@@ -1,6 +1,7 @@
 id: nager-date
 name: Nager.Date Public Holidays
 description: Public holidays for 100+ countries, by year, plus long weekends and the next upcoming holidays. Open-source project (MIT).
+menu: public holidays
 base_url: https://date.nager.at/api/v3
 homepage: https://date.nager.at
 tags: [open-data, calendar, holidays]

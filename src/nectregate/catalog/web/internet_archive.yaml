@@ -1,6 +1,7 @@
 id: internet-archive
 name: Internet Archive
 description: The Internet Archive digital library — search its tens of millions of items (books, texts, films, audio, software, web collections), read an item's metadata and file list, and check whether a web page has a Wayback Machine snapshot.
+menu: archived books, films, audio
 base_url: https://archive.org
 homepage: https://archive.org/developers/
 tags: [web archive, wayback machine, digital library, archive.org, books, films, audio, historical web pages]

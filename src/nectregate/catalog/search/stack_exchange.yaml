@@ -1,6 +1,7 @@
 id: stack-exchange
 name: Stack Exchange API
 description: Questions, answers and tags from Stack Overflow and the other Stack Exchange Q&A sites (Super User, Server Fault, Ask Ubuntu, Math, etc.). Keyless quota is about 300 requests per day per IP.
+menu: programming Q&A
 base_url: https://api.stackexchange.com/2.3
 homepage: https://api.stackexchange.com/docs
 tags: [search, stack overflow, stackexchange, q&a, programming questions, answers, coding help]

@@ -51,7 +51,7 @@ def test_category_routing(category, full_router):
     assert path.exists(), f"add held-out routing questions in {path}"
     reg, router = full_router
     endpoints = {f"{s.id}.{e.id}" for s in catalog.load(category) for e in s.endpoints}
-    expects = {c["expect"] for c in yaml.safe_load(path.read_text())}
+    expects = {c["expect"] for c in yaml.safe_load(path.read_text(encoding="utf-8"))}
     assert expects == endpoints, f"every endpoint needs a held-out question; missing {endpoints - expects}, extra {expects - endpoints}"
     result = run_eval(reg, str(path), router)
     assert result["top3"] >= 0.8, result["misses"]

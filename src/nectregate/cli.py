@@ -14,7 +14,7 @@ from .executor import CallError, Executor
 from .importers import import_source
 from .registry import Registry
 from .router import Router
-from .selection import Selection
+from .selection import DisabledFinder, Selection, enable_open_on_first_run
 
 DEMO_DIR = Path(__file__).resolve().parent / "demo_sources"
 WEATHER_DIR = Path(__file__).resolve().parent / "weather_sources"
@@ -32,7 +32,7 @@ def _parse_kv(pairs: list[str]) -> dict[str, Any]:
 
 def run_eval(registry: Registry, path: str, router: Router | None = None) -> dict[str, Any]:
     router = router or Router(registry)
-    cases = yaml.safe_load(Path(path).read_text())
+    cases = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     top1 = top3 = 0
     misses = []
     for case in cases:
@@ -187,6 +187,9 @@ def _sources(args: argparse.Namespace, reg: Registry) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    for stream in (sys.stdout, sys.stderr):  # Windows defaults to a legacy code page
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(prog="nectre-gate", description=__doc__)
     ap.add_argument("--db", help="registry database path (default ~/.nectre-gate/registry.db or $NECTREGATE_DB)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -276,6 +279,11 @@ def main(argv: list[str] | None = None) -> None:
 
     args = ap.parse_args(argv)
     reg = Registry(args.db)
+    if args.cmd in ("serve", "search", "call"):
+        n = enable_open_on_first_run(reg)
+        if n:  # stderr: stdout belongs to the MCP protocol
+            print(f"nectre-gate: first run, enabled {n} OPEN sources (no usage restrictions). "
+                  "Add more with `nectre-gate select`.", file=sys.stderr)
 
     if args.cmd == "add":
         src = import_source(args.location, id=args.id, name=args.name, base_url=args.base_url)
@@ -302,11 +310,13 @@ def main(argv: list[str] | None = None) -> None:
         entries = [sel.get(s.id) for s in catalog.load(args.category)]
         _enable(sel, entries, args.accept_terms)
     elif args.cmd == "select":
+        from . import tui
+
         try:
-            from . import tui
-        except ImportError:  # pragma: no cover - curses missing (e.g. Windows without windows-curses)
+            import curses  # noqa: F401
+        except ImportError:  # e.g. Windows without windows-curses
             sys.exit("the terminal client needs curses (on Windows: pip install windows-curses); "
-                     "use `nectre-gate sources enable` instead")
+                     "or use `nectre-gate sources list`, `sources info <id>` and `sources enable <id>` instead")
         app = tui.run(Selection(reg))
         if app.saved:
             on, off = app.saved
@@ -362,6 +372,14 @@ def main(argv: list[str] | None = None) -> None:
         for m in router.search(args.question, args.n):
             d = m.to_dict()
             print(f"{d['score']:8.3f}  {d['endpoint']:40} {d['summary']}")
+        off = DisabledFinder(reg).search(args.question)
+        if off:
+            print("\nNot enabled, but a better match:")
+            for d in off:
+                print(f"  {d['source']} ({d['terms']}): {d['summary']}")
+                for r in d["restrictions"]:
+                    print(f"    restriction: {r}")
+                print(f"    {d['enable_with']}")
     elif args.cmd == "call":
         try:
             env = Executor(reg).call(args.endpoint, _parse_kv(args.params))

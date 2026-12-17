@@ -1,6 +1,7 @@
 id: clinicaltrials-gov
 name: ClinicalTrials.gov API v2
 description: US National Library of Medicine registry of 500,000+ clinical studies worldwide — conditions, interventions, phase, recruitment status, sponsors and locations.
+menu: ""
 base_url: https://clinicaltrials.gov/api/v2
 homepage: https://clinicaltrials.gov/data-api/api
 tags: [health, clinical-trials, medicine, research]

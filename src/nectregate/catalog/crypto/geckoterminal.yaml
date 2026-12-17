@@ -1,6 +1,7 @@
 id: geckoterminal
 name: GeckoTerminal
 description: GeckoTerminal DEX pool data across many chains - OHLCV candles for a liquidity pool, trending and newly created pools, pool search and recent trades.
+menu: DEX pool candles, trades
 base_url: https://api.geckoterminal.com/api/v2
 homepage: https://www.geckoterminal.com/dex-api
 tags: [crypto, dex, ohlcv, pools, trades]

@@ -1,6 +1,7 @@
 id: us-treasury-fiscal-data
 name: US Treasury Fiscal Data
 description: Official US federal finance datasets from the Bureau of the Fiscal Service - total public debt to the penny, average interest rates on Treasury securities, Treasury reporting exchange rates, and the Daily Treasury Statement cash balance.
+menu: US debt, cash
 base_url: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
 homepage: https://fiscaldata.treasury.gov/api-documentation/
 tags: [finance, fiscal, government-debt, us-treasury, public-finance]

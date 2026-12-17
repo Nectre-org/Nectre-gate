@@ -97,6 +97,7 @@ class Source(BaseModel):
     id: str
     name: str
     description: str
+    menu: str | None = Field(None, description="A few words for the source menu agents choose from; falls back to the name")
     base_url: str
     tags: list[str] = Field(default_factory=list)
     licence: str = "unknown"

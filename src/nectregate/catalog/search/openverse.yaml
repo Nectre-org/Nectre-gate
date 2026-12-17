@@ -1,6 +1,7 @@
 id: openverse
 name: Openverse
 description: Search engine for openly licensed media — 800M+ Creative Commons and public-domain images and audio tracks from Flickr, Wikimedia Commons, museums, Freesound and more, with licence and attribution for each result.
+menu: free images, audio
 base_url: https://api.openverse.org/v1
 homepage: https://openverse.org
 tags: [search, images, audio, creative commons, public domain, free media, stock photos, sounds]

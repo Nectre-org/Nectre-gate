@@ -1,6 +1,7 @@
 id: eu-data-portal
 name: data.europa.eu Open Data Portal
 description: Official open data portal of the European Union — search 1.9+ million datasets published by EU institutions and national/regional portals of European countries.
+menu: datasets
 base_url: https://data.europa.eu/api/hub/search
 homepage: https://data.europa.eu/en
 tags: [government, open-data, europe, datasets, catalog]

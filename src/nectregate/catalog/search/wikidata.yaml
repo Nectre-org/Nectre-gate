@@ -1,6 +1,7 @@
 id: wikidata
 name: Wikidata
 description: The free, structured knowledge base behind Wikipedia — entities (Q-ids) for people, places, organisations, works and concepts with labels, descriptions, aliases and statements (properties like P569 date of birth), plus SPARQL queries.
+menu: entity facts, IDs
 base_url: https://www.wikidata.org
 homepage: https://www.wikidata.org/wiki/Wikidata:Data_access
 tags: [search, knowledge graph, wikidata, entities, linked data, structured data, sparql, qid]

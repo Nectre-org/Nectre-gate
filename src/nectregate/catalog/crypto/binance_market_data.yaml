@@ -1,6 +1,7 @@
 id: binance-market-data
 name: Binance Spot Public Market Data
 description: Binance spot exchange public market data from the market-data-only host data-api.binance.vision - 24h rolling ticker statistics, klines (candlesticks) and order book depth for USDT pairs such as BTCUSDT, ETHUSDT.
+menu: crypto prices
 base_url: https://data-api.binance.vision/api/v3
 homepage: https://developers.binance.com/docs/binance-spot-api-docs/faqs/market_data_only
 tags: [crypto, exchange, binance, usdt, klines, spot-market]

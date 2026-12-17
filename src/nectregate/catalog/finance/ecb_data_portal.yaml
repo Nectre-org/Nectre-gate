@@ -1,6 +1,7 @@
 id: ecb-data-portal
 name: ECB Data Portal (European Central Bank statistics)
 description: Official European Central Bank statistics via the SDMX web service - ECB policy interest rates, euro area HICP inflation, euro area government bond yield curve, and any other ECB series by key. Observations come back as SDMX-JSON (time periods listed under structure.dimensions.observation).
+menu: ECB rates, euro inflation
 base_url: https://data-api.ecb.europa.eu/service
 homepage: https://data.ecb.europa.eu/help/api/overview
 tags: [finance, central-bank, interest-rates, inflation, euro-area, ecb]

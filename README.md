@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/Group2.png" alt="Nectre" width="100%">
+  <img src="https://raw.githubusercontent.com/Nectre-org/Nectre-gate/main/assets/Group2.png" alt="Nectre" width="100%">
 </p>
 
 <h1 align="center">Nectre-gate</h1>
 
 <p align="center">
-  <strong>Register API endpoints once. Let LLM agents find the right data source and get back results with provenance.</strong>
+  <strong>Public data for LLM agents, with the judgement included: which data you may use, and what each number means.</strong>
 </p>
 
 <p align="center">
@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#latest-changes">Latest changes</a> ·
   <a href="#choosing-data-sources">Choosing data sources</a> ·
   <a href="#registering-sources">Registering sources</a> ·
   <a href="#connector-catalog">Connector catalog</a> ·
@@ -27,17 +28,31 @@
 
 ---
 
+**What was yesterday's high in New York?** There are two good answers. The official NWS climate report and the maximum of
+the hourly METAR readings come from the same station, and they differed by 1°F on **9 of 14 station-days** when we
+compared them (7 US stations, 11 Dec 2026). A gateway that passes responses straight through hands your agent one of
+those numbers and doesn't say which. Nectre-gate is built around the two questions that get skipped:
+
+- **What does this number mean?** `get_weather` keeps the official report, the hourly-METAR maximum and forecasts apart,
+  never swaps one for another, and says which one answered and why. Every result from any source carries its
+  licence, trust level and as-of date.
+- **Are you allowed to use it?** Each bundled source is labelled OPEN, COND or RESTRICTED, with its restrictions spelled
+  out. Restricted sources stay off until you accept their terms.
+
 Nectre-gate is a small, self-hosted [Model Context Protocol](https://modelcontextprotocol.io) server. You register
 data APIs (from an OpenAPI spec or a short YAML manifest). Agents connect and see five fixed tools, however many
 endpoints you add:
 
 | Tool | What it does |
 | --- | --- |
-| `search_sources(question)` | Ranks registered endpoints against the agent's question |
-| `describe_source(endpoint)` | Shows an endpoint's parameters, licence, trust level and freshness |
+| `describe_source(endpoint)` | Lists a source's endpoints, or shows one endpoint's parameters, licence, trust level and freshness |
 | `query_source(endpoint, params)` | Calls the API and returns the result in a provenance envelope |
+| `search_sources(question)` | Fallback keyword search; also reports matching sources that are switched off, with their terms |
 | `list_categories()` | Lists tags and the sources under each |
 | `get_weather(metric, location, date, basis, unit)` | Daily high/low routed to the right weather provider by fixed rules, with ordered fallbacks |
+
+The agent does the routing. On connecting it receives a menu with one short line per enabled source, picks a source, and
+asks for that source's endpoints. See [Routing](#routing) for how this compares with keyword search.
 
 Every result is wrapped like this, so the agent can cite where data came from and how current it is:
 
@@ -61,39 +76,91 @@ Every result is wrapped like this, so the agent can cite where data came from an
 
 Most MCP gateways aggregate servers and control access, but they expose every tool to the agent and pass responses
 through untouched. With dozens of endpoints that floods the context and leaves the agent guessing about freshness.
-Nectre-gate keeps the tool list fixed, routes by intent, and adds provenance to every answer. The design follows the
+Nectre-gate keeps the tool list fixed, gives the agent a short menu to route from, and adds provenance to every answer. The design follows the
 findings of *Structured Data Gateways vs. Unstructured Web Retrieval for LLM Agents* (Mathew, 2026): typed results with
 source and as-of metadata took an LLM agent from 51% to 100% accuracy on procurement queries.
 
 ## Quick start
 
+With [uv](https://docs.astral.sh/uv/) and git installed, add it to Claude Code in one line. There is nothing to clone and
+no environment to activate:
+
 ```bash
-git clone https://github.com/Nectre-org/Nectre-gate.git && cd Nectre-gate
-uv venv                                  # creates .venv (Python 3.11+)
-source .venv/bin/activate                # Windows: .venv\Scripts\activate
-uv pip install -e ".[dev]"               # add ",embeddings" for hybrid search
-nectre-gate load-demo                    # six keyless public APIs
-nectre-gate select                       # pick from 101 bundled sources in a terminal client; terms shown first
-nectre-gate search "convert 100 USD to NZD"
-nectre-gate call frankfurter.latest base=USD symbols=NZD
-nectre-gate eval evals/routing.yaml      # routing accuracy on held-out questions
-nectre-gate serve                        # MCP over stdio
-nectre-gate serve --http --port 8765     # MCP over streamable HTTP
+claude mcp add nectre-gate -- uvx --from git+https://github.com/Nectre-org/Nectre-gate nectre-gate serve
 ```
 
-> **`nectre-gate: command not found`?** The command is installed inside `.venv`, so it only exists while that
-> environment is active. Run `source .venv/bin/activate` in each new terminal, or skip activation and prefix commands
-> with `uv run` (`uv run nectre-gate load-demo`), or call `.venv/bin/nectre-gate` directly. Commands are hyphenated:
-> `load-demo`, not `load demo`. Without uv: `python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"`.
-
-Connect from Claude Desktop or Claude Code. MCP clients don't see your activated shell, so give the full path to the
-command inside `.venv`:
+For Claude Desktop and other MCP clients:
 
 ```json
-{"mcpServers": {"nectre-gate": {"command": "/path/to/Nectre-gate/.venv/bin/nectre-gate", "args": ["serve"]}}}
+{"mcpServers": {"nectre-gate": {"command": "uvx", "args": ["--from", "git+https://github.com/Nectre-org/Nectre-gate", "nectre-gate", "serve"]}}}
 ```
 
-or, with Claude Code: `claude mcp add nectre-gate -- /path/to/Nectre-gate/.venv/bin/nectre-gate serve`.
+The first run turns on the 26 OPEN sources (no usage restrictions), so you can ask straight away: "how many people live in
+New Zealand?" or "any big earthquakes this week?". It does this only for a registry that has never been used, so it won't
+undo your choices. To add more sources, use `select`, then reconnect the client so the agent gets the new menu:
+
+```bash
+uvx --from git+https://github.com/Nectre-org/Nectre-gate nectre-gate select
+```
+
+**From a clone**, for development:
+
+```bash
+git clone https://github.com/Nectre-org/Nectre-gate.git && cd Nectre-gate
+uv venv && uv pip install -e ".[dev]"    # add ",embeddings" for hybrid search
+uv run nectre-gate select                # pick from 101 bundled sources in a terminal client; terms shown first
+uv run nectre-gate search "convert 100 USD to NZD"
+uv run nectre-gate call frankfurter.latest base=USD symbols=NZD
+uv run nectre-gate serve                 # MCP over stdio
+uv run nectre-gate serve --http --port 8765   # MCP over streamable HTTP
+```
+
+The rest of this page writes plain `nectre-gate`. Put `uv run` in front when working from a clone, or run
+`uv tool install git+https://github.com/Nectre-org/Nectre-gate` to have the command everywhere.
+
+## Latest changes
+
+**18 December 2026: Windows fixes, agent-side routing and one-line install.** Based on a test of a fresh clone on
+Windows 11 with Python 3.11. The Windows fixes have been tested on Linux only so far, not yet on a Windows machine.
+
+Fixed:
+
+- **`weather get` / `get_weather` crashed on Windows** with `ZoneInfoNotFoundError`. Windows has no time zone database, so
+  `tzdata` is now installed there.
+- **`select` crashed on Windows** with a traceback about `_curses`. `windows-curses` is now installed there, and if curses
+  is still missing you get a message pointing to the `nectre-gate sources` commands.
+- **Files were read in the system's encoding**, which failed on non-ASCII characters on Windows. All reads and writes are
+  now UTF-8, and so is the command line's output (em dashes printed as `�`).
+- **Switched-off sources failed silently.** When a disabled source fits a question better than any enabled one,
+  `search_sources` and `nectre-gate search` now name it, with its restrictions and the command that enables it.
+- **Search padded its results** with endpoints that scored 0. Those are dropped.
+
+Changed:
+
+- **The agent picks the source** from a menu in the server instructions. `search_sources` is now the fallback.
+- **The first run enables the OPEN sources**, and setup is one `uvx` command.
+
+## Routing
+
+`evals/routing.yaml` has 24 questions that don't name a source. Results with the default catalog and the demo sources
+loaded (75 sources), on 18 December 2026:
+
+| Router | Right endpoint first | In the top 3 |
+| --- | --- | --- |
+| Keyword search (BM25), the fallback | 62.5% | 83% |
+| Agent choosing from the menu (Claude Sonnet and Claude Haiku, one run each) | 100% | n/a |
+
+Keyword search sends "how many people live in New Zealand" to the currency converter; an agent reading the menu doesn't. 24
+questions is a small set, and the agent answered them in one batch rather than in live sessions. The questions in
+`evals/catalog/` mostly name their source, so they check that each connector can be found, not how well routing works.
+
+```bash
+nectre-gate eval evals/routing.yaml             # keyword search, against your enabled sources
+python evals/menu_eval.py evals/routing.yaml    # the menu; needs the claude CLI and uses your account
+```
+
+The menu has to fit in 4,096 characters, because Claude Code cuts server instructions there. The default catalog fits in
+full. With all 101 sources on, the last few are listed by id only.
 
 ## Choosing data sources
 
@@ -147,7 +214,7 @@ Accepted terms are saved to `terms-accepted.json` next to the registry (`~/.nect
 a fingerprint of the terms. If a provider's terms change in a later version of the catalog, you're asked again. The levels
 are a summary to help you choose, not legal advice: the terms page is the authority.
 
-**Without the full-screen client** (scripts, CI, Windows without curses), use the same choices from the command line:
+**Without the full-screen client** (scripts, CI, terminals without curses), use the same choices from the command line:
 
 ```bash
 nectre-gate sources list                          # every source: [x] enabled, terms level, endpoints
@@ -177,6 +244,7 @@ Or write a manifest (see `src/nectregate/demo_sources/` for six examples):
 id: frankfurter
 name: Frankfurter Exchange Rates
 description: Foreign exchange reference rates published by the European Central Bank.
+menu: exchange rates, convert money   # a few words for the menu agents choose from
 base_url: https://api.frankfurter.dev/v1
 tags: [finance, currency]
 licence: open data (ECB reference rates)
@@ -195,7 +263,7 @@ endpoints:
     response_fields: [date, rates]  # optional: keep only these paths
 ```
 
-Example questions and good summaries are the biggest lever on routing quality.
+A clear `menu` line is what the agent routes by. Example questions and good summaries help the fallback search.
 
 ## Weather and forecast sources
 
@@ -267,7 +335,7 @@ On 11 Dec 2026 the original 197 catalog endpoints returned live data in `nectre-
 DEX Screener, GeckoTerminal and DexPaprika endpoints did so on 17 Dec 2026.
 
 **Adding a connector.** Drop a manifest in `src/nectregate/catalog/<category>/` (copy
-`catalog/open-data/nager_date.yaml`). Give each endpoint at least two example questions and `sample_params`. Record
+`catalog/open-data/nager_date.yaml`). Add a short `menu` line. Give each endpoint at least two example questions and `sample_params`. Record
 the provider's real licence and a `terms:` block (`level: open | conditions | restricted`; restricted needs
 `restrictions`). Add held-out questions to `evals/catalog/<category>.yaml`, worded differently from
 the examples. Then run `nectre-gate check --category <category>` and `pytest tests/test_catalog.py`. The tests reject

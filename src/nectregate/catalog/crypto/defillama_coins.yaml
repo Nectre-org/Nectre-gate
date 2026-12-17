@@ -1,6 +1,7 @@
 id: defillama-coins
 name: DefiLlama Coin Prices
 description: DefiLlama token price oracle - current and historical USD prices for any token by CoinGecko id or by chain plus contract address (e.g. ethereum:0x...), with confidence scores and percentage change.
+menu: token prices, history
 base_url: https://coins.llama.fi
 homepage: https://api-docs.defillama.com/
 tags: [crypto, token-prices, defi, contract-address]

@@ -1,6 +1,7 @@
 id: world-bank-indicators
 name: World Bank Indicators (World Development Indicators)
 description: World Bank Open Data development indicators for every country by year - GDP, GDP growth, inflation, population, poverty, debt, trade and 1,400+ other macroeconomic and social series.
+menu: country GDP etc by year
 base_url: https://api.worldbank.org/v2
 homepage: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation
 tags: [finance, macroeconomics, development, gdp, world-bank, open-data]

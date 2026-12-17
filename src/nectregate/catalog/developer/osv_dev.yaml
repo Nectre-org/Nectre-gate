@@ -1,6 +1,7 @@
 id: osv-dev
 name: OSV.dev Open Source Vulnerabilities
 description: Google's open, distributed vulnerability database for open-source packages (npm, PyPI, Maven, Go, crates.io, Debian ...), aggregating GitHub advisories, PyPA, RustSec, Go and more in the OSV schema.
+menu: vulnerability by ID
 base_url: https://api.osv.dev/v1
 homepage: https://osv.dev
 tags: [developer, security, vulnerabilities, cve, open-source]

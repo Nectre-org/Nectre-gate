@@ -1,6 +1,7 @@
 id: open-meteo-ensemble
 name: Open-Meteo Ensemble Forecast
 description: Per-member ensemble forecasts (GFS, ECMWF IFS, ICON and more) used to turn member spread into bracket probabilities for daily high and low temperature markets.
+menu: forecast spread/odds
 base_url: https://ensemble-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/ensemble-api
 tags: [weather, forecast, ensemble, temperature, probability, kalshi]

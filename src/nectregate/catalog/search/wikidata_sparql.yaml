@@ -1,6 +1,7 @@
 id: wikidata-sparql
 name: Wikidata Query Service (SPARQL)
 description: Run SPARQL queries over the Wikidata knowledge graph and get JSON result bindings — lists, counts and joins across entities and properties.
+menu: SPARQL lists, counts
 base_url: https://query.wikidata.org
 homepage: https://query.wikidata.org
 tags: [search, knowledge graph, wikidata, sparql, linked data, structured query]

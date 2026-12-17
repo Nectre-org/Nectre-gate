@@ -1,6 +1,7 @@
 id: open-meteo-historical-forecast
 name: Open-Meteo Historical Forecast
 description: Archive of what weather models forecast in the past (not what happened), for backtesting forecast skill and bias against settled outcomes.
+menu: past forecasts
 base_url: https://historical-forecast-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/historical-forecast-api
 tags: [weather, forecast, backtest, history, temperature, kalshi]

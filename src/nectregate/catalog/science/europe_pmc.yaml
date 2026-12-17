@@ -1,6 +1,7 @@
 id: europe-pmc
 name: Europe PMC
 description: Europe PMC search over 45+ million life-science abstracts and full-text articles, including preprints, PubMed and PMC, with open-access flags and citation counts.
+menu: life-science papers
 base_url: https://www.ebi.ac.uk/europepmc/webservices/rest
 homepage: https://europepmc.org/RestfulWebService
 tags: [science, biomedical, literature, preprints, open-access]

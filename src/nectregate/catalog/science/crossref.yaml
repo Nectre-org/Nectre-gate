@@ -1,6 +1,7 @@
 id: crossref
 name: Crossref REST API
 description: Metadata for 160+ million scholarly works registered with Crossref DOIs — articles, books, conference papers — plus journals and publishers.
+menu: papers by DOI, journals
 base_url: https://api.crossref.org
 homepage: https://www.crossref.org/documentation/retrieve-metadata/rest-api/
 tags: [science, research, doi, citations, journals]

@@ -1,6 +1,7 @@
 id: postcodes-io
 name: Postcodes.io (UK postcodes)
 description: Free, open-source UK postcode lookup and geocoder - coordinates, local authority, ward, parliamentary constituency, region and statistical codes for every UK postcode, built on ONS and Ordnance Survey open data.
+menu: UK
 base_url: https://api.postcodes.io
 homepage: https://postcodes.io
 tags: [geo, postcode, uk, geocoding, address]

@@ -1,6 +1,7 @@
 id: met-museum
 name: The Met Museum Collection
 description: The Metropolitan Museum of Art (New York) open access collection — 470,000+ artworks with artist, date, medium, department and public-domain images.
+menu: artworks
 base_url: https://collectionapi.metmuseum.org/public/collection
 homepage: https://metmuseum.github.io/
 tags: [open-data, art, museum, culture]

@@ -1,6 +1,7 @@
 id: polymarket-clob
 name: Polymarket CLOB Order Book
 description: Polymarket central limit order book (CLOB) public data for one outcome token - full order book, best buy/sell price and midpoint. Token ids come from polymarket-gamma clobTokenIds.
+menu: order book
 base_url: https://clob.polymarket.com
 homepage: https://docs.polymarket.com/market-data/prices-order-books
 tags: [prediction-markets, polymarket, order-book, clob]

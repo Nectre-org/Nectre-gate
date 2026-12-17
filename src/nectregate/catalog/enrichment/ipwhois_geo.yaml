@@ -1,6 +1,7 @@
 id: ipwhois-geo
 name: ipwho.is IP Geolocation
 description: Keyless IP address geolocation from ipwhois.io - country, region, city, coordinates, time zone and the network's ASN, ISP and organisation.
+menu: IP address location
 base_url: https://ipwho.is
 homepage: https://ipwhois.io
 tags: [enrichment, ip, geolocation, network, isp]

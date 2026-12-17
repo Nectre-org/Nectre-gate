@@ -1,6 +1,7 @@
 id: open-meteo-air-quality
 name: Open-Meteo Air Quality
 description: Open-Meteo air pollution and pollen API (CAMS) — PM2.5, PM10, ozone, NO2, US and European AQI, UV index and pollen for any latitude and longitude.
+menu: and pollen
 base_url: https://air-quality-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/air-quality-api
 tags: [weather, air-quality, pollution, pollen, health]

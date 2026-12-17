@@ -1,6 +1,7 @@
 id: mastodon-social
 name: Mastodon (mastodon.social)
 description: Public Mastodon REST API on mastodon.social, the flagship server of the federated, open-source Mastodon network (fediverse) — trending posts, hashtags and news links, hashtag timelines, account lookup and server info.
+menu: posts, trends
 base_url: https://mastodon.social/api
 homepage: https://docs.joinmastodon.org/api/
 tags: [social, mastodon, fediverse, activitypub, toots, hashtags, microblogging, twitter alternative]

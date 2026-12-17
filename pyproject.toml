@@ -11,12 +11,18 @@ dependencies = [
     "pydantic>=2.7",
     "pyyaml>=6.0",
     "rank-bm25>=0.2.2",
+    "tzdata; sys_platform == 'win32'",          # Windows has no system time zone database
+    "windows-curses; sys_platform == 'win32'",  # for `nectre-gate select`
 ]
 
 [project.optional-dependencies]
 embeddings = ["fastembed>=0.4"]
 weather = ["herbie-data>=2024.8", "ecmwf-opendata>=0.3", "cfgrib>=0.9.10", "eccodes>=2.35", "xarray>=2024.1", "numpy"]
 dev = ["pytest>=8", "respx>=0.21"]
+
+[project.urls]
+Homepage = "https://nectre.io"
+Repository = "https://github.com/Nectre-org/Nectre-gate"
 
 [project.scripts]
 nectre-gate = "nectregate.cli:main"
@@ -27,6 +33,9 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nectregate"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

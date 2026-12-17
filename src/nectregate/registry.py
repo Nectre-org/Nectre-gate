@@ -26,6 +26,11 @@ class Registry:
         self._db.commit()
         self._changes = 0
 
+    @property
+    def untouched(self) -> bool:
+        """True until a source is first added or removed, so first-run setup never overrides a user's choice."""
+        return self._db.execute("PRAGMA user_version").fetchone()[0] == 0 and not self.version[1]
+
     def upsert(self, source: Source) -> None:
         now = datetime.now(timezone.utc).isoformat(timespec="microseconds")
         self._db.execute(
@@ -33,11 +38,13 @@ class Registry:
             "ON CONFLICT(id) DO UPDATE SET body = excluded.body, updated_at = excluded.updated_at",
             (source.id, source.model_dump_json(by_alias=True), now),
         )
+        self._db.execute("PRAGMA user_version = 1")
         self._db.commit()
         self._changes += 1
 
     def remove(self, source_id: str) -> bool:
         cur = self._db.execute("DELETE FROM sources WHERE id = ?", (source_id,))
+        self._db.execute("PRAGMA user_version = 1")
         self._db.commit()
         self._changes += 1
         return cur.rowcount > 0

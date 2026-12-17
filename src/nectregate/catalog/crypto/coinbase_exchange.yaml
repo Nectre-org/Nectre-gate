@@ -1,6 +1,7 @@
 id: coinbase-exchange
 name: Coinbase Exchange Public Market Data
 description: Public market data from Coinbase Exchange (the Coinbase spot order book) - product ticker, OHLC candles and 24h/30d stats for products such as BTC-USD, ETH-USD, SOL-USD.
+menu: crypto prices
 base_url: https://api.exchange.coinbase.com
 homepage: https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductticker
 tags: [crypto, exchange, coinbase, candles, spot-market]

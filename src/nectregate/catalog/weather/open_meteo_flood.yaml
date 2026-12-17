@@ -1,6 +1,7 @@
 id: open-meteo-flood
 name: Open-Meteo Flood (GloFAS river discharge)
 description: Open-Meteo flood API from the Copernicus Global Flood Awareness System (GloFAS) — daily river discharge forecasts and history for rivers worldwide.
+menu: rivers
 base_url: https://flood-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/flood-api
 tags: [weather, flood, rivers, hydrology, glofas]

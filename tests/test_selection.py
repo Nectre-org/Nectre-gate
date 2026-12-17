@@ -43,7 +43,7 @@ def test_restricted_terms_must_say_why():
 
 def test_every_bundled_manifest_declares_terms_explicitly():
     paths = list(catalog.manifest_paths()) + [p for d in catalog.BUNDLES.values() for p in d.glob("*.yaml")]
-    missing = [p.name for p in paths if "terms" not in yaml.safe_load(p.read_text())]
+    missing = [p.name for p in paths if "terms" not in yaml.safe_load(p.read_text(encoding="utf-8"))]
     assert not missing, f"add a terms: block to {missing}"
 
 

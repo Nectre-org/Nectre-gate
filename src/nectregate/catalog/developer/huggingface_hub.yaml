@@ -1,6 +1,7 @@
 id: huggingface-hub
 name: Hugging Face Hub API
 description: Public metadata from the Hugging Face Hub - search machine-learning models and datasets by name, task, library or author, with downloads, likes and update dates.
+menu: ML models, datasets
 base_url: https://huggingface.co/api
 homepage: https://huggingface.co/docs/hub/api
 tags: [developer, machine-learning, ai, models, datasets]

@@ -1,6 +1,7 @@
 id: noaa-swpc
 name: NOAA Space Weather Prediction Center
 description: NOAA SWPC space weather products — planetary Kp index (geomagnetic storms, aurora chances), NOAA R/S/G space weather scales and alerts for solar flares and radiation storms.
+menu: space weather, aurora
 base_url: https://services.swpc.noaa.gov
 homepage: https://www.swpc.noaa.gov/content/data-access
 tags: [weather, space-weather, aurora, geomagnetic, solar]

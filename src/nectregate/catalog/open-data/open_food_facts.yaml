@@ -1,6 +1,7 @@
 id: open-food-facts
 name: Open Food Facts
 description: Collaborative open database of 3+ million food products worldwide — ingredients, allergens, nutrition facts, Nutri-Score and NOVA processing level, looked up by barcode.
+menu: food by barcode
 base_url: https://world.openfoodfacts.org
 homepage: https://openfoodfacts.github.io/openfoodfacts-server/api/
 tags: [open-data, food, nutrition, barcode]

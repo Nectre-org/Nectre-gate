@@ -1,6 +1,7 @@
 id: open-meteo-archive
 name: Open-Meteo Historical Weather (ERA5 reanalysis)
 description: Open-Meteo historical weather archive from ERA5 reanalysis since 1940 — what the weather actually was (temperature, rain, snow, wind) on past dates anywhere, gridded not station-based.
+menu: past weather since 1940
 base_url: https://archive-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/historical-weather-api
 tags: [weather, climate, history, reanalysis, era5]

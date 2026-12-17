@@ -1,6 +1,7 @@
 id: frankfurter
 name: Frankfurter Exchange Rates
 description: Foreign exchange reference rates published by the European Central Bank, current and historical.
+menu: exchange rates, convert money
 base_url: https://api.frankfurter.dev/v1
 homepage: https://frankfurter.dev
 tags: [finance, currency]

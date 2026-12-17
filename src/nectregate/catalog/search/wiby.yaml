@@ -1,6 +1,7 @@
 id: wiby
 name: Wiby
 description: Wiby is a small independent search engine for the "old web" — lightweight, hobbyist, personal and classic-style web pages instead of commercial sites.
+menu: old-web search
 base_url: https://wiby.me
 homepage: https://wiby.me/about/
 tags: [search, web search, indie web, small web, personal websites, retro]

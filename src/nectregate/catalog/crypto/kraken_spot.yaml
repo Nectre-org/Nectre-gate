@@ -1,6 +1,7 @@
 id: kraken-spot
 name: Kraken Exchange Public Market Data
 description: Public spot market data from the Kraken crypto exchange - single-exchange ticker (bid, ask, last trade, 24h volume, VWAP), order book depth and recent trades for pairs such as XBTUSD, ETHUSD, SOLEUR.
+menu: crypto prices
 base_url: https://api.kraken.com/0/public
 homepage: https://docs.kraken.com/api/docs/rest-api/get-ticker-information
 tags: [crypto, exchange, kraken, order-book, spot-market]

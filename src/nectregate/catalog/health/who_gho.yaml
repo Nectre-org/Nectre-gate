@@ -1,6 +1,7 @@
 id: who-gho
 name: WHO Global Health Observatory
 description: World Health Organization GHO OData API — 2,000+ global health indicators (life expectancy, mortality, immunization coverage, disease burden) by country, year and sex.
+menu: world health statistics
 base_url: https://ghoapi.azureedge.net/api
 homepage: https://www.who.int/data/gho/info/gho-odata-api
 tags: [health, statistics, who, global-health, countries]

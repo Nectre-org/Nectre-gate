@@ -1,6 +1,7 @@
 id: polymarket-gamma
 name: Polymarket Gamma Markets API
 description: Polymarket prediction market catalogue (Gamma API) - events and markets with questions, outcomes, implied outcome prices (probabilities), volume, liquidity and end dates, plus keyword search across politics, crypto, sports, economics and world events.
+menu: event odds, market search
 base_url: https://gamma-api.polymarket.com
 homepage: https://docs.polymarket.com/
 tags: [prediction-markets, polymarket, betting-odds, probabilities, events]

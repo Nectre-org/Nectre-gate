@@ -1,6 +1,7 @@
 id: open-meteo-geocoding
 name: Open-Meteo Geocoding
 description: Look up the coordinates, country and population of a city or place by name.
+menu: ""
 base_url: https://geocoding-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/geocoding-api
 tags: [geography, places]

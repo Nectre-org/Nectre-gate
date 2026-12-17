@@ -1,6 +1,7 @@
 id: npm-registry
 name: npm Registry
 description: The public npm registry for JavaScript/Node.js packages - latest package metadata, full-text package search, plus download counts from the npm downloads API.
+menu: JS packages
 base_url: https://registry.npmjs.org
 homepage: https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md
 tags: [developer, javascript, nodejs, packages, npm]

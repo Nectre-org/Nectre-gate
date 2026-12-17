@@ -135,8 +135,6 @@ class Router:
                     fused[i] += 1.0 / (self.RRF_K + rank + 1)
             scores = fused
         else:
-            if max(bm25_scores) <= 0:
-                return []
             scores = bm25_scores
-        order = sorted(range(n), key=lambda i: -scores[i])[:limit]
+        order = [i for i in sorted(range(n), key=lambda i: -scores[i]) if scores[i] > 0][:limit]
         return [Match(self._items[i][0], scores[i], self._items[i][1], self._items[i][2]) for i in order]

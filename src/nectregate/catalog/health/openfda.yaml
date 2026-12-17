@@ -1,6 +1,7 @@
 id: openfda
 name: openFDA
 description: US Food and Drug Administration open data — drug adverse event reports (FAERS), drug labels (package inserts), and drug and food recall enforcement reports. Keyless quota of 1,000 requests a day per IP.
+menu: drug labels, side effects, recalls
 base_url: https://api.fda.gov
 homepage: https://open.fda.gov/apis/
 tags: [health, drugs, fda, pharmacovigilance, recalls, food-safety]

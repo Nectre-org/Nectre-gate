@@ -1,6 +1,7 @@
 id: photon-komoot
 name: Photon geocoder (komoot, OpenStreetMap)
 description: Open-source, typo-tolerant geocoder over OpenStreetMap data run by komoot - forward search for places, addresses and points of interest worldwide, and reverse geocoding of coordinates.
+menu: world geocoding
 base_url: https://photon.komoot.io
 homepage: https://photon.komoot.io
 tags: [geo, geocoding, places, openstreetmap, address]

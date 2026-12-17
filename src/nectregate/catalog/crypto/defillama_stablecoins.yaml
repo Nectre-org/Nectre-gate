@@ -1,6 +1,7 @@
 id: defillama-stablecoins
 name: DefiLlama Stablecoins
 description: DefiLlama stablecoin tracker - circulating supply (market cap) of USDT, USDC, DAI and hundreds of other stablecoins, peg type and mechanism, and stablecoin supply per blockchain.
+menu: supply
 base_url: https://stablecoins.llama.fi
 homepage: https://api-docs.defillama.com/
 tags: [crypto, stablecoins, defi, usdt, usdc]

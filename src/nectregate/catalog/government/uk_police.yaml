@@ -1,6 +1,7 @@
 id: uk-police
 name: UK Police Data
 description: data.police.uk open data for England, Wales and Northern Ireland — street-level crimes and outcomes by location and month, police forces and neighbourhoods.
+menu: street crime
 base_url: https://data.police.uk/api
 homepage: https://data.police.uk/docs/
 tags: [government, crime, police, uk, statistics]

@@ -1,6 +1,7 @@
 id: ncbi-pubmed
 name: NCBI E-utilities (PubMed)
 description: NCBI Entrez E-utilities over PubMed's 38+ million biomedical citations — search for PubMed IDs, then fetch citation summaries (title, journal, authors, date).
+menu: medical papers
 base_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils
 homepage: https://www.ncbi.nlm.nih.gov/books/NBK25501/
 tags: [science, biomedical, pubmed, literature, medicine]

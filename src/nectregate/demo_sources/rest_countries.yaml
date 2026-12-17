@@ -1,6 +1,7 @@
 id: rest-countries
 name: REST Countries
 description: Facts about countries - capital, population, area, languages, currencies, region and borders.
+menu: population, capital, languages
 base_url: https://restcountries.com/v3.1
 homepage: https://restcountries.com
 tags: [geography, countries, reference]

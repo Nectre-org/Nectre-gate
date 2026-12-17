@@ -1,6 +1,7 @@
 id: mempool-space
 name: mempool.space Bitcoin Explorer API
 description: Open-source Bitcoin block explorer and mempool visualizer - recommended transaction fee rates in sat/vB, latest blocks, mempool backlog, difficulty adjustment, network hashrate, and address and transaction lookups on the Bitcoin blockchain.
+menu: Bitcoin fees, blocks, txs
 base_url: https://mempool.space/api
 homepage: https://mempool.space/docs/api/rest
 tags: [crypto, bitcoin, onchain, blockchain-explorer, fees]

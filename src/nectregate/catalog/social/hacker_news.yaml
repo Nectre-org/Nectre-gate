@@ -1,6 +1,7 @@
 id: hacker-news
 name: Hacker News (official API)
 description: Official Hacker News API from Y Combinator (Firebase) — current front page top stories, best and newest story ids, Ask/Show HN lists, plus individual items and user profiles in near real time.
+menu: ""
 base_url: https://hacker-news.firebaseio.com/v0
 homepage: https://github.com/HackerNews/API
 tags: [social, hacker news, hn, tech news, ycombinator, front page]

@@ -1,6 +1,7 @@
 id: hsts-preload
 name: HSTS Preload List
 description: Chromium's HSTS preload list service (hstspreload.org) — whether a domain is on the browser HTTPS-only preload list, and whether it meets the requirements to be added.
+menu: ""
 base_url: https://hstspreload.org/api/v2
 homepage: https://hstspreload.org
 tags: [web, https, hsts, security headers, tls, browser preload, chromium]

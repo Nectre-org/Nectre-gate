@@ -1,6 +1,7 @@
 id: w3c-nu-validator
 name: W3C Nu HTML Checker
 description: The W3C's open-source Nu Html Checker (validator.w3.org/nu) — validates a live web page's HTML and reports errors and warnings with line numbers.
+menu: check HTML
 base_url: https://validator.w3.org
 homepage: https://validator.github.io/validator/
 tags: [web, html validation, w3c, markup errors, accessibility, web standards]

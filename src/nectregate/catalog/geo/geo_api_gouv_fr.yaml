@@ -1,6 +1,7 @@
 id: geo-api-gouv-fr
 name: API Découpage Administratif (geo.api.gouv.fr)
 description: French administrative divisions from the government's geo.api.gouv.fr - communes (with INSEE codes, postcodes, population), départements and régions, searchable by name, postcode or coordinates.
+menu: French communes
 base_url: https://geo.api.gouv.fr
 homepage: https://geo.api.gouv.fr/decoupage-administratif
 tags: [geo, france, administrative, municipalities, open-data]

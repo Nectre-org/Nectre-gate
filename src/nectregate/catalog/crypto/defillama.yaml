@@ -1,6 +1,7 @@
 id: defillama
 name: DefiLlama TVL and DEX volumes
 description: DefiLlama open DeFi analytics - total value locked (TVL) per DeFi protocol and per blockchain, decentralized exchange (DEX) trading volume, and protocol fees and revenue.
+menu: DeFi TVL, DEX volume, fees
 base_url: https://api.llama.fi
 homepage: https://api-docs.defillama.com/
 tags: [crypto, defi, tvl, dex, blockchain, onchain]

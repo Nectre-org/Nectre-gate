@@ -1,6 +1,7 @@
 id: open-meteo-marine
 name: Open-Meteo Marine
 description: Open-Meteo marine forecast API — ocean wave height, wave direction and period, swell, sea surface temperature and ocean currents for coastal and offshore points.
+menu: waves, swell
 base_url: https://marine-api.open-meteo.com/v1
 homepage: https://open-meteo.com/en/docs/marine-weather-api
 tags: [weather, marine, ocean, waves, surf, sailing]

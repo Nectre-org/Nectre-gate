@@ -1,6 +1,7 @@
 id: common-crawl
 name: Common Crawl Index
 description: Common Crawl is an open repository of web crawl data (petabytes of pages since 2008). This lists every crawl with its date range and the CDX index API endpoint for looking up captured URLs.
+menu: crawl list
 base_url: https://index.commoncrawl.org
 homepage: https://commoncrawl.org
 tags: [web crawl, web archive, open data, crawl index, datasets]

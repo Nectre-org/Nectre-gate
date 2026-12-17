@@ -1,6 +1,7 @@
 id: open-meteo
 name: Open-Meteo Weather
 description: Free weather forecasts and current conditions for any latitude and longitude, no API key.
+menu: world weather forecast, current
 base_url: https://api.open-meteo.com/v1
 homepage: https://open-meteo.com
 tags: [weather, climate]

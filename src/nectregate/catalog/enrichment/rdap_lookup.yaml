@@ -1,6 +1,7 @@
 id: rdap-lookup
 name: RDAP Registration Lookup (rdap.org)
 description: Registration data (the modern replacement for WHOIS) for domain names, IP addresses and autonomous system numbers. rdap.org is a free bootstrap service that redirects each query to the authoritative registry or regional internet registry (Verisign, ARIN, RIPE, APNIC, ...).
+menu: domain/IP WHOIS
 base_url: https://rdap.org
 homepage: https://about.rdap.org
 tags: [enrichment, domain, whois, ip, network, rdap]

@@ -1,6 +1,7 @@
 id: pypi-json
 name: PyPI JSON API
 description: Python Package Index metadata for any Python package - latest version, summary, licence, required Python, dependencies, project links and known vulnerabilities.
+menu: Python packages
 base_url: https://pypi.org/pypi
 homepage: https://docs.pypi.org/api/json/
 tags: [developer, python, packages, pypi]

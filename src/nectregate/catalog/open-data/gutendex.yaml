@@ -1,6 +1,7 @@
 id: gutendex
 name: Gutendex (Project Gutenberg)
 description: JSON catalogue of the 75,000+ free public-domain ebooks on Project Gutenberg, with authors, languages, subjects, download counts and links to read or download the full text.
+menu: free Gutenberg ebooks
 base_url: https://gutendex.com
 homepage: https://gutendex.com
 tags: [open-data, books, public-domain, ebooks, literature]

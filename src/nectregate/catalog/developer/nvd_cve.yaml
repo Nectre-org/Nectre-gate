@@ -1,6 +1,7 @@
 id: nvd-cve
 name: NIST National Vulnerability Database (CVE API 2.0)
 description: The US NVD catalogue of CVE vulnerabilities with CVSS severity scores, CWE weaknesses, affected products (CPE), CISA known-exploited flags and references.
+menu: CVE details, CVSS
 base_url: https://services.nvd.nist.gov/rest/json/cves/2.0
 homepage: https://nvd.nist.gov/developers/vulnerabilities
 tags: [developer, security, vulnerabilities, cve, cvss]

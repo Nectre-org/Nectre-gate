@@ -1,6 +1,7 @@
 id: npm-downloads
 name: npm Download Counts
 description: Download statistics for npm packages from the official npm downloads API - totals for a period and daily download ranges.
+menu: ""
 base_url: https://api.npmjs.org/downloads
 homepage: https://github.com/npm/registry/blob/main/docs/download-counts.md
 tags: [developer, javascript, packages, npm, statistics]

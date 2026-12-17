@@ -1,6 +1,7 @@
 id: usgs-earthquakes
 name: USGS Earthquake Hazards
 description: USGS real-time and historical earthquake catalogue (ComCat) worldwide — magnitude, location, depth, time, tsunami flag and PAGER alert level.
+menu: ""
 base_url: https://earthquake.usgs.gov
 homepage: https://earthquake.usgs.gov/fdsnws/event/1/
 tags: [science, earthquakes, seismic, natural-hazards, geology]

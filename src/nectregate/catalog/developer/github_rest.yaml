@@ -1,6 +1,7 @@
 id: github-rest
 name: GitHub REST API (public, unauthenticated)
 description: Public GitHub data without a token - repository metadata (stars, forks, language, licence, last push), repository search, user/organisation profiles and the latest release. Unauthenticated limit is 60 requests per hour per IP.
+menu: repos, users, releases
 base_url: https://api.github.com
 homepage: https://docs.github.com/en/rest
 tags: [developer, code, git, repositories, open-source]

@@ -1,6 +1,7 @@
 id: dexscreener
 name: DEX Screener
 description: DEX Screener on-chain pair data across many chains - search trading pairs, price, liquidity, volume, buy/sell counts, and newly listed or boosted token profiles. No candles, trades or history.
+menu: DEX pairs, new tokens
 base_url: https://api.dexscreener.com
 homepage: https://docs.dexscreener.com/api/reference
 tags: [crypto, dex, pairs, liquidity, new-tokens]

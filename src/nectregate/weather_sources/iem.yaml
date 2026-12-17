@@ -1,6 +1,7 @@
 id: iem
 name: Iowa Environmental Mesonet
 description: Archived and live ASOS observations, daily station summaries, official NWS daily climate reports (CLI, the settlement source for most temperature markets) and MOS model guidance.
+menu: station history, NWS climate reports, MOS
 base_url: https://mesonet.agron.iastate.edu
 homepage: https://mesonet.agron.iastate.edu
 tags: [weather, observations, climate, history, mos, backtest, settlement, kalshi]

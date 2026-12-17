@@ -1,6 +1,7 @@
 id: aviationweather
 name: Aviation Weather Center
 description: Real-time METAR observations (hourly plus specials) and TAF forecasts for airport stations.
+menu: live METAR, TAF
 base_url: https://aviationweather.gov/api/data
 homepage: https://aviationweather.gov/data/api/
 tags: [weather, observations, metar, taf, intraday, kalshi]

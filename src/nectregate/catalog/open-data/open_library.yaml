@@ -1,6 +1,7 @@
 id: open-library
 name: Open Library
 description: Internet Archive's open catalogue of books, editions and authors (millions of records), with publication years, subjects and borrowable ebook status.
+menu: books, authors
 base_url: https://openlibrary.org
 homepage: https://openlibrary.org/developers/api
 tags: [open-data, books, library, literature]

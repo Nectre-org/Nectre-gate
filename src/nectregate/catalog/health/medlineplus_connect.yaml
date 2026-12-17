@@ -1,6 +1,7 @@
 id: medlineplus-connect
 name: MedlinePlus Connect
 description: US National Library of Medicine service that maps diagnosis codes (ICD-10-CM, SNOMED CT), drugs (RxCUI) and lab tests (LOINC) to plain-language MedlinePlus patient health information.
+menu: patient info by ICD code
 base_url: https://connect.medlineplus.gov
 homepage: https://medlineplus.gov/medlineplus-connect/web-service/
 tags: [health, patient-education, icd-10, conditions]

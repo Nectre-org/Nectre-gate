@@ -1,6 +1,7 @@
 id: pubchem
 name: PubChem PUG REST
 description: NCBI's open chemistry database — compound properties (formula, molecular weight, IUPAC name, SMILES, logP) for 100+ million chemicals, looked up by name or CID.
+menu: chemical compounds
 base_url: https://pubchem.ncbi.nlm.nih.gov/rest/pug
 homepage: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
 tags: [science, chemistry, compounds, molecules]

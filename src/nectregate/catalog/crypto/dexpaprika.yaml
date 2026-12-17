@@ -1,6 +1,7 @@
 id: dexpaprika
 name: DexPaprika
 description: DexPaprika (CoinPaprika) DEX data across many chains - networks, token summaries with buy/sell volume, top pools and pool details.
+menu: DEX pools and tokens
 base_url: https://api.dexpaprika.com
 homepage: https://docs.dexpaprika.com
 tags: [crypto, dex, pools, tokens, liquidity]

@@ -1,6 +1,7 @@
 id: ncei-ghcnd
 name: NOAA NCEI GHCN-Daily
 description: Long historical daily records (TMAX, TMIN, PRCP) for weather stations, for working out each station's climatology and model bias.
+menu: long daily station records
 base_url: https://www.ncei.noaa.gov/access/services/data
 homepage: https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily
 tags: [weather, climate, history, observations, bias, kalshi]

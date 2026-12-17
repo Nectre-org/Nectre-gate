@@ -1,6 +1,7 @@
 id: noaa-tides
 name: NOAA Tides and Currents (CO-OPS)
 description: NOAA CO-OPS data API for US coastal stations — high/low tide predictions, observed water levels, water temperature and currents.
+menu: US tides
 base_url: https://api.tidesandcurrents.noaa.gov/api/prod
 homepage: https://api.tidesandcurrents.noaa.gov/api/prod/
 tags: [science, ocean, tides, coastal, water-level]

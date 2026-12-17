@@ -1,6 +1,7 @@
 id: sepia-search
 name: SepiaSearch (PeerTube search index)
 description: Search engine across the federated PeerTube network — open-source, decentralised video hosting — finding videos and channels on hundreds of PeerTube instances.
+menu: PeerTube videos
 base_url: https://sepiasearch.org/api/v1
 homepage: https://sepiasearch.org
 tags: [search, video, peertube, fediverse, decentralised video, open source]

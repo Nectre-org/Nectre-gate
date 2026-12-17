@@ -17,6 +17,7 @@ from typing import Iterable
 from . import catalog
 from .models import Source
 from .registry import Registry
+from .router import Router
 
 LEVELS = ("open", "conditions", "restricted")
 LEVEL_LABEL = {"open": "OPEN", "conditions": "COND", "restricted": "RESTRICTED"}
@@ -45,7 +46,7 @@ class Acceptances:
         self.path = path
         self._data: dict[str, dict] = {}
         if path and path.exists():
-            self._data = json.loads(path.read_text() or "{}")
+            self._data = json.loads(path.read_text(encoding="utf-8") or "{}")
 
     @classmethod
     def for_registry(cls, registry: Registry) -> "Acceptances":
@@ -73,7 +74,7 @@ class Acceptances:
     def _save(self) -> None:
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text(json.dumps(self._data, indent=2, sort_keys=True))
+            self.path.write_text(json.dumps(self._data, indent=2, sort_keys=True), encoding="utf-8")
 
 
 @dataclass
@@ -196,6 +197,48 @@ class Selection:
             self.registry.remove(e.id)
             e.enabled = False
         return to_enable, to_disable
+
+
+def enable_open_on_first_run(registry: Registry) -> int:
+    """Give a brand-new registry every OPEN source, so a fresh install can answer something. Returns how many."""
+    if not registry.untouched:
+        return 0
+    sel = Selection(registry)
+    sel.select_many(sel.filter(level="open"))
+    return len(sel.apply()[0])
+
+
+class DisabledFinder:
+    """Finds bundled sources that are switched off but fit a question better than anything enabled."""
+
+    def __init__(self, registry: Registry):
+        self.registry = registry
+        self._bundled: list[Source] | None = None
+        self._version: object = None
+
+    def search(self, question: str, limit: int = 3) -> list[dict]:
+        if self._bundled is None:
+            self._bundled = catalog.all_bundled()
+        if self._version != self.registry.version:
+            # Enabled and disabled sources share one index: BM25 scores from separate indexes can't be compared.
+            self._version = self.registry.version
+            enabled = self.registry.all()
+            self._enabled_ids = {s.id for s in enabled}
+            everything = Registry(":memory:")
+            for s in [*self._bundled, *enabled]:
+                everything.upsert(s)
+            self._router = Router(everything, use_embeddings=False)
+        out: dict[str, dict] = {}
+        for m in self._router.search(question, 20):
+            s = m.source
+            if s.id in self._enabled_ids:
+                break  # an enabled source fits at least as well as the rest
+            if s.id not in out:
+                flag = " --accept-terms" if s.terms.level == "restricted" else ""
+                out[s.id] = {"source": s.id, "name": s.name, "summary": m.endpoint.summary, "terms": s.terms.level,
+                             "restrictions": s.terms.restrictions,
+                             "enable_with": f"nectre-gate sources enable {s.id}{flag}"}
+        return list(out.values())[:limit]
 
 
 def describe_terms(source: Source) -> list[str]:

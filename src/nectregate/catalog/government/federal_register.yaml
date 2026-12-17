@@ -1,6 +1,7 @@
 id: federal-register
 name: US Federal Register
 description: Official daily journal of the US government — proposed and final rules, notices and presidential documents (executive orders) from 1994 to today, plus documents on public inspection before publication.
+menu: US rules, notices
 base_url: https://www.federalregister.gov/api/v1
 homepage: https://www.federalregister.gov/developers/documentation/api/v1
 tags: [government, regulation, legislation, us, rules, executive-orders]

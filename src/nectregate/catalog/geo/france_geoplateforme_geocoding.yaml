@@ -1,6 +1,7 @@
 id: france-geoplateforme-geocoding
 name: Géoplateforme Geocoding (France, IGN / BAN)
 description: The French government's national address geocoder (successor to api-adresse.data.gouv.fr) on IGN's Géoplateforme - geocode French addresses using the Base Adresse Nationale, and reverse geocode coordinates in France.
+menu: French addresses
 base_url: https://data.geopf.fr/geocodage
 homepage: https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/
 tags: [geo, geocoding, address, france, open-data]

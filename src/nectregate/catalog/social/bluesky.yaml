@@ -1,6 +1,7 @@
 id: bluesky-public
 name: Bluesky (public AppView)
 description: Public, unauthenticated read access to the Bluesky social network (AT Protocol) — user profiles, posts by an account, followers, post threads with replies, account search, trending topics and the "What's Hot" feed.
+menu: posts, profiles
 base_url: https://public.api.bsky.app/xrpc
 homepage: https://bsky.network/docs/
 tags: [social, bluesky, atproto, social media, posts, microblogging, twitter alternative]

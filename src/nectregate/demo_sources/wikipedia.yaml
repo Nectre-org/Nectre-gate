@@ -1,6 +1,7 @@
 id: wikipedia
 name: Wikipedia
 description: Encyclopedia summaries and article search on English Wikipedia.
+menu: who/what is X, overviews
 base_url: https://en.wikipedia.org
 homepage: https://en.wikipedia.org
 tags: [encyclopedia, reference, general knowledge]

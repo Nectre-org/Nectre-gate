@@ -1,6 +1,7 @@
 id: nws
 name: NWS API (api.weather.gov)
 description: US National Weather Service point forecasts, gridded forecasts and station observations. The forecast most retail traders anchor on.
+menu: US forecast, observations
 base_url: https://api.weather.gov
 homepage: https://www.weather.gov/documentation/services-web-api
 tags: [weather, forecast, observations, us, temperature, kalshi]

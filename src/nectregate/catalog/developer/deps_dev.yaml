@@ -1,6 +1,7 @@
 id: deps-dev
 name: deps.dev Open Source Insights
 description: Google's Open Source Insights - versions, licences, security advisories, provenance and OpenSSF Scorecard data for packages across npm, PyPI, Go, Maven, Cargo, NuGet and RubyGems.
+menu: package advisories, licences
 base_url: https://api.deps.dev/v3
 homepage: https://docs.deps.dev/api/v3/
 tags: [developer, packages, security, supply-chain, licences]

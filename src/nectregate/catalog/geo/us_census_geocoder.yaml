@@ -1,6 +1,7 @@
 id: us-census-geocoder
 name: US Census Bureau Geocoder
 description: The US Census Bureau's free geocoding service - convert a US street address to coordinates, and look up the census geographies (state, county, tract, block, place, congressional district) for an address or point.
+menu: US addresses
 base_url: https://geocoding.geo.census.gov/geocoder
 homepage: https://geocoding.geo.census.gov/geocoder/
 tags: [geo, geocoding, address, us, census]

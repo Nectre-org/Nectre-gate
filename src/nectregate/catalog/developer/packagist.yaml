@@ -1,6 +1,7 @@
 id: packagist
 name: Packagist (PHP Composer packages)
 description: The main Composer repository for PHP packages - package search and full package metadata including versions, downloads and GitHub stars.
+menu: PHP packages
 base_url: https://packagist.org
 homepage: https://packagist.org/apidoc
 tags: [developer, php, composer, packages]

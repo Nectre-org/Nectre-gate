@@ -1,6 +1,7 @@
 id: bls-public-data
 name: US Bureau of Labor Statistics Public Data API (v1)
 description: US labor and price statistics from the BLS - CPI consumer price index, unemployment rate, nonfarm payroll employment, wages and producer prices - by BLS series id. Keyless v1 API (25 queries per day per IP).
+menu: US CPI, jobs, wages
 base_url: https://api.bls.gov/publicAPI/v1
 homepage: https://www.bls.gov/developers/
 tags: [finance, macroeconomics, inflation, employment, labor, us-government]

@@ -1,6 +1,7 @@
 id: pypistats
 name: PyPI Stats (pypistats.org)
 description: Download statistics for Python packages on PyPI, aggregated daily from the public PyPI BigQuery dataset.
+menu: PyPI download counts
 base_url: https://pypistats.org/api
 homepage: https://pypistats.org/api/
 tags: [developer, python, packages, statistics, downloads]

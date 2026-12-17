@@ -22,7 +22,7 @@ NYC = get_station("nyc")
 
 
 def env(name: str) -> Envelope:
-    return Envelope.model_validate(json.loads((FIX / f"{name}.json").read_text()))
+    return Envelope.model_validate(json.loads((FIX / f"{name}.json").read_text(encoding="utf-8")))
 
 
 def by(values, metric, definition):

@@ -1,6 +1,7 @@
 id: uk-parliament-bills
 name: UK Parliament Bills
 description: UK Parliament Bills API — public and private bills before the House of Commons and House of Lords, their current stage and whether they became Acts.
+menu: ""
 base_url: https://bills-api.parliament.uk/api/v1
 homepage: https://developer.parliament.uk/
 tags: [government, legislation, parliament, uk, bills, mps]

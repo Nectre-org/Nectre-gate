@@ -1,6 +1,7 @@
 id: polymarket-data
 name: Polymarket Data API (price history)
 description: Polymarket Data API v2 - historical price (implied probability) time series for a Polymarket outcome token.
+menu: price history
 base_url: https://data-api.polymarket.com/v2
 homepage: https://docs.polymarket.com/api-reference/data-api/overview
 tags: [prediction-markets, polymarket, price-history, time-series]

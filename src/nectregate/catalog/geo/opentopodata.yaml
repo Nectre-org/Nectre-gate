@@ -1,6 +1,7 @@
 id: opentopodata
 name: Open Topo Data (elevation)
 description: Open-source elevation API - terrain height above sea level for any coordinates from public digital elevation models (SRTM, ASTER, EU-DEM, Mapzen, GEBCO bathymetry ...).
+menu: elevation
 base_url: https://api.opentopodata.org/v1
 homepage: https://www.opentopodata.org
 tags: [geo, elevation, terrain, altitude]

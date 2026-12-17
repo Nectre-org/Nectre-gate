@@ -1,6 +1,7 @@
 id: rxnav
 name: RxNav (NLM RxNorm)
 description: US National Library of Medicine RxNav APIs over RxNorm — normalized drug names, RxCUI identifiers, brand/generic products, spelling-tolerant drug lookup and drug classes (ATC, EPC, MoA).
+menu: drug names, classes
 base_url: https://rxnav.nlm.nih.gov/REST
 homepage: https://lhncbc.nlm.nih.gov/RxNav/APIs/
 tags: [health, drugs, medications, rxnorm, pharmacy]

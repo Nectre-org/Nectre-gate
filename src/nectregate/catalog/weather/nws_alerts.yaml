@@ -1,6 +1,7 @@
 id: nws-alerts
 name: NWS Active Weather Alerts
 description: US National Weather Service active watches, warnings and advisories (tornado, hurricane, flood, winter storm, heat) by state, zone or point.
+menu: US warnings
 base_url: https://api.weather.gov
 homepage: https://www.weather.gov/documentation/services-web-api
 tags: [weather, alerts, warnings, severe-weather, us]

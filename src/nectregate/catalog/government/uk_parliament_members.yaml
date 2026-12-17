@@ -1,6 +1,7 @@
 id: uk-parliament-members
 name: UK Parliament Members
 description: UK Parliament Members API — current and former MPs and members of the House of Lords, with party, constituency and membership dates.
+menu: MPs, Lords
 base_url: https://members-api.parliament.uk/api
 homepage: https://members-api.parliament.uk/
 tags: [government, parliament, uk, mps, politicians]

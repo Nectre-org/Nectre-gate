@@ -1,6 +1,7 @@
 id: wayback-cdx
 name: Wayback Machine CDX Server
 description: Capture index of the Internet Archive Wayback Machine — every archived snapshot of a URL, domain or prefix with timestamps, status codes and MIME types, for tracking a page's history over time.
+menu: old page snapshots
 base_url: https://web.archive.org
 homepage: https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server
 tags: [web archive, wayback machine, snapshots, captures, page history, cdx, archived websites]

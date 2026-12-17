@@ -1,6 +1,7 @@
 id: art-institute-chicago
 name: Art Institute of Chicago API
 description: Public API of the Art Institute of Chicago — artworks, artists and exhibitions, with IIIF image ids.
+menu: artworks
 base_url: https://api.artic.edu/api/v1
 homepage: https://api.artic.edu/docs/
 tags: [open-data, art, museum, culture]
